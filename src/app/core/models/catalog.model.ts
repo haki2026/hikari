@@ -16,7 +16,12 @@ export const CATEGORY_OPTIONS: readonly FilterOption<CategoryId | 'all'>[] = [
   { id: 'all', slug: '', label: 'Tất cả sản phẩm', short: 'Tất cả' },
   { id: 'bottle', slug: 'binh-giu-nhiet', label: 'Bình & Cốc giữ nhiệt', short: 'Bình giữ nhiệt' },
   { id: 'cookware', slug: 'noi-chao', label: 'Nồi & Chảo cao cấp', short: 'Nồi & Chảo' },
-  { id: 'appliance', slug: 'dien-gia-dung', label: 'Điện gia dụng cao cấp', short: 'Điện gia dụng' },
+  {
+    id: 'appliance',
+    slug: 'dien-gia-dung',
+    label: 'Điện gia dụng cao cấp',
+    short: 'Điện gia dụng',
+  },
 ];
 
 export const PRICE_OPTIONS: readonly FilterOption<PriceRangeId>[] = [
@@ -31,6 +36,8 @@ export const MATERIAL_OPTIONS: readonly FilterOption<MaterialId | 'all'>[] = [
   { id: 'inox', slug: 'inox-304', label: 'Inox 304', short: 'Inox 304' },
   { id: 'stone', slug: 'van-da', label: 'Vân đá chống dính', short: 'Vân đá' },
   { id: 'ceramic', slug: 'ceramic', label: 'Gốm sứ Ceramic', short: 'Ceramic' },
+  { id: 'nonstick', slug: 'nhom-chong-dinh', label: 'Nhôm chống dính', short: 'Nhôm chống dính' },
+  { id: 'electric', slug: 'thiet-bi-dien', label: 'Thiết bị điện', short: 'Thiết bị điện' },
 ];
 
 export const SORT_OPTIONS: readonly FilterOption<SortId>[] = [

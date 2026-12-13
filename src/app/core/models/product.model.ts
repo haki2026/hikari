@@ -1,5 +1,5 @@
 export type CategoryId = 'bottle' | 'cookware' | 'appliance';
-export type MaterialId = 'inox' | 'stone' | 'ceramic';
+export type MaterialId = 'inox' | 'stone' | 'ceramic' | 'nonstick' | 'electric';
 
 export interface ProductColor {
   name: string;
