@@ -1,0 +1,168 @@
+<header class="border-b border-light-outline-variant bg-header-tint text-on-header-tint">
+  <div
+    class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-gutter-sm px-gutter-md lg:h-16 lg:gap-gutter-lg lg:px-page-margin"
+  >
+    <button
+      #menuButton
+      type="button"
+      aria-label="Mở menu"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="openMenu()"
+      class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-header-tint hover:bg-light-secondary-container lg:hidden"
+    >
+      <app-icon name="menu" class="text-2xl" />
+    </button>
+
+    <a
+      routerLink="/"
+      [attr.aria-label]="'Trang chủ ' + site.brand"
+      class="inline-flex shrink-0 items-center rounded-full bg-light-primary px-gutter-md py-gutter-xs font-headline text-title-md tracking-tight text-light-on-primary lg:text-headline-md"
+      >{{ site.logoText }}</a
+    >
+
+    <nav aria-label="Danh mục chính" class="hidden items-center gap-gutter-lg lg:flex">
+      @for (item of navItems; track item.key) {
+        <a
+          [routerLink]="item.path"
+          [queryParams]="item.queryParams"
+          [attr.aria-current]="isActive(item) ? 'page' : null"
+          class="border-b-2 pb-gutter-xs font-body text-label-lg text-on-header-tint transition-opacity duration-state-change hover:opacity-80"
+          [class.border-light-primary]="isActive(item)"
+          [class.border-transparent]="!isActive(item)"
+          >{{ item.label }}</a
+        >
+      }
+    </nav>
+
+    <div class="flex items-center gap-gutter-xs lg:gap-gutter-sm">
+      <form
+        role="search"
+        (submit)="$event.preventDefault()"
+        class="relative hidden items-center xl:flex"
+      >
+        <app-icon
+          name="search"
+          class="pointer-events-none absolute left-gutter-sm text-title-md text-on-header-tint"
+        />
+        <input
+          #searchInput
+          type="search"
+          name="q"
+          placeholder="Tìm bình giữ nhiệt, chảo..."
+          aria-label="Tìm kiếm sản phẩm"
+          autocomplete="off"
+          (input)="onSearch($any($event.target).value)"
+          class="w-56 rounded-full border border-light-outline-variant bg-light-surface py-gutter-xs pl-8 pr-gutter-md font-body text-body-sm text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+        />
+      </form>
+
+      <button
+        type="button"
+        aria-label="Tìm kiếm"
+        [attr.aria-expanded]="searchOpen()"
+        (click)="toggleSearch()"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-header-tint hover:bg-light-secondary-container xl:hidden"
+      >
+        <app-icon [name]="searchOpen() ? 'close' : 'search'" class="text-2xl" />
+      </button>
+
+      <a
+        routerLink="/showroom"
+        aria-label="Hệ thống Showroom"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-header-tint hover:bg-light-secondary-container lg:hidden"
+      >
+        <app-icon name="storefront" class="text-2xl" />
+      </a>
+      <a
+        routerLink="/showroom"
+        class="hidden items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-xs font-body text-label-sm text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container lg:inline-flex"
+      >
+        <app-icon name="storefront" class="text-body-md" />
+        <span>Showroom</span>
+      </a>
+    </div>
+  </div>
+
+  @if (searchOpen()) {
+    <form
+      role="search"
+      (submit)="$event.preventDefault()"
+      class="mx-auto max-w-7xl px-gutter-md pb-gutter-sm lg:px-page-margin xl:hidden"
+    >
+      <input
+        #searchInput
+        type="search"
+        name="q"
+        placeholder="Tìm bình giữ nhiệt, nồi chảo..."
+        aria-label="Tìm kiếm sản phẩm"
+        autocomplete="off"
+        (input)="onSearch($any($event.target).value)"
+        class="w-full rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs font-body text-body-sm text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+      />
+    </form>
+  }
+</header>
+
+@if (menuOpen()) {
+  <div class="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <button
+      type="button"
+      aria-label="Đóng menu"
+      tabindex="-1"
+      (click)="closeMenu()"
+      class="absolute inset-0 h-full w-full bg-black/40"
+    ></button>
+    <div
+      class="absolute left-0 top-0 flex h-full w-72 max-w-[85vw] flex-col gap-gutter-lg overflow-y-auto bg-light-surface p-gutter-lg"
+    >
+      <div class="flex items-center justify-between">
+        <span
+          class="rounded-full bg-light-primary px-gutter-md py-gutter-xs font-headline text-title-md text-light-on-primary"
+          >{{ site.logoText }}</span
+        >
+        <button
+          #drawerClose
+          type="button"
+          aria-label="Đóng menu"
+          (click)="closeMenu()"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full text-light-on-surface hover:bg-light-surface-container-low"
+        >
+          <app-icon name="close" class="text-2xl" />
+        </button>
+      </div>
+
+      <nav aria-label="Menu chính" class="flex flex-col">
+        <a
+          routerLink="/"
+          class="border-b border-light-outline-variant py-gutter-md font-body text-label-lg text-light-on-surface"
+          >Trang chủ</a
+        >
+        @for (item of navItems; track item.key) {
+          <a
+            [routerLink]="item.path"
+            [queryParams]="item.queryParams"
+            [attr.aria-current]="isActive(item) ? 'page' : null"
+            class="border-b border-light-outline-variant py-gutter-md font-body text-label-lg"
+            [class.text-light-primary]="isActive(item)"
+            [class.text-light-on-surface]="!isActive(item)"
+            >{{ item.label }}</a
+          >
+        }
+      </nav>
+
+      <div class="mt-auto flex flex-col gap-gutter-sm">
+        <a
+          [href]="site.hotlineHref"
+          class="inline-flex items-center justify-center gap-gutter-xs rounded-base bg-light-primary px-gutter-lg py-gutter-sm font-body text-label-lg text-light-on-primary"
+        >
+          <app-icon name="call" class="text-title-md" />
+          <span>Tổng đài: {{ site.hotline }}</span>
+        </a>
+        <p class="text-center font-body text-body-sm text-light-on-surface-variant">
+          Mở cửa: {{ site.hours }}
+        </p>
+      </div>
+    </div>
+  </div>
+}

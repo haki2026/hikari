@@ -1,0 +1,340 @@
+@if (product(); as p) {
+  <!-- Breadcrumb -->
+  <div class="mx-auto max-w-7xl px-gutter-md py-gutter-md lg:px-page-margin">
+    <app-breadcrumb [items]="crumbs()" />
+  </div>
+
+  <!-- Main grid -->
+  <section class="mx-auto mb-section max-w-7xl px-gutter-md lg:px-page-margin">
+    <div class="grid grid-cols-1 items-start gap-gutter-lg lg:grid-cols-12 lg:gap-gutter-xl">
+      <!-- Gallery -->
+      <div class="flex flex-col gap-gutter-md lg:col-span-6">
+        <div
+          class="relative aspect-square overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-low"
+        >
+          <span
+            class="absolute left-gutter-md top-gutter-md z-10 rounded-full bg-light-primary px-gutter-md py-gutter-xs font-body text-label-sm text-light-on-primary"
+            >{{ p.badge }}</span
+          >
+          <img
+            [src]="color()!.image"
+            [alt]="p.name + ' — ' + color()!.name"
+            width="800"
+            height="800"
+            fetchpriority="high"
+            class="h-full w-full object-cover"
+          />
+        </div>
+
+        @if (p.colors.length > 1) {
+          <div class="grid grid-cols-4 gap-gutter-sm" role="group" aria-label="Hình ảnh sản phẩm">
+            @for (c of p.colors; track c.name; let i = $index) {
+              <button
+                type="button"
+                [attr.aria-pressed]="i === colorIndex()"
+                [attr.aria-label]="'Xem phiên bản ' + c.name"
+                (click)="selectColor(i)"
+                class="aspect-square overflow-hidden rounded-base bg-light-surface-container-low"
+                [class]="thumbClass(i === colorIndex())"
+              >
+                <img
+                  [src]="c.image"
+                  [alt]="'Phiên bản ' + c.name"
+                  width="200"
+                  height="200"
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Info -->
+      <div class="flex flex-col gap-gutter-lg lg:col-span-6">
+        <div class="flex flex-col gap-gutter-sm border-b border-light-outline-variant pb-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span
+              class="inline-flex items-center rounded-full bg-light-secondary-container px-gutter-md py-gutter-xs font-body text-label-sm text-light-on-secondary-container"
+              >{{ p.line }}</span
+            >
+            <span class="font-body text-body-sm tabular-nums text-light-on-surface-variant"
+              >Mã SP: {{ p.sku }}</span
+            >
+          </div>
+
+          <h1 class="text-balance font-headline text-headline-lg text-light-on-surface">{{ p.name }}</h1>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-xs">
+              <app-icon name="star-fill" class="text-title-md text-light-primary" />
+              <span class="font-body text-label-lg tabular-nums text-light-on-surface">{{ stars(p.rating) }}</span>
+              <span class="font-body text-body-sm tabular-nums text-light-on-surface-variant"
+                >({{ p.reviewCount }} nhận xét từ khách hàng)</span
+              >
+            </div>
+            <span class="text-light-outline-variant" aria-hidden="true">|</span>
+            <span class="font-body text-label-sm text-light-secondary">Trưng bày tại Showroom</span>
+          </div>
+
+          <div class="flex flex-wrap items-baseline gap-gutter-sm pt-gutter-sm tabular-nums">
+            <span class="font-body text-body-md text-light-on-surface-variant">Giá niêm yết tham khảo:</span>
+            <span class="font-headline text-headline-lg text-light-primary" aria-live="polite">{{
+              size()!.price | vnd
+            }}</span>
+          </div>
+        </div>
+
+        <!-- Variants -->
+        <div class="flex flex-col gap-gutter-md">
+          @if (p.colors.length > 1) {
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-body text-label-lg text-light-on-surface" id="color-label">Phiên bản màu:</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">{{ color()!.name }}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-labelledby="color-label">
+                @for (c of p.colors; track c.name; let i = $index) {
+                  <button
+                    type="button"
+                    [attr.aria-pressed]="i === colorIndex()"
+                    (click)="selectColor(i)"
+                    class="inline-flex items-center rounded-full border px-gutter-md py-gutter-sm font-body text-label-lg"
+                    [class]="colorChipClass(i === colorIndex())"
+                  >
+                    {{ c.name }}
+                  </button>
+                }
+              </div>
+            </div>
+          }
+
+          @if (p.sizes.length > 1) {
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-body text-label-lg text-light-on-surface" id="size-label">Dung tích hiện có:</span>
+                <span class="font-body text-body-md text-light-on-surface-variant">{{ size()!.label }}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-labelledby="size-label">
+                @for (s of p.sizes; track s.label; let i = $index) {
+                  <button
+                    type="button"
+                    [attr.aria-pressed]="i === sizeIndex()"
+                    (click)="selectSize(i)"
+                    class="inline-flex items-center rounded-base border px-gutter-md py-gutter-sm font-body text-label-lg"
+                    [class]="sizeChipClass(i === sizeIndex())"
+                  >
+                    {{ s.label }}
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Showroom actions -->
+        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+          <a
+            routerLink="/showroom"
+            class="inline-flex min-h-11 min-w-[200px] flex-1 items-center justify-center gap-gutter-sm rounded-base bg-light-primary px-gutter-lg py-gutter-sm font-body text-label-lg text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
+          >
+            <app-icon name="storefront" class="text-title-md" />
+            <span>Tìm Showroom gần nhất</span>
+          </a>
+          <a
+            [href]="site.hotlineHref"
+            class="inline-flex min-h-11 items-center justify-center gap-gutter-xs rounded-base border border-light-primary bg-light-surface px-gutter-lg py-gutter-sm font-body text-label-lg text-light-primary transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"
+          >
+            <app-icon name="call" class="text-title-md" />
+            <span>Tư vấn: {{ site.hotline }}</span>
+          </a>
+        </div>
+
+        <!-- Info card -->
+        <ul
+          class="flex flex-col gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md"
+        >
+          <li class="flex items-start gap-gutter-sm text-light-on-surface">
+            <app-icon name="info" class="mt-0.5 text-title-md text-light-primary" />
+            <span class="font-body text-body-md"
+              >Trang web chỉ giới thiệu thông tin sản phẩm, không phát sinh giao dịch trực tuyến</span
+            >
+          </li>
+          <li class="flex items-start gap-gutter-sm text-light-on-surface">
+            <app-icon name="verified-user" class="mt-0.5 text-title-md text-light-primary" />
+            <span class="font-body text-body-md"
+              >Bảo hành chính hãng {{ site.warrantyMonths }} tháng
+              @if (p.category === 'bottle') {
+                đối với khả năng giữ nhiệt chân không
+              }
+            </span>
+          </li>
+          <li class="flex items-start gap-gutter-sm text-light-on-surface">
+            <app-icon name="storefront" class="mt-0.5 text-title-md text-light-primary" />
+            <span class="font-body text-body-md"
+              >Trải nghiệm thực tế sản phẩm tại Showroom Hà Nội &amp; TP. Hồ Chí Minh</span
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <section class="mx-auto mb-section max-w-7xl px-gutter-md lg:px-page-margin">
+    <div
+      class="-mx-gutter-md flex items-center gap-gutter-lg overflow-x-auto border-b border-light-outline-variant px-gutter-md lg:mx-0 lg:gap-gutter-xl lg:px-0"
+      role="tablist"
+      aria-label="Thông tin chi tiết sản phẩm"
+      (keydown)="onTabKeydown($event)"
+    >
+      @for (t of tabs(); track t.id) {
+        <button
+          type="button"
+          role="tab"
+          [id]="'tab-' + t.id"
+          [attr.aria-selected]="tab() === t.id"
+          [attr.aria-controls]="'panel-' + t.id"
+          [attr.tabindex]="tab() === t.id ? 0 : -1"
+          (click)="selectTab(t.id)"
+          class="shrink-0 border-b-2 py-gutter-md font-body text-title-md"
+          [class]="tabClass(tab() === t.id)"
+        >
+          {{ t.label }}
+        </button>
+      }
+    </div>
+
+    @switch (tab()) {
+      @case ('desc') {
+        <div
+          id="panel-desc"
+          role="tabpanel"
+          aria-labelledby="tab-desc"
+          tabindex="0"
+          class="grid grid-cols-1 gap-gutter-xl py-gutter-xl lg:grid-cols-12"
+        >
+          <div class="flex flex-col gap-gutter-md lg:col-span-7">
+            <h2 class="font-headline text-headline-md text-light-on-surface">{{ p.headline }}</h2>
+            <p class="max-w-prose text-pretty font-body text-body-md text-light-on-surface-variant">
+              {{ p.description }}
+            </p>
+            <ul class="flex flex-col gap-gutter-sm text-light-on-surface">
+              @for (h of p.highlights; track h) {
+                <li class="flex items-start gap-gutter-sm">
+                  <app-icon name="check-circle" class="mt-0.5 text-title-md text-light-primary" />
+                  <span class="font-body text-body-md">{{ h }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+          <div
+            class="flex flex-col gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-lg lg:col-span-5"
+          >
+            <h3 class="font-body text-title-md text-light-primary">Thông số nổi bật</h3>
+            @for (row of p.keySpecs; track row.label; let last = $last) {
+              <div
+                class="flex justify-between gap-gutter-md py-gutter-xs"
+                [class.border-b]="!last"
+                [class.border-light-outline-variant]="!last"
+              >
+                <span class="font-body text-body-sm text-light-on-surface-variant">{{ row.label }}</span>
+                <span class="text-right font-body text-label-lg tabular-nums text-light-on-surface">{{
+                  row.value
+                }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+      @case ('specs') {
+        <div id="panel-specs" role="tabpanel" aria-labelledby="tab-specs" tabindex="0" class="py-gutter-xl">
+          <dl class="max-w-2xl overflow-hidden rounded-md border border-light-outline-variant">
+            @for (row of p.specs; track row.label; let odd = $odd; let last = $last) {
+              <div
+                class="grid grid-cols-1 gap-gutter-xs px-gutter-md py-gutter-sm sm:grid-cols-2"
+                [class.bg-light-surface-container-low]="!odd"
+                [class.border-b]="!last"
+                [class.border-light-outline-variant]="!last"
+              >
+                <dt class="font-body text-label-lg text-light-on-surface-variant">{{ row.label }}</dt>
+                <dd class="font-body text-body-md tabular-nums text-light-on-surface">{{ row.value }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+      }
+      @case ('reviews') {
+        <div id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0" class="py-gutter-xl">
+          @if (p.reviews.length > 0) {
+            <div class="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
+              @for (r of p.reviews; track r.author) {
+                <article
+                  class="flex flex-col gap-gutter-xs rounded-md border border-light-outline-variant p-gutter-md"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-title-md text-light-on-surface">{{ r.author }}</span>
+                    <span class="font-body text-label-sm tabular-nums text-light-primary"
+                      >{{ stars(r.rating) }} ★</span
+                    >
+                  </div>
+                  <p class="text-pretty font-body text-body-md text-light-on-surface-variant">{{ r.text }}</p>
+                </article>
+              }
+            </div>
+          } @else {
+            <div
+              class="flex max-w-xl flex-col gap-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-lg"
+            >
+              <div class="flex items-center gap-gutter-xs">
+                <app-icon name="star-fill" class="text-title-md text-light-primary" />
+                <span class="font-body text-title-md tabular-nums text-light-on-surface"
+                  >{{ stars(p.rating) }} / 5</span
+                >
+                <span class="font-body text-body-sm tabular-nums text-light-on-surface-variant"
+                  >từ {{ p.reviewCount }} nhận xét</span
+                >
+              </div>
+              <p class="text-pretty font-body text-body-md text-light-on-surface-variant">
+                Nội dung nhận xét chi tiết đang được cập nhật. Quý khách có thể trải nghiệm trực tiếp
+                sản phẩm tại Showroom hoặc gọi {{ site.hotline }} để được tư vấn.
+              </p>
+            </div>
+          }
+        </div>
+      }
+    }
+  </section>
+
+  <!-- Related products -->
+  <section class="mx-auto mb-section max-w-7xl px-gutter-md lg:px-page-margin">
+    <div class="mb-gutter-lg flex items-center justify-between">
+      <h2 class="font-headline text-headline-md text-light-on-surface">Sản phẩm cùng bộ sưu tập</h2>
+      <a routerLink="/san-pham" class="font-body text-label-lg text-light-primary hover:underline">Xem tất cả</a>
+    </div>
+    <div class="grid grid-cols-2 items-stretch gap-gutter-sm lg:grid-cols-4 lg:gap-gutter-lg">
+      @for (r of related(); track r.id) {
+        <app-product-card [product]="r" variant="compact" />
+      }
+    </div>
+  </section>
+} @else {
+  <div class="mx-auto max-w-7xl px-gutter-md py-gutter-md lg:px-page-margin">
+    <app-breadcrumb [items]="crumbs()" />
+  </div>
+  <section
+    class="mx-auto mb-section flex max-w-2xl flex-col items-center gap-gutter-md px-gutter-md py-section text-center"
+  >
+    <app-icon name="search-off" class="text-headline-lg text-light-on-surface-variant" />
+    <h1 class="font-headline text-headline-lg text-light-on-surface">Không tìm thấy sản phẩm</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant">
+      Sản phẩm bạn tìm không tồn tại hoặc đã được cập nhật. Hãy xem toàn bộ danh mục của {{ site.brand }}.
+    </p>
+    <a
+      routerLink="/san-pham"
+      class="inline-flex items-center justify-center rounded-base bg-light-primary px-gutter-lg py-gutter-sm font-body text-label-lg text-light-on-primary hover:bg-light-primary-container"
+      >Xem tất cả sản phẩm</a
+    >
+  </section>
+}

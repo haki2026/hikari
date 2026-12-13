@@ -1,0 +1,187 @@
+@import 'tailwindcss';
+
+/* Self-hosted fonts (no Google Fonts request at runtime). */
+@import '@fontsource/be-vietnam-pro/latin-400.css';
+@import '@fontsource/be-vietnam-pro/latin-500.css';
+@import '@fontsource/be-vietnam-pro/latin-600.css';
+@import '@fontsource/be-vietnam-pro/latin-700.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-700.css';
+@import '@fontsource/mulish/latin-600.css';
+@import '@fontsource/mulish/latin-700.css';
+@import '@fontsource/mulish/latin-800.css';
+@import '@fontsource/mulish/vietnamese-600.css';
+@import '@fontsource/mulish/vietnamese-700.css';
+@import '@fontsource/mulish/vietnamese-800.css';
+
+/*
+ * Design tokens ported 1:1 from the Stitch "Kanso Home" design (tailwind.config in the
+ * three files under codebase/stitch_inochi_store_clone).
+ */
+@theme {
+  /* Colors */
+  --color-header-tint: #a3c7d4;
+  --color-on-header-tint: #002547;
+  --color-sale: #ba1a1a;
+  --color-on-sale: #ffffff;
+
+  --color-light-primary: #002547;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #0b3b68;
+  --color-light-on-primary-container: #ffffff;
+  --color-light-secondary: #3f646e;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #c2e9f5;
+  --color-light-on-secondary-container: #0b353f;
+  --color-light-tertiary: #3c1b00;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-background: #ffffff;
+  --color-light-on-background: #1a1c1f;
+  --color-light-surface: #ffffff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f4f6f9;
+  --color-light-surface-container: #eeedf2;
+  --color-light-surface-container-high: #e2e5ec;
+  --color-light-on-surface: #1a1c1f;
+  --color-light-on-surface-variant: #43474f;
+  --color-light-outline: #737780;
+  --color-light-outline-variant: #dfe2ec;
+
+  /* Dark palette: declared for future use, the site ships the light theme only. */
+  --color-dark-primary: #a3c9fe;
+  --color-dark-on-primary: #00315c;
+  --color-dark-primary-container: #0b3b68;
+  --color-dark-on-primary-container: #d3e4ff;
+  --color-dark-secondary: #a7cdd9;
+  --color-dark-on-secondary: #0b353f;
+  --color-dark-secondary-container: #264c56;
+  --color-dark-on-secondary-container: #c2e9f5;
+  --color-dark-tertiary: #ffb781;
+  --color-dark-on-tertiary: #4e2500;
+  --color-dark-error: #ffb4ab;
+  --color-dark-on-error: #690005;
+  --color-dark-background: #121317;
+  --color-dark-on-background: #e2e2e6;
+  --color-dark-surface: #121317;
+  --color-dark-surface-container-lowest: #0c0e11;
+  --color-dark-surface-container-low: #1a1c1f;
+  --color-dark-surface-container: #1e2023;
+  --color-dark-surface-container-high: #282a2d;
+  --color-dark-on-surface: #e2e2e6;
+  --color-dark-on-surface-variant: #c3c6d0;
+  --color-dark-outline: #8d919a;
+  --color-dark-outline-variant: #43474f;
+
+  /* Radius ("rounded-base" is the design's DEFAULT 8px) */
+  --radius-sm: 4px;
+  --radius-base: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Fonts */
+  --font-display: 'Mulish', sans-serif;
+  --font-headline: 'Mulish', sans-serif;
+  --font-title: 'Be Vietnam Pro', sans-serif;
+  --font-body: 'Be Vietnam Pro', sans-serif;
+  --font-label: 'Be Vietnam Pro', sans-serif;
+
+  /* Type scale */
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 800;
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 800;
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.2px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 700;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 600;
+
+  /* Motion */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Motion durations from the design (Tailwind has no theme namespace for these). */
+@utility duration-state-change {
+  transition-duration: 150ms;
+}
+@utility duration-surface-enter {
+  transition-duration: 220ms;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* The design relies on `[hidden]` always winning over display utilities. */
+  [hidden] {
+    display: none !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-light-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

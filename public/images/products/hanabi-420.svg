@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9FBFC"/><stop offset="1" stop-color="#E2E5EC"/></linearGradient>
+  <filter id="blur" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="ab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#06213F"/><stop offset="0.26" stop-color="#3A74AE"/><stop offset="0.52" stop-color="#0B3B68"/><stop offset="1" stop-color="#06213F"/></linearGradient><linearGradient id="al" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DADFE6"/><stop offset="0.4" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C5CCD6"/></linearGradient></defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="400" r="300" fill="#C2E9F5" opacity=".5"/>
+  <g transform="translate(0 0) scale(1)">
+    <ellipse cx="400" cy="664" rx="150" ry="15" fill="#002547" opacity=".24" filter="url(#blur)"/>
+    <path d="M296 296 H504 L470 638 Q468 662 444 662 H356 Q332 662 330 638 Z" fill="url(#ab)"/>
+    <path d="M306 400 H494 L482 520 H318 Z" fill="#fff" opacity=".18"/>
+    <rect x="280" y="248" width="240" height="52" rx="22" fill="url(#al)"/>
+    <ellipse cx="338" cy="272" rx="26" ry="8" fill="#9AA3AF"/>
+    <rect x="436" y="260" width="64" height="24" rx="12" fill="#22262C"/>
+    <text x="400" y="480" text-anchor="middle" font-family="Mulish, Arial, sans-serif" font-weight="800" font-size="26" letter-spacing="2" fill="#FFFFFF" opacity=".78">kanso</text></g>
+</svg>
