@@ -46,47 +46,7 @@
   </div>
 </section>
 
-<!-- Categories: only worth showing when there is more than one to choose from -->
-@if (categories.length > 1) {
-  <section class="mx-auto max-w-7xl px-gutter-md pt-section lg:px-page-margin">
-    <h2 class="mb-gutter-lg font-headline text-headline-md text-light-on-surface">Danh mục</h2>
-    <div class="grid grid-cols-1 gap-gutter-md md:grid-cols-2 lg:gap-gutter-lg">
-      @for (category of categories; track category.slug) {
-        <a
-          routerLink="/san-pham"
-          [queryParams]="{ 'danh-muc': category.slug }"
-          class="group flex items-center gap-gutter-md overflow-hidden rounded-md border border-light-outline-variant bg-light-surface transition-colors duration-state-change hover:border-light-primary"
-        >
-          <img
-            [src]="category.image"
-            alt=""
-            width="160"
-            height="160"
-            loading="lazy"
-            class="h-32 w-32 shrink-0 object-cover sm:h-40 sm:w-40"
-          />
-          <div class="flex flex-1 flex-col gap-gutter-xs py-gutter-md pr-gutter-md">
-            <h3 class="font-headline text-headline-md text-light-primary">{{ category.title }}</h3>
-            <p class="text-pretty font-body text-body-sm text-light-on-surface-variant">
-              {{ category.text }}
-            </p>
-            <span
-              class="inline-flex items-center gap-gutter-xs pt-gutter-xs font-body text-label-lg text-light-primary"
-            >
-              {{ category.count }} sản phẩm
-              <app-icon
-                name="arrow-forward"
-                class="text-title-md transition-transform duration-state-change group-hover:translate-x-1"
-              />
-            </span>
-          </div>
-        </a>
-      }
-    </div>
-  </section>
-}
-
-<!-- Featured products -->
+<!-- Featured products: one row per category -->
 <section class="mx-auto max-w-7xl px-gutter-md pt-section lg:px-page-margin">
   <div class="mb-gutter-lg flex items-center justify-between">
     <h2 class="font-headline text-headline-md text-light-on-surface">Sản phẩm nổi bật</h2>
@@ -94,9 +54,24 @@
       >Xem tất cả</a
     >
   </div>
-  <div class="grid grid-cols-2 items-stretch gap-gutter-sm lg:grid-cols-4 lg:gap-gutter-lg">
-    @for (product of featured; track product.id) {
-      <app-product-card [product]="product" />
+  <div class="flex flex-col gap-gutter-xl">
+    @for (row of featuredRows; track row.slug) {
+      <div>
+        <div class="mb-gutter-md flex items-center justify-between">
+          <h3 class="font-headline text-title-md text-light-primary">{{ row.title }}</h3>
+          <a
+            routerLink="/san-pham"
+            [queryParams]="{ 'danh-muc': row.slug }"
+            class="font-body text-label-lg text-light-primary hover:underline"
+            >Xem thêm</a
+          >
+        </div>
+        <div class="grid grid-cols-2 items-stretch gap-gutter-sm lg:grid-cols-4 lg:gap-gutter-lg">
+          @for (product of row.products; track product.id) {
+            <app-product-card [product]="product" />
+          }
+        </div>
+      </div>
     }
   </div>
 </section>
