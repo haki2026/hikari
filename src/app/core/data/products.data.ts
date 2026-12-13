@@ -333,4 +333,46 @@ export const PRODUCTS: readonly Product[] = [
     ],
     reviews: [],
   },
+  // Nguồn: https://inochi.vn/products/binh-giu-nhiet-fuji-pace (lấy ngày 2026-12-13)
+  {
+    id: 'binh-giu-nhiet-fuji-pace',
+    sku: 'HNK.BFPA.0540NSS',
+    name: 'Bình giữ nhiệt Fuji Pace',
+    line: 'Dòng Fuji • Inox 316',
+    spec: 'Inox 316 • 2 màu Nâu sữa, Hồng cát',
+    badge: 'Inox 316',
+    category: 'bottle',
+    material: 'inox',
+    price: 439000,
+    rating: 0,
+    reviewCount: 0,
+    popular: 9,
+    colors: [
+      { name: 'Nâu sữa (Cream Brown)', image: img('placeholder') },
+      { name: 'Hồng cát (Sanddrift)', image: img('placeholder') },
+    ],
+    sizes: [{ label: 'Tiêu chuẩn', price: 439000 }],
+    headline: 'Bình giữ nhiệt Fuji, hai màu dịu nhẹ',
+    description:
+      'Bình giữ nhiệt Fuji Pace thuộc dòng Fuji, làm từ Inox 316 kết hợp nhựa PP và silicone. Bình có hai màu Nâu sữa và Hồng cát, dễ phối với đồ dùng hằng ngày.',
+    highlights: [
+      'Chất liệu gồm Inox 316, nhựa PP và silicone.',
+      'Hai màu để chọn: Nâu sữa (Cream Brown) và Hồng cát (Sanddrift).',
+      'Thuộc dòng Fuji, cùng dòng với bình Fuji 500ml nắp gỗ.',
+    ],
+    keySpecs: [
+      { label: 'Dòng sản phẩm', value: 'Fuji Pace' },
+      { label: 'Chất liệu', value: 'Inox 316 • Nhựa PP • Silicone' },
+      { label: 'Màu sắc', value: 'Nâu sữa • Hồng cát' },
+      WARRANTY_ROW,
+    ],
+    specs: [
+      { label: 'Dòng sản phẩm', value: 'Fuji Pace' },
+      { label: 'Loại sản phẩm', value: 'Bình giữ nhiệt' },
+      { label: 'Chất liệu', value: 'Inox 316, Nhựa PP, Silicone' },
+      { label: 'Màu sắc', value: 'Nâu sữa (Cream Brown), Hồng cát (Sanddrift)' },
+      WARRANTY_ROW,
+    ],
+    reviews: [],
+  },
 ];

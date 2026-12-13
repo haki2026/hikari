@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
+import { PRODUCTS } from './core/data/products.data';
 
 describe('routing', () => {
   let harness: RouterTestingHarness;
@@ -16,9 +17,9 @@ describe('routing', () => {
   const cards = () => harness.routeNativeElement!.querySelectorAll('app-product-card').length;
   const text = () => harness.routeNativeElement!.textContent ?? '';
 
-  it('lists the 8 products on /san-pham', async () => {
+  it('lists every product on /san-pham', async () => {
     await harness.navigateByUrl('/san-pham');
-    expect(cards()).toBe(8);
+    expect(cards()).toBe(PRODUCTS.length);
   });
 
   it('applies the filter from the query string', async () => {

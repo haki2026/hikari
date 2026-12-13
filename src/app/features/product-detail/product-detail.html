@@ -67,14 +67,16 @@
           <h1 class="text-balance font-headline text-headline-lg text-light-on-surface">{{ p.name }}</h1>
 
           <div class="flex flex-wrap items-center gap-gutter-md">
-            <div class="flex items-center gap-gutter-xs">
-              <app-icon name="star-fill" class="text-title-md text-light-primary" />
-              <span class="font-body text-label-lg tabular-nums text-light-on-surface">{{ stars(p.rating) }}</span>
-              <span class="font-body text-body-sm tabular-nums text-light-on-surface-variant"
-                >({{ p.reviewCount }} nhận xét từ khách hàng)</span
-              >
-            </div>
-            <span class="text-light-outline-variant" aria-hidden="true">|</span>
+            @if (p.reviewCount > 0) {
+              <div class="flex items-center gap-gutter-xs">
+                <app-icon name="star-fill" class="text-title-md text-light-primary" />
+                <span class="font-body text-label-lg tabular-nums text-light-on-surface">{{ stars(p.rating) }}</span>
+                <span class="font-body text-body-sm tabular-nums text-light-on-surface-variant"
+                  >({{ p.reviewCount }} nhận xét từ khách hàng)</span
+                >
+              </div>
+              <span class="text-light-outline-variant" aria-hidden="true">|</span>
+            }
             <span class="font-body text-label-sm text-light-secondary">Trưng bày tại Showroom</span>
           </div>
 
@@ -287,19 +289,25 @@
             <div
               class="flex max-w-xl flex-col gap-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-lg"
             >
-              <div class="flex items-center gap-gutter-xs">
-                <app-icon name="star-fill" class="text-title-md text-light-primary" />
-                <span class="font-body text-title-md tabular-nums text-light-on-surface"
-                  >{{ stars(p.rating) }} / 5</span
-                >
-                <span class="font-body text-body-sm tabular-nums text-light-on-surface-variant"
-                  >từ {{ p.reviewCount }} nhận xét</span
-                >
-              </div>
-              <p class="text-pretty font-body text-body-md text-light-on-surface-variant">
-                Nội dung nhận xét chi tiết đang được cập nhật. Quý khách có thể trải nghiệm trực tiếp
-                sản phẩm tại Showroom hoặc gọi {{ site.hotline }} để được tư vấn.
-              </p>
+              @if (p.reviewCount > 0) {
+                <div class="flex items-center gap-gutter-xs">
+                  <app-icon name="star-fill" class="text-title-md text-light-primary" />
+                  <span class="font-body text-title-md tabular-nums text-light-on-surface"
+                    >{{ stars(p.rating) }} / 5</span
+                  >
+                  <span class="font-body text-body-sm tabular-nums text-light-on-surface-variant"
+                    >từ {{ p.reviewCount }} nhận xét</span
+                  >
+                </div>
+                <p class="text-pretty font-body text-body-md text-light-on-surface-variant">
+                  Nội dung nhận xét chi tiết đang được cập nhật. Quý khách có thể trải nghiệm trực tiếp
+                  sản phẩm tại Showroom hoặc gọi {{ site.hotline }} để được tư vấn.
+                </p>
+              } @else {
+                <p class="text-pretty font-body text-body-md text-light-on-surface-variant">
+                  Chưa có đánh giá cho sản phẩm này.
+                </p>
+              }
             </div>
           }
         </div>

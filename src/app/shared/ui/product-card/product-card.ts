@@ -50,15 +50,17 @@ import { Icon } from '../icon/icon';
             <p class="font-body text-label-sm text-light-on-surface-variant sm:text-body-sm">
               {{ product().spec }}
             </p>
-            <div class="hidden items-center gap-gutter-xs text-light-on-surface-variant sm:flex">
-              <app-icon name="star-fill" class="text-body-md text-light-primary" />
-              <span class="font-body text-label-sm tabular-nums text-light-on-surface">{{
-                product().rating.toFixed(1)
-              }}</span>
-              <span class="font-body text-body-sm tabular-nums"
-                >({{ product().reviewCount }} nhận xét)</span
-              >
-            </div>
+            @if (product().reviewCount > 0) {
+              <div class="hidden items-center gap-gutter-xs text-light-on-surface-variant sm:flex">
+                <app-icon name="star-fill" class="text-body-md text-light-primary" />
+                <span class="font-body text-label-sm tabular-nums text-light-on-surface">{{
+                  product().rating.toFixed(1)
+                }}</span>
+                <span class="font-body text-body-sm tabular-nums"
+                  >({{ product().reviewCount }} nhận xét)</span
+                >
+              </div>
+            }
           }
         </div>
 

@@ -11,24 +11,20 @@ import {
 
 const filter = (patch: Partial<CatalogFilter>): CatalogFilter => ({ ...DEFAULT_FILTER, ...patch });
 const ids = (patch: Partial<CatalogFilter>) => filterProducts(PRODUCTS, filter(patch)).map((p) => p.id);
+const byPopularity = [...PRODUCTS].sort((a, b) => a.popular - b.popular);
 
 describe('filterProducts', () => {
   it('returns every product by best-seller rank by default', () => {
-    expect(ids({})).toEqual([
-      'hanabi-750',
-      'hanabi-1200',
-      'omi-pan-26',
-      'omi-pot-24',
-      'fuji-500',
-      'kuro-18',
-      'hanabi-420',
-      'combo-essential',
-    ]);
+    expect(ids({})).toEqual(byPopularity.map((p) => p.id));
   });
 
   it('filters by category', () => {
-    expect(ids({ category: 'bottle' })).toHaveLength(4);
-    expect(ids({ category: 'cookware' })).toHaveLength(4);
+    expect(ids({ category: 'bottle' })).toEqual(
+      byPopularity.filter((p) => p.category === 'bottle').map((p) => p.id),
+    );
+    expect(ids({ category: 'cookware' })).toEqual(
+      byPopularity.filter((p) => p.category === 'cookware').map((p) => p.id),
+    );
   });
 
   it('filters by material', () => {
@@ -40,7 +36,12 @@ describe('filterProducts', () => {
     const under = ids({ price: 'under-400' });
     expect(under).toEqual(expect.arrayContaining(['fuji-500', 'kuro-18', 'hanabi-420']));
     expect(under).not.toContain('omi-pan-26');
-    expect(ids({ price: '400-700' })).toEqual(['hanabi-750', 'hanabi-1200', 'omi-pan-26']);
+    expect(ids({ price: '400-700' })).toEqual(
+      byPopularity.filter((p) => p.price >= 400_000 && p.price <= 700_000).map((p) => p.id),
+    );
+    expect(ids({ price: '400-700' })).toEqual(
+      expect.arrayContaining(['hanabi-750', 'hanabi-1200', 'omi-pan-26']),
+    );
     expect(ids({ price: 'over-700' })).toEqual(['omi-pot-24', 'combo-essential']);
   });
 
@@ -58,8 +59,10 @@ describe('filterProducts', () => {
 
   it('searches names without caring about case or Vietnamese diacritics', () => {
     expect(ids({ query: 'CHAO CHONG DINH' })).toEqual(['omi-pan-26']);
-    expect(ids({ query: 'bình giữ nhiệt' })).toEqual(['hanabi-750', 'fuji-500']);
-    expect(ids({ query: 'binh giu nhiet' })).toEqual(['hanabi-750', 'fuji-500']);
+    const withDiacritics = ids({ query: 'bình giữ nhiệt' });
+    expect(withDiacritics).toEqual(expect.arrayContaining(['hanabi-750', 'fuji-500']));
+    expect(withDiacritics).not.toContain('hanabi-1200'); // "Ly giữ nhiệt", not a "bình"
+    expect(ids({ query: 'binh giu nhiet' })).toEqual(withDiacritics);
     expect(ids({ query: 'khong co san pham nay' })).toEqual([]);
   });
 
