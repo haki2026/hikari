@@ -29,9 +29,16 @@ const HEADERS = {
 };
 
 async function get(url, extra = {}) {
-  const res = await fetch(url, { headers: { ...HEADERS, ...extra }, signal: AbortSignal.timeout(30_000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return res;
+  // The storefront answers 429 when hit too fast: wait and retry a few times.
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(url, { headers: { ...HEADERS, ...extra }, signal: AbortSignal.timeout(30_000) });
+    if (res.ok) return res;
+    if ((res.status === 429 || res.status >= 500) && attempt < 5) {
+      await new Promise((r) => setTimeout(r, 1500 * attempt));
+      continue;
+    }
+    throw new Error(`HTTP ${res.status} for ${url}`);
+  }
 }
 const getJson = async (url) => (await get(url, { 'x-requested-with': 'XMLHttpRequest' })).json();
 
@@ -173,10 +180,12 @@ function galleryUrl(u) {
 async function pool(items, limit, fn) {
   const out = new Array(items.length);
   let next = 0;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await Promise.all(
     Array.from({ length: Math.min(limit, items.length) }, async () => {
       while (next < items.length) {
         const i = next++;
+        await sleep(300); // be gentle: the storefront rate-limits bursts
         out[i] = await fn(items[i], i);
       }
     }),
@@ -250,10 +259,12 @@ async function product(arg) {
 
   // Product page HTML: breadcrumb (category) + the description tab (text and infographic images).
   let html = '';
+  let pageError = null;
   try {
-    html = await (await get(dflt.pageUrl ?? `${BASE}/vi-vn/p/${encodeURIComponent(dflt.id)}.html`)).text();
-  } catch {
-    /* description falls back to the JSON field below */
+    // The master page (no ?dwvar_ query) carries the product-level description the visitor sees first.
+    html = await (await get((dflt.pageUrl ?? `${BASE}/vi-vn/p/${encodeURIComponent(dflt.id)}.html`).split('?')[0])).text();
+  } catch (e) {
+    pageError = String(e?.message ?? e); // description falls back to the (thin) JSON field below: re-run if this is set
   }
   const crumbs = [];
   for (const m of html.matchAll(/<script type="application\/ld\+json">\s*(\{[\s\S]*?\})\s*<\/script>/g)) {
@@ -264,8 +275,7 @@ async function product(arg) {
       /* ignore malformed block */
     }
   }
-  const tab = html.match(/<div class="product-tabs__description">([\s\S]*?)<\/div>\s*(?:<div class="recommendations"|<\/div>)/);
-  const descHtml = tab ? tab[1] : dflt.shortDescription;
+  const descHtml = divContent(html, '<div class="product-tabs__description">') ?? dflt.shortDescription;
 
   const descriptionImages = [
     ...new Set(
@@ -342,8 +352,24 @@ async function product(arg) {
     descriptionLines,
     specCandidates,
     /** LocknLock also exposes a star rating even with 0 reviews: do NOT copy it (reviewCount is 0). */
+    pageError,
     ignoredRating: { rating: first.rating ?? null, reviewCount: first.reviewCount ?? 0 },
   };
+}
+
+/** Inner HTML of the <div> that starts with `openTag`, balancing nested <div>s (descriptions contain many). */
+function divContent(html, openTag) {
+  const start = html.indexOf(openTag);
+  if (start < 0) return null;
+  const from = start + openTag.length;
+  const re = /<(\/?)div\b/gi;
+  re.lastIndex = from;
+  let depth = 1;
+  for (let m = re.exec(html); m; m = re.exec(html)) {
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) return html.slice(from, m.index);
+  }
+  return html.slice(from);
 }
 
 function combosSelected(attrs, v) {
