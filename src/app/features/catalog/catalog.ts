@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { SITE } from '../../core/config/site.config';
 import {
   CATEGORY_OPTIONS,
@@ -19,6 +19,8 @@ import {
   filterProducts,
   filterToParams,
   hasActiveFilters,
+  matchesPrice,
+  usefulOptions,
 } from '../../core/utils/catalog-filter';
 import { Breadcrumb, Crumb } from '../../shared/ui/breadcrumb/breadcrumb';
 import { Dropdown } from '../../shared/ui/dropdown/dropdown';
@@ -27,7 +29,7 @@ import { ProductCard } from '../../shared/ui/product-card/product-card';
 
 @Component({
   selector: 'app-catalog',
-  imports: [Breadcrumb, ProductCard, Dropdown, Icon, RouterLink],
+  imports: [Breadcrumb, ProductCard, Dropdown, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './catalog.html',
 })
@@ -37,9 +39,6 @@ export class Catalog {
   private readonly service = inject(ProductService);
 
   protected readonly site = SITE;
-  protected readonly categories = CATEGORY_OPTIONS;
-  protected readonly prices = PRICE_OPTIONS;
-  protected readonly materials = MATERIAL_OPTIONS;
   protected readonly sorts = SORT_OPTIONS;
   protected readonly crumbs: readonly Crumb[] = [
     { label: 'Trang chủ', link: '/' },
@@ -58,17 +57,55 @@ export class Catalog {
   protected readonly results = computed(() => filterProducts(this.service.products, this.filter()));
   protected readonly hasFilters = computed(() => hasActiveFilters(this.filter()));
 
+  /**
+   * Choices are derived from the catalogue itself: a category, price band or material with no
+   * product (and not currently selected) is not offered, and a filter that cannot split the list
+   * (fewer than two real choices) is hidden altogether.
+   */
+  protected readonly categories = computed(() => {
+    const inUse = this.service.categoriesInUse();
+    return usefulOptions(
+      CATEGORY_OPTIONS,
+      this.filter().category,
+      (id) => id !== 'all' && inUse.includes(id),
+    );
+  });
+  protected readonly prices = computed(() =>
+    usefulOptions(PRICE_OPTIONS, this.filter().price, (id) =>
+      this.service.products.some((p) => matchesPrice(p.price, id)),
+    ),
+  );
+  protected readonly materials = computed(() =>
+    usefulOptions(MATERIAL_OPTIONS, this.filter().material, (id) =>
+      this.service.products.some((p) => p.material === id),
+    ),
+  );
+  protected readonly showCategories = computed(() => this.categories().length > 2);
+  protected readonly showPrices = computed(() => this.prices().length > 2);
+  protected readonly showMaterials = computed(() => this.materials().length > 2);
+  /** Sorting and filtering only matter when there is more than one product. */
+  protected readonly showControls = computed(() => this.service.products.length > 1);
+
+  /** The page title follows the selected category. */
+  protected readonly heading = computed(
+    () => CATEGORY_OPTIONS.find((o) => o.id === this.filter().category)?.label ?? 'Tất cả sản phẩm',
+  );
+
   protected readonly categoryCounts = computed(() => ({
     all: this.service.countByCategory('all'),
     bottle: this.service.countByCategory('bottle'),
     cookware: this.service.countByCategory('cookware'),
   }));
 
-  protected readonly priceLabel = computed(() => `Giá: ${this.labelOf(this.prices, this.filter().price, 'Tất cả')}`);
-  protected readonly materialLabel = computed(
-    () => `Chất liệu: ${this.labelOf(this.materials, this.filter().material, 'Tất cả')}`,
+  protected readonly priceLabel = computed(
+    () => `Giá: ${this.labelOf(PRICE_OPTIONS, this.filter().price, 'Tất cả')}`,
   );
-  protected readonly sortLabel = computed(() => `Sắp xếp: ${this.labelOf(this.sorts, this.filter().sort)}`);
+  protected readonly materialLabel = computed(
+    () => `Chất liệu: ${this.labelOf(MATERIAL_OPTIONS, this.filter().material, 'Tất cả')}`,
+  );
+  protected readonly sortLabel = computed(
+    () => `Sắp xếp: ${this.labelOf(this.sorts, this.filter().sort)}`,
+  );
   protected readonly sortShortLabel = computed(
     () => this.sorts.find((o) => o.id === this.filter().sort)?.short ?? '',
   );

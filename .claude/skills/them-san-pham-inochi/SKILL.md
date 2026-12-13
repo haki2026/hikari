@@ -17,7 +17,7 @@ Yêu cầu của người dùng: **$ARGUMENTS**
 2. **Nhúng trực tiếp vào web**: sau khi đọc xong, ghi thẳng sản phẩm vào catalogue (dữ liệu + ảnh lưu trong repo), để nó hiện ngay ở `/san-pham` và `/san-pham/<id>` bằng component của site. Không iframe trang inochi.vn, không hotlink ảnh, không dẫn link mua hàng sang inochi.vn. Không hỏi xác nhận từng bước, trừ các trường hợp bắt buộc hỏi nêu bên dưới.
 3. **Đầy đủ tất cả thông tin**, từ ảnh đến chữ: toàn bộ ảnh sản phẩm, toàn bộ ảnh trong phần mô tả, mọi tab/mục của trang, mọi thông số, và cả dữ kiện chỉ nằm trong ảnh (đọc ảnh rồi chép thành chữ). "Đầy đủ" là đủ **dữ kiện**, không có nghĩa là sao chép nguyên văn câu quảng cáo.
 4. **Giá hiển thị là giá niêm yết** (xem định nghĩa ở bước 3), không phải giá khuyến mãi.
-5. **Chỉ giới thiệu sản phẩm, không giỏ hàng**: không thêm nút "Thêm vào giỏ / Mua ngay / Đặt hàng", ô số lượng, thanh toán, hay hiện giá khuyến mãi / % giảm. Nút hành động duy nhất là các nút sẵn có của site (Tìm Showroom gần nhất, Tư vấn qua hotline).
+5. **Chỉ giới thiệu sản phẩm, không giỏ hàng**: không thêm nút "Thêm vào giỏ / Mua ngay / Đặt hàng", ô số lượng, thanh toán, hay hiện giá khuyến mãi / % giảm. Site không còn chức năng Showroom. Nút hành động duy nhất là các nút sẵn có của site (Tư vấn qua hotline, Chia sẻ, sao chép mã SP).
 
 ## Công cụ
 
@@ -127,7 +127,7 @@ Người dùng đã yêu cầu đầy đủ ảnh, nên **luôn tải tất cả
 
 1. Chạy (nhớ PATH của node): `npx ng test --watch=false` rồi `npx ng build`. Cả hai phải xanh; nếu fail thì sửa nguyên nhân (thường là kỳ vọng test phụ thuộc dữ liệu, xem điều kiện tiên quyết số 2), không tắt test.
 2. Kiểm tra mọi đường dẫn ảnh trong dữ liệu (`colors[].image`, `gallery`, `detailImages`) đều tồn tại trong `public/`, và không còn URL `inochi.vn` / `hstatic.net` trong `src/`.
-3. **Xem lại bằng Chrome**: chạy `npm start` ở nền, mở `http://localhost:4200/san-pham` và `/san-pham/<id>` trong tab mới. Kiểm tra: thẻ sản phẩm có ảnh thật, giá là giá niêm yết, gallery và ảnh mô tả hiện đủ không vỡ ảnh, không có dòng "0.0 ★", **không có nút giỏ hàng / mua ngay**, tab thông số và tab đánh giá đúng. Xong thì đóng tab đã mở và tắt dev server.
+3. **Xem lại bằng Chrome**: chạy `npm start` ở nền, mở `http://localhost:4200/san-pham` và `/san-pham/<id>` trong tab mới. Kiểm tra: thẻ sản phẩm có ảnh thật, giá là giá niêm yết, gallery và ảnh mô tả hiện đủ không vỡ ảnh (ảnh mô tả hiện 3 ảnh đầu, bấm "Xem thêm" để mở hết; bấm ảnh chính để xem ảnh lớn), không có dòng "0.0 ★", **không có nút giỏ hàng / mua ngay**, tab thông số và tab đánh giá đúng. Xong thì đóng tab đã mở và tắt dev server.
 
 ### 7. Báo cáo
 
@@ -152,7 +152,7 @@ Trả lời ngắn gọn bằng tiếng Việt, gồm bảng: sản phẩm | tr�
 3. **Hỗ trợ gallery đầy đủ và ảnh mô tả.** Model và trang chi tiết hiện chỉ có một ảnh mỗi màu.
    - `src/app/core/models/product.model.ts`: thêm hai trường tuỳ chọn `gallery?: readonly string[]` (mọi ảnh sản phẩm, phần tử đầu là ảnh chính) và `detailImages?: readonly string[]` (ảnh trong phần mô tả), kèm chú thích như các trường khác; đường dẫn tính từ `<base href>`.
    - `product-detail.{ts,html}`: khi có `gallery`, ảnh chính lấy theo chỉ số gallery và hàng thumbnail liệt kê **toàn bộ** `gallery` (không chỉ theo màu); chọn màu thì chuyển ảnh chính sang ảnh của màu đó. Khi không có `gallery` thì giữ hành vi cũ (theo `colors`), để các sản phẩm cũ không đổi. Giữ nguyên style hiện có, ảnh dùng `loading="lazy"` (trừ ảnh chính), có `width`/`height` và `alt` có nghĩa.
-   - Tab "Mô tả sản phẩm": sau phần chữ, nếu có `detailImages` thì xếp dọc từng ảnh (rộng tối đa bằng cột nội dung, bo góc như card), `alt` dạng `<tên sản phẩm> — thông tin chi tiết <n>`.
+   - Tab "Mô tả sản phẩm": sau phần chữ, nếu có `detailImages` thì xếp dọc từng ảnh (rộng tối đa bằng cột nội dung, bo góc như card; hiện 3 ảnh đầu, nút "Xem thêm" mở phần còn lại), `alt` dạng `<tên sản phẩm> — thông tin chi tiết <n>`.
 4. **Không giỏ hàng.** Site hiện không có giỏ hàng / thanh toán và chỉ nêu "không phát sinh giao dịch trực tuyến". Giữ nguyên như vậy: khi thêm sản phẩm hay sửa component, không thêm nút mua, số lượng, giỏ hàng, hay link tới trang mua của inochi.vn.
 5. Trang chủ đã đếm số sản phẩm từ `ProductService`, nên không cần sửa gì ở đó.
 

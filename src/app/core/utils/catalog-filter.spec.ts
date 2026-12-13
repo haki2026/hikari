@@ -6,8 +6,11 @@ import {
   filterProducts,
   filterToParams,
   hasActiveFilters,
+  matchesPrice,
   normalizeText,
+  usefulOptions,
 } from './catalog-filter';
+import { MATERIAL_OPTIONS, PRICE_OPTIONS } from '../models/catalog.model';
 
 const filter = (patch: Partial<CatalogFilter>): CatalogFilter => ({ ...DEFAULT_FILTER, ...patch });
 const ids = (patch: Partial<CatalogFilter>) => filterProducts(PRODUCTS, filter(patch)).map((p) => p.id);
@@ -68,6 +71,29 @@ describe('filterProducts', () => {
     const before = PRODUCTS.map((p) => p.id);
     filterProducts(PRODUCTS, filter({ sort: 'price-desc' }));
     expect(PRODUCTS.map((p) => p.id)).toEqual(before);
+  });
+});
+
+describe('usefulOptions', () => {
+  const used = (list: typeof PRODUCTS) => (id: string) => list.some((p) => p.material === id);
+  const only = (...ids: string[]) => PRODUCTS.filter((p) => ids.includes(p.id));
+
+  it('keeps "all" and the options that match a product, and drops the rest', () => {
+    const options = usefulOptions(MATERIAL_OPTIONS, 'all', used(only('bottle-low', 'pan-stone')));
+    expect(options.map((o) => o.id)).toEqual(['all', 'inox', 'stone']);
+  });
+
+  it('keeps the currently selected option even when nothing matches it', () => {
+    const options = usefulOptions(MATERIAL_OPTIONS, 'ceramic', used(only('bottle-low')));
+    expect(options.map((o) => o.id)).toEqual(['all', 'inox', 'ceramic']);
+  });
+
+  it('works for price bands through matchesPrice', () => {
+    const cheap = only('bottle-low', 'saucepan-ceramic');
+    const options = usefulOptions(PRICE_OPTIONS, 'all', (id) =>
+      cheap.some((p) => matchesPrice(p.price, id)),
+    );
+    expect(options.map((o) => o.id)).toEqual(['all', 'under-400']);
   });
 });
 

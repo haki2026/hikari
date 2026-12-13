@@ -4,10 +4,11 @@ import { RouterOutlet } from '@angular/router';
 import { AnnouncementBar } from './layout/announcement-bar/announcement-bar';
 import { SiteFooter } from './layout/site-footer/site-footer';
 import { SiteHeader } from './layout/site-header/site-header';
+import { BackToTop } from './shared/ui/back-to-top/back-to-top';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, AnnouncementBar, SiteHeader, SiteFooter],
+  imports: [RouterOutlet, AnnouncementBar, SiteHeader, SiteFooter, BackToTop],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex min-h-screen flex-col' },
   template: `
@@ -23,6 +24,7 @@ import { SiteHeader } from './layout/site-header/site-header';
       <router-outlet />
     </main>
     <app-site-footer />
+    <app-back-to-top />
   `,
 })
 export class App {

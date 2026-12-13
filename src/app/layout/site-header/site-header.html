@@ -24,7 +24,7 @@
     </a>
 
     <nav aria-label="Danh mục chính" class="hidden items-center gap-gutter-lg lg:flex">
-      @for (item of navItems; track item.key) {
+      @for (item of navItems(); track item.key) {
         <a
           [routerLink]="item.path"
           [queryParams]="item.queryParams"
@@ -51,7 +51,7 @@
           #searchInput
           type="search"
           name="q"
-          placeholder="Tìm bình giữ nhiệt, chảo..."
+          placeholder="Tìm sản phẩm (nhấn /)"
           aria-label="Tìm kiếm sản phẩm"
           autocomplete="off"
           (input)="onSearch($any($event.target).value)"
@@ -70,18 +70,18 @@
       </button>
 
       <a
-        routerLink="/showroom"
-        aria-label="Hệ thống Showroom"
+        [href]="site.hotlineHref"
+        aria-label="Gọi hotline"
         class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-header-tint hover:bg-light-secondary-container lg:hidden"
       >
-        <app-icon name="storefront" class="text-2xl" />
+        <app-icon name="call" class="text-2xl" />
       </a>
       <a
-        routerLink="/showroom"
-        class="hidden items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-xs font-body text-label-sm text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container lg:inline-flex"
+        [href]="site.hotlineHref"
+        class="hidden items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-xs font-body text-label-sm tabular-nums text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container lg:inline-flex"
       >
-        <app-icon name="storefront" class="text-body-md" />
-        <span>Showroom</span>
+        <app-icon name="call" class="text-body-md" />
+        <span>{{ site.hotline }}</span>
       </a>
     </div>
   </div>
@@ -96,7 +96,7 @@
         #searchInput
         type="search"
         name="q"
-        placeholder="Tìm bình giữ nhiệt, nồi chảo..."
+        placeholder="Tìm sản phẩm"
         aria-label="Tìm kiếm sản phẩm"
         autocomplete="off"
         (input)="onSearch($any($event.target).value)"
@@ -140,7 +140,7 @@
           class="border-b border-light-outline-variant py-gutter-md font-body text-label-lg text-light-on-surface"
           >Trang chủ</a
         >
-        @for (item of navItems; track item.key) {
+        @for (item of navItems(); track item.key) {
           <a
             [routerLink]="item.path"
             [queryParams]="item.queryParams"
@@ -161,9 +161,9 @@
           <app-icon name="call" class="text-title-md" />
           <span>Hotline: {{ site.hotline }}</span>
         </a>
-        <p class="text-center font-body text-body-sm text-light-on-surface-variant">
-          Mở cửa: {{ site.hours }}
-        </p>
+        <app-open-status
+          class="justify-center font-body text-body-sm text-light-on-surface-variant"
+        />
       </div>
     </div>
   </div>

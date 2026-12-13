@@ -16,14 +16,23 @@
             class="absolute left-gutter-md top-gutter-md z-10 rounded-full bg-light-primary px-gutter-md py-gutter-xs font-body text-label-sm text-light-on-primary"
             >{{ p.badge }}</span
           >
-          <img
-            [src]="mainImage().src"
-            [alt]="mainImage().alt"
-            width="800"
-            height="800"
-            fetchpriority="high"
-            class="h-full w-full object-cover"
-          />
+          <button
+            #zoomButton
+            type="button"
+            aria-haspopup="dialog"
+            aria-label="Xem ảnh lớn"
+            (click)="openLightbox()"
+            class="block h-full w-full cursor-zoom-in"
+          >
+            <img
+              [src]="mainImage().src"
+              [alt]="mainImage().alt"
+              width="800"
+              height="800"
+              fetchpriority="high"
+              class="h-full w-full object-cover"
+            />
+          </button>
         </div>
 
         @if (images().length > 1) {
@@ -59,26 +68,28 @@
               class="inline-flex items-center rounded-full bg-light-secondary-container px-gutter-md py-gutter-xs font-body text-label-sm text-light-on-secondary-container"
               >{{ p.line }}</span
             >
-            <span class="font-body text-body-sm tabular-nums text-light-on-surface-variant"
-              >Mã SP: {{ p.sku }}</span
+            <button
+              type="button"
+              (click)="copySku(p.sku)"
+              aria-label="Sao chép mã sản phẩm"
+              class="inline-flex items-center gap-gutter-xs font-body text-body-sm tabular-nums text-light-on-surface-variant transition-colors duration-state-change hover:text-light-primary"
             >
+              <span>Mã SP: {{ p.sku }}</span>
+              <app-icon name="content-copy" class="text-body-md" />
+            </button>
           </div>
 
           <h1 class="text-balance font-headline text-headline-lg text-light-on-surface">{{ p.name }}</h1>
 
-          <div class="flex flex-wrap items-center gap-gutter-md">
-            @if (p.reviewCount > 0) {
-              <div class="flex items-center gap-gutter-xs">
-                <app-icon name="star-fill" class="text-title-md text-light-primary" />
-                <span class="font-body text-label-lg tabular-nums text-light-on-surface">{{ stars(p.rating) }}</span>
-                <span class="font-body text-body-sm tabular-nums text-light-on-surface-variant"
-                  >({{ p.reviewCount }} nhận xét từ khách hàng)</span
-                >
-              </div>
-              <span class="text-light-outline-variant" aria-hidden="true">|</span>
-            }
-            <span class="font-body text-label-sm text-light-secondary">Trưng bày tại Showroom</span>
-          </div>
+          @if (p.reviewCount > 0) {
+            <div class="flex items-center gap-gutter-xs">
+              <app-icon name="star-fill" class="text-title-md text-light-primary" />
+              <span class="font-body text-label-lg tabular-nums text-light-on-surface">{{ stars(p.rating) }}</span>
+              <span class="font-body text-body-sm tabular-nums text-light-on-surface-variant"
+                >({{ p.reviewCount }} nhận xét từ khách hàng)</span
+              >
+            </div>
+          }
 
           <div class="flex flex-wrap items-baseline gap-gutter-sm pt-gutter-sm tabular-nums">
             <span class="font-body text-body-md text-light-on-surface-variant">Giá niêm yết tham khảo:</span>
@@ -135,22 +146,26 @@
           }
         </div>
 
-        <!-- Showroom actions -->
-        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-          <a
-            routerLink="/showroom"
-            class="inline-flex min-h-11 min-w-[200px] flex-1 items-center justify-center gap-gutter-sm rounded-base bg-light-primary px-gutter-lg py-gutter-sm font-body text-label-lg text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
-          >
-            <app-icon name="storefront" class="text-title-md" />
-            <span>Tìm Showroom gần nhất</span>
-          </a>
-          <a
-            [href]="site.hotlineHref"
-            class="inline-flex min-h-11 items-center justify-center gap-gutter-xs rounded-base border border-light-primary bg-light-surface px-gutter-lg py-gutter-sm font-body text-label-lg text-light-primary transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"
-          >
-            <app-icon name="call" class="text-title-md" />
-            <span>Tư vấn: {{ site.hotline }}</span>
-          </a>
+        <!-- Contact actions -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a
+              [href]="site.hotlineHref"
+              class="inline-flex min-h-11 min-w-[200px] flex-1 items-center justify-center gap-gutter-sm rounded-base bg-light-primary px-gutter-lg py-gutter-sm font-body text-label-lg tabular-nums text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-primary-container"
+            >
+              <app-icon name="call" class="text-title-md" />
+              <span>Tư vấn: {{ site.hotline }}</span>
+            </a>
+            <button
+              type="button"
+              (click)="shareLink(p)"
+              class="inline-flex min-h-11 items-center justify-center gap-gutter-xs rounded-base border border-light-primary bg-light-surface px-gutter-lg py-gutter-sm font-body text-label-lg text-light-primary transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low"
+            >
+              <app-icon name="share" class="text-title-md" />
+              <span>Chia sẻ</span>
+            </button>
+          </div>
+          <app-open-status class="font-body text-body-sm text-light-on-surface-variant" />
         </div>
 
         <!-- Info card -->
@@ -171,12 +186,6 @@
                 đối với khả năng giữ nhiệt chân không
               }
             </span>
-          </li>
-          <li class="flex items-start gap-gutter-sm text-light-on-surface">
-            <app-icon name="storefront" class="mt-0.5 text-title-md text-light-primary" />
-            <span class="font-body text-body-md"
-              >Trải nghiệm thực tế sản phẩm tại Showroom Hà Nội &amp; TP. Hồ Chí Minh</span
-            >
           </li>
         </ul>
       </div>
@@ -232,7 +241,7 @@
             </ul>
             @if (p.detailImages?.length) {
               <div class="flex flex-col gap-gutter-md pt-gutter-md">
-                @for (src of p.detailImages; track src; let n = $index) {
+                @for (src of visibleDetailImages(); track src; let n = $index) {
                   <img
                     [src]="src"
                     [alt]="p.name + ' — thông tin chi tiết ' + (n + 1)"
@@ -241,6 +250,24 @@
                     loading="lazy"
                     class="h-auto w-full rounded-md border border-light-outline-variant"
                   />
+                }
+                @if (hiddenDetailCount() > 0) {
+                  <button
+                    type="button"
+                    [attr.aria-expanded]="detailsExpanded()"
+                    (click)="detailsExpanded.set(!detailsExpanded())"
+                    class="inline-flex items-center justify-center gap-gutter-xs self-center rounded-base border border-light-primary bg-light-surface px-gutter-lg py-gutter-sm font-body text-label-lg text-light-primary transition-colors duration-state-change hover:bg-light-surface-container-low"
+                  >
+                    <span>{{
+                      detailsExpanded() ? 'Thu gọn' : 'Xem thêm thông tin chi tiết (' + hiddenDetailCount() + ' ảnh)'
+                    }}</span>
+                    <app-icon
+                      name="arrow-forward"
+                      class="text-title-md"
+                      [class.rotate-90]="!detailsExpanded()"
+                      [class.-rotate-90]="detailsExpanded()"
+                    />
+                  </button>
                 }
               </div>
             }
@@ -314,8 +341,8 @@
                   >
                 </div>
                 <p class="text-pretty font-body text-body-md text-light-on-surface-variant">
-                  Nội dung nhận xét chi tiết đang được cập nhật. Quý khách có thể trải nghiệm trực tiếp
-                  sản phẩm tại Showroom hoặc gọi {{ site.hotline }} để được tư vấn.
+                  Nội dung nhận xét chi tiết đang được cập nhật. Quý khách có thể gọi {{ site.hotline }} để
+                  được tư vấn.
                 </p>
               } @else {
                 <p class="text-pretty font-body text-body-md text-light-on-surface-variant">
@@ -328,6 +355,60 @@
       }
     }
   </section>
+
+  <!-- Photo viewer -->
+  @if (lightboxOpen()) {
+    <div
+      #lightbox
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-gutter-md"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="'Ảnh sản phẩm ' + p.name"
+      (click)="closeLightbox()"
+      (touchstart)="onTouchStart($event)"
+      (touchend)="onTouchEnd($event)"
+    >
+      <button
+        #lightboxClose
+        type="button"
+        aria-label="Đóng ảnh"
+        (click)="closeLightbox(); $event.stopPropagation()"
+        class="absolute right-gutter-md top-gutter-md inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+      >
+        <app-icon name="close" class="text-2xl" />
+      </button>
+      @if (images().length > 1) {
+        <button
+          type="button"
+          aria-label="Ảnh trước"
+          (click)="stepImage(-1); $event.stopPropagation()"
+          class="absolute left-gutter-sm top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 lg:left-gutter-lg"
+        >
+          <app-icon name="chevron-right" class="rotate-180 text-2xl" />
+        </button>
+        <button
+          type="button"
+          aria-label="Ảnh sau"
+          (click)="stepImage(1); $event.stopPropagation()"
+          class="absolute right-gutter-sm top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 lg:right-gutter-lg"
+        >
+          <app-icon name="chevron-right" class="text-2xl" />
+        </button>
+      }
+      <img
+        [src]="mainImage().src"
+        [alt]="mainImage().alt"
+        class="max-h-[85vh] max-w-full rounded-md object-contain"
+        (click)="$event.stopPropagation()"
+      />
+      <p
+        aria-live="polite"
+        class="absolute bottom-gutter-md left-1/2 -translate-x-1/2 font-body text-label-sm tabular-nums text-white"
+      >
+        {{ imageIndex() + 1 }} / {{ images().length }}
+      </p>
+    </div>
+  }
 
   <!-- Related products -->
   @if (related().length > 0) {
@@ -343,6 +424,21 @@
       </div>
     </section>
   }
+
+  <!-- Confirmation after copying a link or code -->
+  <div
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-gutter-lg left-1/2 z-50 -translate-x-1/2"
+  >
+    @if (notice()) {
+      <p
+        class="rounded-full bg-light-primary px-gutter-lg py-gutter-sm font-body text-label-sm text-light-on-primary shadow-md"
+      >
+        {{ notice() }}
+      </p>
+    }
+  </div>
 } @else {
   <div class="mx-auto max-w-7xl px-gutter-md py-gutter-md lg:px-page-margin">
     <app-breadcrumb [items]="crumbs()" />

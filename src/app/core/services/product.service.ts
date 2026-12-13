@@ -16,6 +16,11 @@ export class ProductService {
       : this.products.filter((p) => p.category === category).length;
   }
 
+  /** Categories that currently have at least one product (used to hide empty ones in the UI). */
+  categoriesInUse(): readonly CategoryId[] {
+    return [...new Set(this.products.map((p) => p.category))];
+  }
+
   /** Best sellers first. */
   bestSellers(count: number): Product[] {
     return [...this.products].sort((a, b) => a.popular - b.popular).slice(0, count);

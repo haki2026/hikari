@@ -1,20 +1,29 @@
+import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  ElementRef,
+  Injector,
+  afterNextRender,
   computed,
   effect,
   inject,
   input,
   linkedSignal,
+  signal,
+  viewChild,
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { SITE, titleOf } from '../../core/config/site.config';
 import { CATEGORY_LABELS, CATEGORY_OPTIONS } from '../../core/models/catalog.model';
+import { Product } from '../../core/models/product.model';
 import { VndPipe } from '../../core/pipes/vnd.pipe';
 import { ProductService } from '../../core/services/product.service';
 import { Breadcrumb, Crumb } from '../../shared/ui/breadcrumb/breadcrumb';
 import { Icon } from '../../shared/ui/icon/icon';
+import { OpenStatus } from '../../shared/ui/open-status/open-status';
 import { ProductCard } from '../../shared/ui/product-card/product-card';
 
 type TabId = 'desc' | 'specs' | 'reviews';
@@ -25,6 +34,9 @@ interface GalleryImage {
   label: string;
 }
 
+/** Description photos shown before "Xem thêm"; the rest are one click away. */
+const DETAIL_PREVIEW = 3;
+
 const TABS: readonly { id: TabId; label: string }[] = [
   { id: 'desc', label: 'Mô tả sản phẩm' },
   { id: 'specs', label: 'Thông số kỹ thuật' },
@@ -33,14 +45,17 @@ const TABS: readonly { id: TabId; label: string }[] = [
 
 @Component({
   selector: 'app-product-detail',
-  imports: [Breadcrumb, ProductCard, Icon, RouterLink, VndPipe],
+  imports: [Breadcrumb, ProductCard, Icon, OpenStatus, RouterLink, VndPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown)': 'onKeydown($event)' },
   templateUrl: './product-detail.html',
 })
 export class ProductDetail {
   private readonly service = inject(ProductService);
   private readonly titleService = inject(Title);
   private readonly meta = inject(Meta);
+  private readonly document = inject(DOCUMENT);
+  private readonly injector = inject(Injector);
 
   protected readonly site = SITE;
 
@@ -98,6 +113,33 @@ export class ProductDetail {
     return p ? this.service.related(p, 4) : [];
   });
 
+  /** Description photos: a few at first, all of them after "Xem thêm". */
+  protected readonly detailsExpanded = linkedSignal(() => {
+    this.product();
+    return false;
+  });
+  protected readonly visibleDetailImages = computed(() => {
+    const all = this.product()?.detailImages ?? [];
+    return this.detailsExpanded() ? all : all.slice(0, DETAIL_PREVIEW);
+  });
+  protected readonly hiddenDetailCount = computed(
+    () => (this.product()?.detailImages?.length ?? 0) - DETAIL_PREVIEW,
+  );
+
+  // Full-screen photo viewer (click the main photo; arrows / swipe / Esc).
+  protected readonly lightboxOpen = linkedSignal(() => {
+    this.product();
+    return false;
+  });
+  private readonly lightbox = viewChild<ElementRef<HTMLElement>>('lightbox');
+  private readonly lightboxClose = viewChild<ElementRef<HTMLButtonElement>>('lightboxClose');
+  private readonly zoomButton = viewChild<ElementRef<HTMLButtonElement>>('zoomButton');
+  private touchStartX = 0;
+
+  /** Short confirmation shown after copying a link or code (clears itself). */
+  protected readonly notice = signal('');
+  private noticeTimer: ReturnType<typeof setTimeout> | undefined;
+
   protected readonly tabs = computed(() =>
     TABS.map((t) =>
       t.id === 'reviews' ? { ...t, label: `${t.label} (${this.product()?.reviewCount ?? 0})` } : t,
@@ -121,6 +163,17 @@ export class ProductDetail {
   });
 
   constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.noticeTimer));
+
+    // Lock page scroll while the photo viewer is open.
+    effect((onCleanup) => {
+      if (!this.lightboxOpen()) return;
+      const body = this.document.body;
+      const previous = body.style.overflow;
+      body.style.overflow = 'hidden';
+      onCleanup(() => (body.style.overflow = previous));
+    });
+
     effect(() => {
       const p = this.product();
       this.titleService.setTitle(titleOf(p?.name ?? 'Không tìm thấy sản phẩm'));
@@ -143,6 +196,93 @@ export class ProductDetail {
     this.imageIndex.set(index);
     const at = this.product()?.colors.findIndex((c) => c.image === this.images()[index]?.src) ?? -1;
     if (at >= 0) this.colorIndex.set(at);
+  }
+
+  protected openLightbox(): void {
+    this.lightboxOpen.set(true);
+    afterNextRender(() => this.lightboxClose()?.nativeElement.focus(), { injector: this.injector });
+  }
+
+  protected closeLightbox(): void {
+    this.lightboxOpen.set(false);
+    this.zoomButton()?.nativeElement.focus();
+  }
+
+  protected stepImage(delta: number): void {
+    const count = this.images().length;
+    if (count > 1) this.selectImage((this.imageIndex() + delta + count) % count);
+  }
+
+  protected onTouchStart(event: TouchEvent): void {
+    this.touchStartX = event.changedTouches[0].clientX;
+  }
+
+  protected onTouchEnd(event: TouchEvent): void {
+    const dx = event.changedTouches[0].clientX - this.touchStartX;
+    if (Math.abs(dx) > 50) this.stepImage(dx < 0 ? 1 : -1);
+  }
+
+  protected onKeydown(event: KeyboardEvent): void {
+    if (!this.lightboxOpen()) return;
+    if (event.key === 'Tab') return this.trapFocus(event);
+    if (event.key === 'Escape') this.closeLightbox();
+    else if (event.key === 'ArrowLeft') this.stepImage(-1);
+    else if (event.key === 'ArrowRight') this.stepImage(1);
+    else return;
+    event.preventDefault();
+  }
+
+  /** Keeps Tab / Shift+Tab inside the open photo viewer. */
+  private trapFocus(event: KeyboardEvent): void {
+    const buttons = Array.from(
+      this.lightbox()?.nativeElement.querySelectorAll<HTMLElement>('button') ?? [],
+    );
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (!first || !last) return;
+    const active = this.document.activeElement;
+    if (event.shiftKey && active === first) {
+      last.focus();
+      event.preventDefault();
+    } else if (!event.shiftKey && active === last) {
+      first.focus();
+      event.preventDefault();
+    }
+  }
+
+  /** Phones get the native share sheet; elsewhere the page link is simply copied. */
+  protected async shareLink(product: Product): Promise<void> {
+    const win = this.document.defaultView;
+    const url = win?.location.href ?? '';
+    const nav = win?.navigator;
+    if (nav?.share && win?.matchMedia?.('(pointer: coarse)').matches) {
+      try {
+        await nav.share({ title: product.name, url });
+      } catch (error) {
+        if ((error as DOMException).name !== 'AbortError') await this.copy(url, 'Đã sao chép liên kết');
+      }
+      return;
+    }
+    await this.copy(url, 'Đã sao chép liên kết');
+  }
+
+  protected copySku(sku: string): Promise<void> {
+    return this.copy(sku, 'Đã sao chép mã sản phẩm');
+  }
+
+  private async copy(text: string, done: string): Promise<void> {
+    try {
+      await this.document.defaultView?.navigator.clipboard.writeText(text);
+      this.flash(done);
+    } catch {
+      this.flash('Không sao chép được, vui lòng thử lại');
+    }
+  }
+
+  private flash(message: string): void {
+    clearTimeout(this.noticeTimer);
+    this.notice.set(message);
+    this.noticeTimer = setTimeout(() => this.notice.set(''), 2200);
   }
 
   protected selectSize(index: number): void {

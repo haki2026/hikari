@@ -16,20 +16,21 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { NAV_ITEMS, NavItem, SITE } from '../../core/config/site.config';
+import { NAV_ITEMS, NavItem, SITE, visibleNavItems } from '../../core/config/site.config';
 import { CATEGORY_OPTIONS } from '../../core/models/catalog.model';
 import { ProductService } from '../../core/services/product.service';
 import { Icon } from '../../shared/ui/icon/icon';
+import { OpenStatus } from '../../shared/ui/open-status/open-status';
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, OpenStatus],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     // `sticky` must live on the host: a sticky element cannot leave its parent, and the parent of
     // the inner <header> would be this (same-height) host element.
     class: 'sticky top-0 z-30 block',
-    '(document:keydown.escape)': 'onEscape()',
+    '(document:keydown)': 'onKeydown($event)',
   },
   templateUrl: './site-header.html',
 })
@@ -40,7 +41,10 @@ export class SiteHeader {
   private readonly injector = inject(Injector);
 
   protected readonly site = SITE;
-  protected readonly navItems = NAV_ITEMS;
+  /** Category links appear only when there are at least two categories to choose from. */
+  protected readonly navItems = computed(() =>
+    visibleNavItems(NAV_ITEMS, this.products.categoriesInUse()),
+  );
 
   protected readonly menuOpen = signal(false);
   protected readonly searchOpen = signal(false);
@@ -58,7 +62,7 @@ export class SiteHeader {
   );
   private readonly tree = computed(() => this.router.parseUrl(this.url()));
 
-  /** Identifies which nav item is current, e.g. "catalog:binh-giu-nhiet", "showroom". */
+  /** Identifies which nav item is current, e.g. "catalog:binh-giu-nhiet", "warranty". */
   protected readonly activeKey = computed(() => {
     const tree = this.tree();
     const segments = tree.root.children['primary']?.segments.map((s) => s.path) ?? [];
@@ -70,7 +74,6 @@ export class SiteHeader {
       }
       return `catalog:${tree.queryParams['danh-muc'] ?? ''}`;
     }
-    if (segments[0] === 'showroom') return 'showroom';
     if (segments[0] === 'bao-hanh') return 'warranty';
     return '';
   });
@@ -127,9 +130,20 @@ export class SiteHeader {
     }
   }
 
-  protected onEscape(): void {
-    if (this.menuOpen()) this.closeMenu();
-    else this.searchOpen.set(false);
+  protected onKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      if (this.menuOpen()) this.closeMenu();
+      else this.searchOpen.set(false);
+      return;
+    }
+    // "/" jumps to the search box, like on most large sites (ignored while typing somewhere).
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('input, textarea, select, [contenteditable]')) return;
+    event.preventDefault();
+    const visible = this.searchInputs().find((ref) => ref.nativeElement.offsetParent !== null);
+    if (visible) visible.nativeElement.focus();
+    else this.toggleSearch();
   }
 
   protected onSearch(value: string): void {

@@ -20,11 +20,6 @@ export const routes: Routes = [
       import('./features/product-detail/product-detail').then((m) => m.ProductDetail),
   },
   {
-    path: 'showroom',
-    title: titleOf('Hệ thống Showroom'),
-    loadComponent: () => import('./features/showroom/showroom').then((m) => m.Showroom),
-  },
-  {
     path: 'bao-hanh',
     title: titleOf('Chính sách bảo hành'),
     loadComponent: () => import('./features/warranty/warranty').then((m) => m.Warranty),

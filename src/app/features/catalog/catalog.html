@@ -3,70 +3,25 @@
   <app-breadcrumb [items]="crumbs" />
 </div>
 
-<!-- Collection hero banner -->
-<section class="mx-auto mb-gutter-md max-w-7xl px-gutter-md lg:mb-gutter-xl lg:px-page-margin">
-  <div
-    class="relative flex min-h-[180px] items-center overflow-hidden rounded-md border border-light-outline-variant bg-light-surface-container-low lg:min-h-[280px] lg:rounded-lg"
-  >
-    <img
-      src="images/hero.svg"
-      alt="Bộ sưu tập bình giữ nhiệt và nồi chảo Kanso Home trên bàn bếp hiện đại"
-      width="1600"
-      height="640"
-      fetchpriority="high"
-      class="absolute inset-0 h-full w-full object-cover object-right"
-    />
-    <div
-      class="absolute inset-0 bg-gradient-to-r from-light-surface via-light-surface/90 via-40% to-light-surface/30 lg:to-transparent lg:to-60%"
-    ></div>
-    <div
-      class="relative z-10 flex max-w-[260px] flex-col gap-gutter-xs p-gutter-md lg:max-w-[58%] lg:gap-gutter-md lg:p-gutter-xl"
-    >
-      <span
-        class="inline-flex self-start rounded-full bg-light-secondary-container px-gutter-sm py-gutter-xs font-body text-label-sm text-light-on-secondary-container lg:px-gutter-md"
-      >
-        <span class="lg:hidden">Catalogue 2026</span>
-        <span class="hidden lg:inline">Catalogue sản phẩm 2026 • Bình giữ nhiệt &amp; Nồi chảo</span>
-      </span>
-      <h1
-        class="text-balance font-headline text-display-lg-mobile text-light-primary lg:text-display-lg"
-      >
-        GIỮ NHIỆT TRỌN VẸN — BẾP ẤM CHUẨN NHẬT
-      </h1>
-      <p class="text-pretty font-body text-body-sm text-light-on-surface-variant lg:hidden">
-        Inox 304 an toàn • Bảo hành {{ site.warrantyMonths }} tháng
-      </p>
-      <p class="hidden max-w-prose text-pretty font-body text-body-md text-light-on-surface-variant lg:block">
-        Khám phá thông số chi tiết, chất liệu Inox 304 an toàn sức khỏe và lớp phủ chống dính vân đá
-        bền bỉ từ {{ site.brand }}.
-      </p>
-      <div class="hidden flex-wrap items-center gap-gutter-lg pt-gutter-xs lg:flex">
-        <div class="inline-flex items-center gap-gutter-xs text-light-primary">
-          <app-icon name="verified-user" class="text-title-md" />
-          <span class="font-body text-label-sm">Inox 304 chuẩn Nhật</span>
-        </div>
-        <div class="inline-flex items-center gap-gutter-xs text-light-primary">
-          <app-icon name="workspace-premium" class="text-title-md" />
-          <span class="font-body text-label-sm">Bảo hành chính hãng {{ site.warrantyMonths }} tháng</span>
-        </div>
-        <div class="inline-flex items-center gap-gutter-xs text-light-primary">
-          <app-icon name="storefront" class="text-title-md" />
-          <span class="font-body text-label-sm">Trưng bày tại Showroom toàn quốc</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<!-- Heading -->
+<section class="mx-auto max-w-7xl px-gutter-md pb-gutter-md lg:px-page-margin lg:pb-gutter-lg">
+  <h1 class="text-balance font-headline text-display-lg-mobile text-light-primary lg:text-display-lg">
+    {{ heading() }}
+  </h1>
+  <p class="pt-gutter-xs font-body text-body-md text-light-on-surface-variant">
+    Thông số chi tiết từng sản phẩm {{ site.brand }}.
+  </p>
 </section>
 
-<!-- Category chips + filter / sort controls -->
+<!-- Categories, filters and sorting (each appears only when it has something to choose from) -->
 <section class="mx-auto mb-gutter-md flex max-w-7xl flex-col gap-gutter-sm px-gutter-md lg:mb-gutter-lg lg:gap-gutter-md lg:px-page-margin">
-  <div class="flex items-center justify-between gap-gutter-md">
+  @if (showCategories()) {
     <div
       class="-mx-gutter-md flex min-w-0 items-center gap-gutter-xs overflow-x-auto px-gutter-md pb-gutter-xs lg:mx-0 lg:flex-wrap lg:gap-gutter-sm lg:overflow-visible lg:px-0 lg:pb-0"
       role="group"
       aria-label="Danh mục sản phẩm"
     >
-      @for (category of categories; track category.id) {
+      @for (category of categories(); track category.id) {
         <button
           type="button"
           [attr.aria-pressed]="filter().category === category.id"
@@ -79,143 +34,158 @@
         </button>
       }
     </div>
+  }
 
-    <p
-      aria-live="polite"
-      class="hidden shrink-0 font-body text-body-sm tabular-nums text-light-on-surface-variant lg:block"
+  @if (showControls()) {
+    <!-- Desktop filter row -->
+    <div
+      class="hidden flex-wrap items-center justify-between gap-gutter-md border-y border-light-outline-variant py-gutter-sm lg:flex"
     >
-      Hiển thị {{ results().length }} sản phẩm
-    </p>
-  </div>
-
-  <!-- Desktop filter row -->
-  <div
-    class="hidden flex-wrap items-center justify-between gap-gutter-md border-y border-light-outline-variant py-gutter-sm lg:flex"
-  >
-    <div class="flex flex-wrap items-center gap-gutter-md">
-      <div class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant">
-        <app-icon name="filter-alt" class="text-title-md" />
-        <span class="font-body text-label-lg">Lọc theo</span>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        @if (showPrices() || showMaterials()) {
+          <div class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant">
+            <app-icon name="filter-alt" class="text-title-md" />
+            <span class="font-body text-label-lg">Lọc theo</span>
+          </div>
+        }
+        @if (showPrices()) {
+          <app-dropdown
+            class="inline-block"
+            ariaLabel="Lọc theo giá"
+            [options]="prices()"
+            [value]="filter().price"
+            [buttonLabel]="priceLabel()"
+            (selected)="setPrice($event)"
+          />
+        }
+        @if (showMaterials()) {
+          <app-dropdown
+            class="inline-block"
+            ariaLabel="Lọc theo chất liệu"
+            [options]="materials()"
+            [value]="filter().material"
+            [buttonLabel]="materialLabel()"
+            (selected)="setMaterial($event)"
+          />
+        }
+        @if (hasFilters()) {
+          <button
+            type="button"
+            (click)="reset()"
+            class="font-body text-label-sm text-light-primary underline hover:opacity-80"
+          >
+            Xóa bộ lọc
+          </button>
+        }
       </div>
       <app-dropdown
         class="inline-block"
-        ariaLabel="Lọc theo giá"
-        [options]="prices"
-        [value]="filter().price"
-        [buttonLabel]="priceLabel()"
-        (selected)="setPrice($event)"
-      />
-      <app-dropdown
-        class="inline-block"
-        ariaLabel="Lọc theo chất liệu"
-        [options]="materials"
-        [value]="filter().material"
-        [buttonLabel]="materialLabel()"
-        (selected)="setMaterial($event)"
-      />
-      @if (hasFilters()) {
-        <button
-          type="button"
-          (click)="reset()"
-          class="font-body text-label-sm text-light-primary underline hover:opacity-80"
-        >
-          Xóa bộ lọc
-        </button>
-      }
-    </div>
-    <app-dropdown
-      class="inline-block"
-      ariaLabel="Sắp xếp sản phẩm"
-      icon="swap-vert"
-      align="end"
-      [options]="sorts"
-      [value]="filter().sort"
-      [buttonLabel]="sortLabel()"
-      (selected)="setSort($event)"
-    />
-  </div>
-
-  <!-- Mobile filter bar -->
-  <div class="lg:hidden">
-    <div class="grid grid-cols-2 gap-gutter-sm border-y border-light-outline-variant py-gutter-sm">
-      <button
-        type="button"
-        aria-controls="mobile-filter-panel"
-        [attr.aria-expanded]="panelOpen()"
-        (click)="panelOpen.set(!panelOpen())"
-        class="inline-flex items-center justify-center gap-gutter-xs rounded-base border border-dashed border-light-outline bg-light-surface px-gutter-sm py-gutter-sm font-body text-label-sm text-light-on-surface"
-      >
-        <app-icon name="filter-alt" class="text-title-md" />
-        <span>Lọc theo giá &amp; chất liệu</span>
-      </button>
-      <app-dropdown
-        class="block"
-        [compact]="true"
         ariaLabel="Sắp xếp sản phẩm"
         icon="swap-vert"
         align="end"
         [options]="sorts"
         [value]="filter().sort"
-        [buttonLabel]="sortShortLabel()"
+        [buttonLabel]="sortLabel()"
         (selected)="setSort($event)"
       />
     </div>
 
-    @if (panelOpen()) {
+    <!-- Mobile filter bar -->
+    <div class="lg:hidden">
       <div
-        id="mobile-filter-panel"
-        class="mt-gutter-sm flex flex-col gap-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md"
+        class="grid gap-gutter-sm border-y border-light-outline-variant py-gutter-sm"
+        [class.grid-cols-2]="showPrices() || showMaterials()"
       >
-        <div class="flex flex-col gap-gutter-xs" role="group" aria-label="Khoảng giá">
-          <span class="font-body text-label-sm text-light-on-surface">Khoảng giá</span>
-          <div class="flex flex-wrap gap-gutter-xs">
-            @for (price of prices; track price.id) {
-              <button
-                type="button"
-                [attr.aria-pressed]="filter().price === price.id"
-                (click)="setPrice(price.id)"
-                class="rounded-full border px-gutter-sm py-gutter-xs font-body text-label-sm"
-                [class]="chipClass(filter().price === price.id)"
-              >
-                {{ price.short }}
-              </button>
-            }
-          </div>
-        </div>
-        <div class="flex flex-col gap-gutter-xs" role="group" aria-label="Chất liệu">
-          <span class="font-body text-label-sm text-light-on-surface">Chất liệu</span>
-          <div class="flex flex-wrap gap-gutter-xs">
-            @for (material of materials; track material.id) {
-              <button
-                type="button"
-                [attr.aria-pressed]="filter().material === material.id"
-                (click)="setMaterial(material.id)"
-                class="rounded-full border px-gutter-sm py-gutter-xs font-body text-label-sm"
-                [class]="chipClass(filter().material === material.id)"
-              >
-                {{ material.short }}
-              </button>
-            }
-          </div>
-        </div>
+        @if (showPrices() || showMaterials()) {
+          <button
+            type="button"
+            aria-controls="mobile-filter-panel"
+            [attr.aria-expanded]="panelOpen()"
+            (click)="panelOpen.set(!panelOpen())"
+            class="inline-flex items-center justify-center gap-gutter-xs rounded-base border border-dashed border-light-outline bg-light-surface px-gutter-sm py-gutter-sm font-body text-label-sm text-light-on-surface"
+          >
+            <app-icon name="filter-alt" class="text-title-md" />
+            <span>Bộ lọc</span>
+          </button>
+        }
+        <app-dropdown
+          class="block"
+          [compact]="true"
+          ariaLabel="Sắp xếp sản phẩm"
+          icon="swap-vert"
+          align="end"
+          [options]="sorts"
+          [value]="filter().sort"
+          [buttonLabel]="sortShortLabel()"
+          (selected)="setSort($event)"
+        />
       </div>
-    }
 
-    <div class="flex items-center justify-between pt-gutter-sm">
-      <p aria-live="polite" class="font-body text-body-sm tabular-nums text-light-on-surface-variant">
-        {{ results().length }} sản phẩm
-      </p>
-      @if (hasFilters()) {
-        <button type="button" (click)="reset()" class="font-body text-label-sm text-light-primary underline">
-          Xóa bộ lọc
-        </button>
+      @if (panelOpen()) {
+        <div
+          id="mobile-filter-panel"
+          class="mt-gutter-sm flex flex-col gap-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md"
+        >
+          @if (showPrices()) {
+            <div class="flex flex-col gap-gutter-xs" role="group" aria-label="Khoảng giá">
+              <span class="font-body text-label-sm text-light-on-surface">Khoảng giá</span>
+              <div class="flex flex-wrap gap-gutter-xs">
+                @for (price of prices(); track price.id) {
+                  <button
+                    type="button"
+                    [attr.aria-pressed]="filter().price === price.id"
+                    (click)="setPrice(price.id)"
+                    class="rounded-full border px-gutter-sm py-gutter-xs font-body text-label-sm"
+                    [class]="chipClass(filter().price === price.id)"
+                  >
+                    {{ price.short }}
+                  </button>
+                }
+              </div>
+            </div>
+          }
+          @if (showMaterials()) {
+            <div class="flex flex-col gap-gutter-xs" role="group" aria-label="Chất liệu">
+              <span class="font-body text-label-sm text-light-on-surface">Chất liệu</span>
+              <div class="flex flex-wrap gap-gutter-xs">
+                @for (material of materials(); track material.id) {
+                  <button
+                    type="button"
+                    [attr.aria-pressed]="filter().material === material.id"
+                    (click)="setMaterial(material.id)"
+                    class="rounded-full border px-gutter-sm py-gutter-xs font-body text-label-sm"
+                    [class]="chipClass(filter().material === material.id)"
+                  >
+                    {{ material.short }}
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        </div>
       }
     </div>
+  }
+
+  <div class="flex items-center justify-between gap-gutter-md">
+    <p aria-live="polite" class="font-body text-body-sm tabular-nums text-light-on-surface-variant">
+      {{ results().length }} sản phẩm
+    </p>
+    @if (hasFilters() && !showControls()) {
+      <button type="button" (click)="reset()" class="font-body text-label-sm text-light-primary underline">
+        Xóa bộ lọc
+      </button>
+    }
+    @if (hasFilters() && showControls()) {
+      <button type="button" (click)="reset()" class="font-body text-label-sm text-light-primary underline lg:hidden">
+        Xóa bộ lọc
+      </button>
+    }
   </div>
 </section>
 
 <!-- Product grid -->
-<section class="mx-auto mb-gutter-xl max-w-7xl px-gutter-md lg:mb-section lg:px-page-margin">
+<section class="mx-auto mb-section max-w-7xl px-gutter-md lg:px-page-margin">
   @if (results().length > 0) {
     <div class="grid grid-cols-2 items-stretch gap-gutter-sm md:grid-cols-3 lg:grid-cols-4 lg:gap-gutter-lg">
       @for (product of results(); track product.id) {
@@ -229,7 +199,7 @@
       <app-icon name="search-off" class="text-headline-lg text-light-on-surface-variant" />
       <p class="font-body text-title-md text-light-on-surface">Không tìm thấy sản phẩm phù hợp</p>
       <p class="font-body text-body-sm text-light-on-surface-variant">
-        Thử bỏ bớt bộ lọc giá hoặc chất liệu để xem toàn bộ danh mục.
+        Thử bỏ bớt bộ lọc hoặc từ khóa để xem toàn bộ sản phẩm.
       </p>
       <button
         type="button"
@@ -240,37 +210,4 @@
       </button>
     </div>
   }
-</section>
-
-<!-- Showroom & consultation -->
-<section class="border-t border-light-outline-variant bg-light-surface-container-low py-section">
-  <div
-    class="mx-auto flex max-w-7xl flex-col gap-gutter-lg px-gutter-md lg:flex-row lg:items-center lg:justify-between lg:gap-gutter-xl lg:px-page-margin"
-  >
-    <div class="flex max-w-prose flex-col gap-gutter-xs">
-      <h2 class="font-headline text-headline-md text-light-primary">
-        Trải nghiệm trực tiếp tại Showroom Kanso
-      </h2>
-      <p class="text-pretty font-body text-body-md text-light-on-surface-variant">
-        Trang web cung cấp thông tin và thông số sản phẩm chính hãng. Quý khách có thể đến trực tiếp
-        Showroom tại Hà Nội và TP. Hồ Chí Minh hoặc liên hệ hotline để được tư vấn chi tiết.
-      </p>
-    </div>
-    <div class="flex shrink-0 flex-wrap items-center gap-gutter-sm">
-      <a
-        [href]="site.hotlineHref"
-        class="inline-flex items-center justify-center gap-gutter-xs rounded-base bg-light-primary px-gutter-lg py-gutter-sm font-body text-label-lg text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container"
-      >
-        <app-icon name="call" class="text-title-md" />
-        <span>Hotline: {{ site.hotline }}</span>
-      </a>
-      <a
-        routerLink="/showroom"
-        class="inline-flex items-center justify-center gap-gutter-xs rounded-base border border-light-primary bg-light-surface px-gutter-lg py-gutter-sm font-body text-label-lg text-light-primary transition-colors duration-state-change hover:bg-light-surface-container-low"
-      >
-        <app-icon name="storefront" class="text-title-md" />
-        <span>Xem hệ thống Showroom</span>
-      </a>
-    </div>
-  </div>
 </section>

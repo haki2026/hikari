@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { SITE } from '../../core/config/site.config';
 import { Breadcrumb, Crumb } from '../../shared/ui/breadcrumb/breadcrumb';
 import { Icon } from '../../shared/ui/icon/icon';
 import { IconName } from '../../shared/ui/icon/icons';
+import { OpenStatus } from '../../shared/ui/open-status/open-status';
 
 interface Highlight {
   icon: IconName;
@@ -13,7 +13,7 @@ interface Highlight {
 
 @Component({
   selector: 'app-warranty',
-  imports: [Breadcrumb, Icon, RouterLink],
+  imports: [Breadcrumb, Icon, OpenStatus],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mx-auto max-w-7xl px-gutter-md py-gutter-md lg:px-page-margin">
@@ -28,12 +28,14 @@ interface Highlight {
           <app-icon name="workspace-premium" class="text-body-md" />
           Chính sách bảo hành
         </span>
-        <h1 class="text-balance font-headline text-display-lg-mobile text-light-primary lg:text-display-lg">
+        <h1
+          class="text-balance font-headline text-display-lg-mobile text-light-primary lg:text-display-lg"
+        >
           Bảo hành chính hãng {{ site.warrantyMonths }} tháng
         </h1>
         <p class="text-pretty font-body text-body-md text-light-on-surface-variant">
-          Sản phẩm {{ site.brand }} được bảo hành chính hãng {{ site.warrantyMonths }} tháng. Với bình
-          và ly giữ nhiệt, bảo hành áp dụng cho khả năng giữ nhiệt chân không.
+          Sản phẩm {{ site.brand }} được bảo hành chính hãng {{ site.warrantyMonths }} tháng. Với
+          bình và ly giữ nhiệt, bảo hành áp dụng cho khả năng giữ nhiệt chân không.
         </p>
       </div>
 
@@ -48,7 +50,9 @@ interface Highlight {
               <app-icon [name]="item.icon" class="text-2xl" />
             </span>
             <h2 class="font-body text-title-md text-light-primary">{{ item.title }}</h2>
-            <p class="text-pretty font-body text-body-sm text-light-on-surface-variant">{{ item.text }}</p>
+            <p class="text-pretty font-body text-body-sm text-light-on-surface-variant">
+              {{ item.text }}
+            </p>
           </li>
         }
       </ul>
@@ -65,7 +69,9 @@ interface Highlight {
                 >
                 <div class="flex flex-col gap-gutter-xs">
                   <h3 class="font-body text-title-md text-light-on-surface">{{ step.title }}</h3>
-                  <p class="text-pretty font-body text-body-md text-light-on-surface-variant">{{ step.text }}</p>
+                  <p class="text-pretty font-body text-body-md text-light-on-surface-variant">
+                    {{ step.text }}
+                  </p>
                 </div>
               </li>
             }
@@ -75,7 +81,9 @@ interface Highlight {
         <div
           class="flex flex-col gap-gutter-sm self-start rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-lg"
         >
-          <h2 class="font-headline text-headline-md text-light-on-surface">Trường hợp không bảo hành</h2>
+          <h2 class="font-headline text-headline-md text-light-on-surface">
+            Trường hợp không bảo hành
+          </h2>
           <ul class="flex flex-col gap-gutter-sm">
             @for (item of exclusions; track item) {
               <li class="flex items-start gap-gutter-sm text-light-on-surface">
@@ -91,7 +99,7 @@ interface Highlight {
         class="mt-gutter-xl max-w-3xl text-pretty rounded-md border border-dashed border-light-outline-variant p-gutter-md font-body text-body-sm text-light-on-surface-variant"
       >
         Điều kiện bảo hành chi tiết áp dụng theo phiếu bảo hành đi kèm từng sản phẩm. Vui lòng gọi
-        {{ site.hotline }} hoặc đến Showroom để được xác nhận.
+        {{ site.hotline }} để được xác nhận.
       </p>
 
       <div class="mt-gutter-lg flex flex-wrap items-center gap-gutter-sm">
@@ -102,13 +110,7 @@ interface Highlight {
           <app-icon name="call" class="text-title-md" />
           <span>Hotline: {{ site.hotline }}</span>
         </a>
-        <a
-          routerLink="/showroom"
-          class="inline-flex items-center justify-center gap-gutter-xs rounded-base border border-light-primary bg-light-surface px-gutter-lg py-gutter-sm font-body text-label-lg text-light-primary transition-colors duration-state-change hover:bg-light-surface-container-low"
-        >
-          <app-icon name="storefront" class="text-title-md" />
-          <span>Tìm Showroom</span>
-        </a>
+        <app-open-status class="font-body text-body-sm text-light-on-surface-variant" />
       </div>
     </section>
   `,
@@ -124,7 +126,7 @@ export class Warranty {
     {
       icon: 'workspace-premium',
       title: `${SITE.warrantyMonths} tháng chính hãng`,
-      text: 'Áp dụng cho sản phẩm chính hãng Kanso Home mua tại hệ thống phân phối và Showroom.',
+      text: 'Áp dụng cho sản phẩm chính hãng Kanso Home mua tại hệ thống phân phối chính thức.',
     },
     {
       icon: 'thermostat',
@@ -132,9 +134,9 @@ export class Warranty {
       text: 'Với bình và ly giữ nhiệt, bảo hành áp dụng cho khả năng giữ nhiệt chân không.',
     },
     {
-      icon: 'storefront',
-      title: 'Hỗ trợ tại Showroom',
-      text: 'Mang sản phẩm đến Showroom Hà Nội hoặc TP. Hồ Chí Minh để được kiểm tra và hỗ trợ.',
+      icon: 'call',
+      title: 'Hỗ trợ qua hotline',
+      text: `Gọi ${SITE.hotline} (${SITE.hours}) để được hướng dẫn từng bước.`,
     },
   ];
 
@@ -144,8 +146,8 @@ export class Warranty {
       text: `Gọi ${SITE.hotline} để mô tả tình trạng sản phẩm và được hướng dẫn.`,
     },
     {
-      title: 'Mang sản phẩm đến Showroom',
-      text: 'Mang theo sản phẩm và phiếu bảo hành (hoặc thông tin mua hàng) đến Showroom gần nhất.',
+      title: 'Chuẩn bị thông tin',
+      text: 'Chuẩn bị phiếu bảo hành (hoặc thông tin mua hàng) và làm theo hướng dẫn gửi sản phẩm của nhân viên.',
     },
     {
       title: 'Kiểm tra và xác nhận',

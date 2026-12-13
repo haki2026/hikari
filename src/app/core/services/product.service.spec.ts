@@ -37,6 +37,12 @@ describe('ProductService', () => {
     expect(service.bestSellers(1).map((p) => p.id)).toEqual(ranked.slice(0, 1));
   });
 
+  it('lists the categories that have products', () => {
+    expect([...service.categoriesInUse()].sort()).toEqual(
+      [...new Set(PRODUCTS.map((p) => p.category))].sort(),
+    );
+  });
+
   it('never suggests the product itself', () => {
     for (const p of PRODUCTS) {
       expect(service.related(p, 4).map((r) => r.id)).not.toContain(p.id);
@@ -58,6 +64,10 @@ describe('ProductService (test catalogue)', () => {
     expect(ids(related)).not.toContain('bottle-low');
     // The other bottles come first, in best-seller order; other categories only fill the rest.
     expect(ids(related)).toEqual(['cup-mid', 'bottle-400', 'bottle-700', 'pan-stone']);
+  });
+
+  it('reports each category once, however many products it has', () => {
+    expect([...service.categoriesInUse()].sort()).toEqual(['bottle', 'cookware']);
   });
 
   it('returns fewer suggestions when the catalogue is small', () => {

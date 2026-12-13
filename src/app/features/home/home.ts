@@ -5,6 +5,7 @@ import { CategoryId } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
 import { Icon } from '../../shared/ui/icon/icon';
 import { IconName } from '../../shared/ui/icon/icons';
+import { OpenStatus } from '../../shared/ui/open-status/open-status';
 import { ProductCard } from '../../shared/ui/product-card/product-card';
 
 interface Feature {
@@ -15,7 +16,7 @@ interface Feature {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ProductCard, Icon],
+  imports: [RouterLink, ProductCard, Icon, OpenStatus],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
 })
@@ -23,22 +24,25 @@ export class Home {
   private readonly products = inject(ProductService);
 
   protected readonly site = SITE;
-  protected readonly bestSellers = this.products.bestSellers(4);
+  protected readonly featured = this.products.bestSellers(4);
 
-  /** Category tiles; a category with no products is not shown, and its photo is its best seller's. */
+  /**
+   * Category tiles. A category with no products is left out, and each tile shows the photo of its
+   * first product. The section itself only appears when there are two or more categories to pick.
+   */
   protected readonly categories = (
     [
       {
         id: 'bottle',
         slug: 'binh-giu-nhiet',
         title: 'Bình & Ly giữ nhiệt',
-        text: 'Inox 304, cách nhiệt chân không, giữ lạnh đến 24h.',
+        text: 'Cách nhiệt chân không, gọn nhẹ mang theo.',
       },
       {
         id: 'cookware',
         slug: 'noi-chao',
         title: 'Nồi & Chảo',
-        text: 'Chống dính vân đá, Inox 3 đáy, dùng được nhiều loại bếp.',
+        text: 'Chống dính, dùng được nhiều loại bếp.',
       },
     ] satisfies readonly { id: CategoryId; slug: string; title: string; text: string }[]
   )
@@ -53,23 +57,18 @@ export class Home {
   protected readonly features: readonly Feature[] = [
     {
       icon: 'verified-user',
-      title: 'Inox 304 chuẩn Nhật',
-      text: 'Thép không gỉ đạt chuẩn an toàn thực phẩm, không lưu mùi đồ uống.',
+      title: 'Chất liệu an toàn',
+      text: 'Inox cao cấp, chất liệu được ghi rõ trên từng sản phẩm.',
     },
     {
       icon: 'thermostat',
       title: 'Giữ nhiệt chân không',
-      text: 'Cấu trúc 2 lớp giúp đồ uống giữ lạnh đến 24 giờ và giữ nóng đến 12 giờ (dòng Hanabi).',
-    },
-    {
-      icon: 'skillet',
-      title: 'Chống dính vân đá',
-      text: 'Lớp phủ bền bỉ, đáy từ nguyên khối cho nhiều loại bếp, dễ vệ sinh.',
+      text: 'Cấu tạo cách nhiệt nhiều lớp giúp đồ uống giữ nhiệt nhiều giờ.',
     },
     {
       icon: 'workspace-premium',
       title: `Bảo hành ${SITE.warrantyMonths} tháng`,
-      text: 'Bảo hành chính hãng, trải nghiệm trực tiếp tại Showroom Hà Nội & TP. Hồ Chí Minh.',
+      text: 'Bảo hành chính hãng, hỗ trợ trực tiếp qua hotline.',
     },
   ];
 }

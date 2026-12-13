@@ -1,3 +1,5 @@
+import { CategoryId } from '../models/product.model';
+
 /**
  * Single source of truth for brand + company + contact details.
  * The Stitch design is branded "Kanso Home"; change the values here to rebrand the whole site.
@@ -20,9 +22,8 @@ export const SITE = {
   brand: 'Kanso Home',
   logoText: 'kanso',
   footerBrand: 'kanso home',
-  tagline: 'Gia dụng chuẩn Nhật — Bình giữ nhiệt & Nồi chảo cao cấp',
   description:
-    'Kanso Home giới thiệu bình giữ nhiệt Inox 304 và nồi chảo chống dính chuẩn Nhật. Bảo hành chính hãng 24 tháng, trưng bày tại Showroom Hà Nội & TP. Hồ Chí Minh.',
+    'Kanso Home giới thiệu gia dụng chuẩn Nhật: bình giữ nhiệt, nồi chảo. Xem thông số chi tiết, bảo hành chính hãng 24 tháng, tư vấn qua hotline.',
   hotline: COMPANY.phone,
   hotlineHref: COMPANY.phoneHref,
   email: COMPANY.email,
@@ -31,12 +32,21 @@ export const SITE = {
   copyright: `© 2026 ${COMPANY.name}`,
 } as const;
 
+/** Opening hours as data (same as `SITE.hours`); drives the automatic "Đang mở cửa" status. */
+export const OPENING_HOURS = {
+  open: '08:30',
+  close: '21:00',
+  timeZone: 'Asia/Ho_Chi_Minh',
+} as const;
+
 export interface NavItem {
   /** Matches the key computed from the current URL by the header. */
   key: string;
   label: string;
   path: string;
   queryParams?: Record<string, string>;
+  /** A category link is hidden automatically while that category has no products. */
+  category?: CategoryId;
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
@@ -46,16 +56,30 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: 'Bình giữ nhiệt',
     path: '/san-pham',
     queryParams: { 'danh-muc': 'binh-giu-nhiet' },
+    category: 'bottle',
   },
   {
     key: 'catalog:noi-chao',
     label: 'Nồi & Chảo',
     path: '/san-pham',
     queryParams: { 'danh-muc': 'noi-chao' },
+    category: 'cookware',
   },
-  { key: 'showroom', label: 'Hệ thống Showroom', path: '/showroom' },
   { key: 'warranty', label: 'Bảo hành', path: '/bao-hanh' },
 ];
+
+/**
+ * Category links only make sense when there is something to choose between: they are hidden while
+ * fewer than two categories have products ("Tất cả sản phẩm" then already shows everything).
+ */
+export function visibleNavItems(
+  items: readonly NavItem[],
+  categoriesInUse: readonly CategoryId[],
+): NavItem[] {
+  return items.filter(
+    (i) => !i.category || (categoriesInUse.length > 1 && categoriesInUse.includes(i.category)),
+  );
+}
 
 export function titleOf(page: string): string {
   return `${page} — ${SITE.brand}`;

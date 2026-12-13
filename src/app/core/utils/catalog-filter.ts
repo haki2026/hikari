@@ -45,7 +45,7 @@ export function normalizeText(value: string): string {
     .trim();
 }
 
-function matchesPrice(price: number, range: PriceRangeId): boolean {
+export function matchesPrice(price: number, range: PriceRangeId): boolean {
   switch (range) {
     case 'under-400':
       return price < 400000;
@@ -76,6 +76,18 @@ export function filterProducts(products: readonly Product[], filter: CatalogFilt
     default:
       return list.sort((a, b) => a.popular - b.popular);
   }
+}
+
+/**
+ * Filter options worth offering: "all", whatever the current filter selects, and the options that
+ * match at least one product. Keeps dropdowns and chips free of choices that lead to nothing.
+ */
+export function usefulOptions<T extends string>(
+  options: readonly FilterOption<T>[],
+  current: T,
+  isUsed: (id: T) => boolean,
+): readonly FilterOption<T>[] {
+  return options.filter((o) => o.id === 'all' || o.id === current || isUsed(o.id));
 }
 
 /** "Xóa bộ lọc" is shown for every filter except the sort order. */
