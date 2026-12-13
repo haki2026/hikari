@@ -101,29 +101,63 @@
   </div>
 </section>
 
-<!-- Why us -->
-<section class="mt-section border-y border-light-outline-variant bg-light-surface-container-low py-section">
+<!-- Workflow: six steps in a closed loop -->
+<section
+  class="mt-section border-y border-light-outline-variant bg-light-surface-container-low py-section"
+  aria-labelledby="workflow-heading"
+>
   <div class="mx-auto max-w-7xl px-gutter-md lg:px-page-margin">
-    <h2 class="mb-gutter-lg font-headline text-headline-md text-light-on-surface">
-      Vì sao chọn {{ site.brand }}
-    </h2>
-    <ul class="grid grid-cols-1 gap-gutter-md md:grid-cols-3 lg:gap-gutter-lg">
-      @for (feature of features; track feature.title) {
+    <div class="mb-gutter-xl text-center">
+      <h2 id="workflow-heading" class="font-headline text-headline-md text-light-on-surface">
+        Quy trình làm việc
+      </h2>
+      <p class="mt-gutter-xs font-body text-body-md text-light-on-surface-variant">
+        Sáu bước nối tiếp nhau, khép kín thành một chu trình hợp tác.
+      </p>
+    </div>
+
+    <ol class="grid grid-cols-1 gap-y-gutter-xl lg:grid-cols-6 lg:gap-x-gutter-md">
+      @for (step of workflow; track step.title; let i = $index; let last = $last) {
         <li
-          class="flex flex-col gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface p-gutter-lg"
+          class="relative flex flex-col items-center gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface p-gutter-lg text-center"
         >
           <span
-            class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container"
+            class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-light-primary font-headline text-title-md tabular-nums text-light-on-primary"
+            aria-hidden="true"
+            >{{ i + 1 }}</span
           >
-            <app-icon [name]="feature.icon" class="text-2xl" />
-          </span>
-          <h3 class="font-body text-title-md text-light-primary">{{ feature.title }}</h3>
+          <h3 class="font-body text-title-md text-light-primary">
+            <span class="sr-only">Bước {{ i + 1 }}: </span>{{ step.title }}
+          </h3>
           <p class="text-pretty font-body text-body-sm text-light-on-surface-variant">
-            {{ feature.text }}
+            {{ step.text }}
           </p>
+          @if (!last) {
+            <app-icon
+              name="chevron-right"
+              aria-hidden="true"
+              class="absolute left-1/2 top-full z-10 -translate-x-1/2 translate-y-[2px] rotate-90 text-2xl text-light-primary lg:left-full lg:top-1/2 lg:-translate-y-1/2 lg:translate-y-0 lg:rotate-0"
+            />
+          }
         </li>
       }
-    </ul>
+    </ol>
+
+    <!-- Return path: the last step leads back to the first -->
+    <div
+      class="relative mx-[calc((100%-5*var(--spacing-gutter-md))/12)] mt-gutter-md hidden h-12 rounded-b-md border-x border-b-2 border-dashed border-light-primary lg:block"
+      aria-hidden="true"
+    >
+      <app-icon
+        name="chevron-right"
+        class="absolute -left-[13px] -top-1 -rotate-90 text-2xl text-light-primary"
+      />
+      <span
+        class="absolute left-1/2 top-full -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-light-surface-container-low px-gutter-md font-body text-label-sm text-light-primary"
+      >
+        Khách hàng hài lòng, chu trình tiếp tục
+      </span>
+    </div>
   </div>
 </section>
 
