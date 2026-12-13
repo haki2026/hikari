@@ -16,7 +16,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { NAV_ITEMS, NavItem, SITE, visibleNavItems } from '../../core/config/site.config';
+import { CATEGORY_MENU, NavItem, SITE } from '../../core/config/site.config';
 import { CATEGORY_OPTIONS } from '../../core/models/catalog.model';
 import { ProductService } from '../../core/services/product.service';
 import { Icon } from '../../shared/ui/icon/icon';
@@ -41,10 +41,9 @@ export class SiteHeader {
   private readonly injector = inject(Injector);
 
   protected readonly site = SITE;
-  /** Category links appear only when there are at least two categories to choose from. */
-  protected readonly navItems = computed(() =>
-    visibleNavItems(NAV_ITEMS, this.products.categoriesInUse()),
-  );
+  /** The "Danh mục" dropdown lists every category. */
+  protected readonly categoryMenu = CATEGORY_MENU;
+  protected readonly categoryOpen = signal(false);
 
   protected readonly menuOpen = signal(false);
   protected readonly searchOpen = signal(false);
@@ -78,13 +77,20 @@ export class SiteHeader {
     return '';
   });
 
+  protected readonly categoryActive = computed(() =>
+    this.categoryMenu.some((item) => item.key === this.activeKey()),
+  );
+
   private readonly query = computed<string>(() => this.tree().queryParams['q'] ?? '');
 
   constructor() {
-    // Close the mobile drawer after every navigation.
+    // Close the mobile drawer and the dropdown after every navigation.
     effect(() => {
       this.url();
-      untracked(() => this.menuOpen.set(false));
+      untracked(() => {
+        this.menuOpen.set(false);
+        this.categoryOpen.set(false);
+      });
     });
 
     // Lock page scroll while the drawer is open.
@@ -110,6 +116,12 @@ export class SiteHeader {
     return this.activeKey() === item.key;
   }
 
+  /** Closes the dropdown when keyboard focus leaves it. */
+  protected onCategoryFocusOut(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+    if (!next || !(event.currentTarget as HTMLElement).contains(next)) this.categoryOpen.set(false);
+  }
+
   protected openMenu(): void {
     this.menuOpen.set(true);
     afterNextRender(() => this.drawerClose()?.nativeElement.focus(), { injector: this.injector });
@@ -132,6 +144,7 @@ export class SiteHeader {
 
   protected onKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
+      this.categoryOpen.set(false);
       if (this.menuOpen()) this.closeMenu();
       else this.searchOpen.set(false);
       return;

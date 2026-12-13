@@ -35,14 +35,20 @@ export class Home {
       {
         id: 'bottle',
         slug: 'binh-giu-nhiet',
-        title: 'Bình & Ly giữ nhiệt',
+        title: 'Bình & Cốc giữ nhiệt',
         text: 'Cách nhiệt chân không, gọn nhẹ mang theo.',
       },
       {
         id: 'cookware',
         slug: 'noi-chao',
-        title: 'Nồi & Chảo',
+        title: 'Nồi & Chảo cao cấp',
         text: 'Chống dính, dùng được nhiều loại bếp.',
+      },
+      {
+        id: 'appliance',
+        slug: 'dien-gia-dung',
+        title: 'Điện gia dụng cao cấp',
+        text: 'Tiện nghi cho căn bếp và gia đình.',
       },
     ] satisfies readonly { id: CategoryId; slug: string; title: string; text: string }[]
   )

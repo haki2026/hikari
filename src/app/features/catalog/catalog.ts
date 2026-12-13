@@ -95,6 +95,7 @@ export class Catalog {
     all: this.service.countByCategory('all'),
     bottle: this.service.countByCategory('bottle'),
     cookware: this.service.countByCategory('cookware'),
+    appliance: this.service.countByCategory('appliance'),
   }));
 
   protected readonly priceLabel = computed(

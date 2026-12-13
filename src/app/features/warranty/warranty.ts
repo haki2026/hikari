@@ -126,7 +126,7 @@ export class Warranty {
     {
       icon: 'workspace-premium',
       title: `${SITE.warrantyMonths} tháng chính hãng`,
-      text: 'Áp dụng cho sản phẩm chính hãng Kanso Home mua tại hệ thống phân phối chính thức.',
+      text: 'Áp dụng cho sản phẩm chính hãng DUCCHINH Home mua tại hệ thống phân phối chính thức.',
     },
     {
       icon: 'thermostat',

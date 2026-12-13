@@ -19,22 +19,59 @@
       [attr.aria-label]="'Trang chủ ' + site.brand"
       class="inline-flex shrink-0 items-center gap-gutter-sm font-headline text-title-md tracking-tight text-light-primary lg:text-headline-md"
     >
-      <img src="logo.png" alt="" width="905" height="733" class="h-8 w-auto lg:h-10" />
+      <img src="logo.png" alt="" width="905" height="733" class="h-8 w-auto mix-blend-multiply lg:h-10" />
       <span>{{ site.logoText }}</span>
     </a>
 
-    <nav aria-label="Danh mục chính" class="hidden items-center gap-gutter-lg lg:flex">
-      @for (item of navItems(); track item.key) {
-        <a
-          [routerLink]="item.path"
-          [queryParams]="item.queryParams"
-          [attr.aria-current]="isActive(item) ? 'page' : null"
-          class="border-b-2 pb-gutter-xs font-body text-label-lg text-on-header-tint transition-opacity duration-state-change hover:opacity-80"
-          [class.border-brand-red]="isActive(item)"
-          [class.border-transparent]="!isActive(item)"
-          >{{ item.label }}</a
+    <nav aria-label="Danh mục chính" class="hidden items-center lg:flex">
+      <div
+        class="relative"
+        (mouseenter)="categoryOpen.set(true)"
+        (mouseleave)="categoryOpen.set(false)"
+        (focusout)="onCategoryFocusOut($event)"
+      >
+        <button
+          type="button"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="categoryOpen()"
+          (click)="categoryOpen.set(!categoryOpen())"
+          class="inline-flex items-center gap-gutter-xs border-b-2 pb-gutter-xs font-body text-label-lg text-on-header-tint transition-opacity duration-state-change hover:opacity-80"
+          [class.border-brand-red]="categoryActive()"
+          [class.border-transparent]="!categoryActive()"
         >
-      }
+          Danh mục
+          <app-icon
+            name="expand-more"
+            class="text-title-md transition-transform duration-state-change"
+            [class.rotate-180]="categoryOpen()"
+          />
+        </button>
+
+        @if (categoryOpen()) {
+          <div class="absolute left-0 top-full z-40 pt-gutter-sm">
+            <ul
+              role="menu"
+              aria-label="Danh mục sản phẩm"
+              class="min-w-64 rounded-base border border-light-outline-variant bg-light-surface p-gutter-xs shadow-lg"
+            >
+              @for (item of categoryMenu; track item.key) {
+                <li role="none">
+                  <a
+                    role="menuitem"
+                    [routerLink]="item.path"
+                    [queryParams]="item.queryParams"
+                    [attr.aria-current]="isActive(item) ? 'page' : null"
+                    (click)="categoryOpen.set(false)"
+                    class="block rounded-base px-gutter-md py-gutter-sm font-body text-label-lg text-light-on-surface hover:bg-light-secondary-container"
+                    [class.text-light-primary]="isActive(item)"
+                    >{{ item.label }}</a
+                  >
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
     </nav>
 
     <div class="flex items-center gap-gutter-xs lg:gap-gutter-sm">
@@ -119,7 +156,9 @@
       class="absolute left-0 top-0 flex h-full w-72 max-w-[85vw] flex-col gap-gutter-lg overflow-y-auto bg-light-surface p-gutter-lg"
     >
       <div class="flex items-center justify-between">
-        <span class="inline-flex items-center gap-gutter-sm font-headline text-title-md text-light-primary">
+        <span
+          class="inline-flex items-center gap-gutter-sm font-headline text-title-md text-light-primary"
+        >
           <img src="logo.png" alt="" width="905" height="733" class="h-8 w-auto" />
           {{ site.logoText }}
         </span>
@@ -140,7 +179,10 @@
           class="border-b border-light-outline-variant py-gutter-md font-body text-label-lg text-light-on-surface"
           >Trang chủ</a
         >
-        @for (item of navItems(); track item.key) {
+        <span class="pt-gutter-md font-body text-label-sm uppercase text-light-on-surface-variant"
+          >Danh mục</span
+        >
+        @for (item of categoryMenu; track item.key) {
           <a
             [routerLink]="item.path"
             [queryParams]="item.queryParams"

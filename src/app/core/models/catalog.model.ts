@@ -14,8 +14,9 @@ export interface FilterOption<T extends string> {
 
 export const CATEGORY_OPTIONS: readonly FilterOption<CategoryId | 'all'>[] = [
   { id: 'all', slug: '', label: 'Tất cả sản phẩm', short: 'Tất cả' },
-  { id: 'bottle', slug: 'binh-giu-nhiet', label: 'Bình & Ly giữ nhiệt', short: 'Bình giữ nhiệt' },
-  { id: 'cookware', slug: 'noi-chao', label: 'Nồi & Chảo', short: 'Nồi & Chảo' },
+  { id: 'bottle', slug: 'binh-giu-nhiet', label: 'Bình & Cốc giữ nhiệt', short: 'Bình giữ nhiệt' },
+  { id: 'cookware', slug: 'noi-chao', label: 'Nồi & Chảo cao cấp', short: 'Nồi & Chảo' },
+  { id: 'appliance', slug: 'dien-gia-dung', label: 'Điện gia dụng cao cấp', short: 'Điện gia dụng' },
 ];
 
 export const PRICE_OPTIONS: readonly FilterOption<PriceRangeId>[] = [
@@ -39,6 +40,7 @@ export const SORT_OPTIONS: readonly FilterOption<SortId>[] = [
 ];
 
 export const CATEGORY_LABELS: Record<CategoryId, string> = {
-  bottle: 'Bình giữ nhiệt',
-  cookware: 'Nồi & Chảo',
+  bottle: 'Bình & Cốc giữ nhiệt',
+  cookware: 'Nồi & Chảo cao cấp',
+  appliance: 'Điện gia dụng cao cấp',
 };

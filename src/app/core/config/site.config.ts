@@ -2,7 +2,7 @@ import { CategoryId } from '../models/product.model';
 
 /**
  * Single source of truth for brand + company + contact details.
- * The Stitch design is branded "Kanso Home"; change the values here to rebrand the whole site.
+ * The site is branded "DUCCHINH Home" (the Stitch design was "Kanso Home"); change the values here to rebrand the whole site.
  */
 
 /** Legal entity operating the site. Shown in the footer. */
@@ -19,11 +19,11 @@ export const COMPANY = {
 } as const;
 
 export const SITE = {
-  brand: 'Kanso Home',
-  logoText: 'kanso',
-  footerBrand: 'kanso home',
+  brand: 'DUCCHINH Home',
+  logoText: 'DUCCHINH',
+  footerBrand: 'DUCCHINH Home',
   description:
-    'Kanso Home giới thiệu gia dụng chuẩn Nhật: bình giữ nhiệt, nồi chảo. Xem thông số chi tiết, bảo hành chính hãng 24 tháng, tư vấn qua hotline.',
+    'DUCCHINH Home giới thiệu gia dụng chuẩn Nhật: bình giữ nhiệt, nồi chảo. Xem thông số chi tiết, bảo hành chính hãng 24 tháng, tư vấn qua hotline.',
   hotline: COMPANY.phone,
   hotlineHref: COMPANY.phoneHref,
   email: COMPANY.email,
@@ -53,17 +53,24 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { key: 'catalog:', label: 'Tất cả sản phẩm', path: '/san-pham' },
   {
     key: 'catalog:binh-giu-nhiet',
-    label: 'Bình giữ nhiệt',
+    label: 'Bình & Cốc giữ nhiệt',
     path: '/san-pham',
     queryParams: { 'danh-muc': 'binh-giu-nhiet' },
     category: 'bottle',
   },
   {
     key: 'catalog:noi-chao',
-    label: 'Nồi & Chảo',
+    label: 'Nồi & Chảo cao cấp',
     path: '/san-pham',
     queryParams: { 'danh-muc': 'noi-chao' },
     category: 'cookware',
+  },
+  {
+    key: 'catalog:dien-gia-dung',
+    label: 'Điện gia dụng cao cấp',
+    path: '/san-pham',
+    queryParams: { 'danh-muc': 'dien-gia-dung' },
+    category: 'appliance',
   },
   { key: 'warranty', label: 'Bảo hành', path: '/bao-hanh' },
 ];
@@ -80,6 +87,9 @@ export function visibleNavItems(
     (i) => !i.category || (categoriesInUse.length > 1 && categoriesInUse.includes(i.category)),
   );
 }
+
+/** The "Danh mục" dropdown: every category is listed, even before it has products. */
+export const CATEGORY_MENU: readonly NavItem[] = NAV_ITEMS.filter((i) => i.category);
 
 export function titleOf(page: string): string {
   return `${page} — ${SITE.brand}`;

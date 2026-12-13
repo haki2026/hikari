@@ -1,4 +1,4 @@
-import { NAV_ITEMS, visibleNavItems } from './site.config';
+import { CATEGORY_MENU, NAV_ITEMS, visibleNavItems } from './site.config';
 
 const keys = (inUse: Parameters<typeof visibleNavItems>[1]) =>
   visibleNavItems(NAV_ITEMS, inUse).map((i) => i.key);
@@ -15,6 +15,14 @@ describe('visibleNavItems', () => {
       'catalog:binh-giu-nhiet',
       'catalog:noi-chao',
       'warranty',
+    ]);
+  });
+
+  it('lists all three categories in the dropdown menu', () => {
+    expect(CATEGORY_MENU.map((i) => i.label)).toEqual([
+      'Bình & Cốc giữ nhiệt',
+      'Nồi & Chảo cao cấp',
+      'Điện gia dụng cao cấp',
     ]);
   });
 
