@@ -29,67 +29,63 @@
       <span>{{ site.logoText }}</span>
     </a>
 
-    <nav aria-label="Danh mục chính" class="hidden items-center lg:flex">
-      <div
-        class="relative"
-        (mouseenter)="categoryOpen.set(true)"
-        (mouseleave)="categoryOpen.set(false)"
-        (focusout)="onCategoryFocusOut($event)"
-      >
-        <button
-          type="button"
-          aria-haspopup="menu"
-          [attr.aria-expanded]="categoryOpen()"
-          (click)="categoryOpen.set(!categoryOpen())"
-          class="inline-flex items-center gap-gutter-xs border-b-2 pb-gutter-xs font-body text-label-lg text-on-header-tint transition-opacity duration-state-change hover:opacity-80"
-          [class.border-brand-red]="categoryActive()"
-          [class.border-transparent]="!categoryActive()"
+    <div class="hidden min-w-0 flex-1 items-center justify-center gap-gutter-md lg:flex">
+      <nav aria-label="Danh mục chính" class="flex shrink-0 items-center">
+        <div
+          class="relative"
+          (mouseenter)="categoryOpen.set(true)"
+          (mouseleave)="categoryOpen.set(false)"
+          (focusout)="onCategoryFocusOut($event)"
         >
-          Danh mục
-          <app-icon
-            name="expand-more"
-            class="text-title-md transition-transform duration-state-change"
-            [class.rotate-180]="categoryOpen()"
-          />
-        </button>
+          <button
+            type="button"
+            aria-haspopup="menu"
+            [attr.aria-expanded]="categoryOpen()"
+            (click)="categoryOpen.set(!categoryOpen())"
+            class="inline-flex items-center gap-gutter-xs border-b-2 pb-gutter-xs font-body text-label-lg text-on-header-tint transition-opacity duration-state-change hover:opacity-80"
+            [class.border-brand-red]="categoryActive()"
+            [class.border-transparent]="!categoryActive()"
+          >
+            Danh mục
+            <app-icon
+              name="expand-more"
+              class="text-title-md transition-transform duration-state-change"
+              [class.rotate-180]="categoryOpen()"
+            />
+          </button>
 
-        @if (categoryOpen()) {
-          <div class="absolute left-0 top-full z-40 pt-gutter-sm">
-            <ul
-              role="menu"
-              aria-label="Danh mục sản phẩm"
-              class="min-w-64 rounded-base border border-light-outline-variant bg-light-surface p-gutter-xs shadow-lg"
-            >
-              @for (item of categoryMenu; track item.key) {
-                <li role="none">
-                  <a
-                    role="menuitem"
-                    [routerLink]="item.path"
-                    [queryParams]="item.queryParams"
-                    [attr.aria-current]="isActive(item) ? 'page' : null"
-                    (click)="categoryOpen.set(false)"
-                    class="block rounded-base px-gutter-md py-gutter-sm font-body text-label-lg text-light-on-surface hover:bg-light-secondary-container"
-                    [class.text-light-primary]="isActive(item)"
-                    >{{ item.label }}</a
-                  >
-                </li>
-              }
-            </ul>
-          </div>
-        }
-      </div>
-    </nav>
+          @if (categoryOpen()) {
+            <div class="absolute left-0 top-full z-40 pt-gutter-sm">
+              <ul
+                role="menu"
+                aria-label="Danh mục sản phẩm"
+                class="min-w-64 rounded-base border border-light-outline-variant bg-light-surface p-gutter-xs shadow-lg"
+              >
+                @for (item of categoryMenu; track item.key) {
+                  <li role="none">
+                    <a
+                      role="menuitem"
+                      [routerLink]="item.path"
+                      [queryParams]="item.queryParams"
+                      [attr.aria-current]="isActive(item) ? 'page' : null"
+                      (click)="categoryOpen.set(false)"
+                      class="block rounded-base px-gutter-md py-gutter-sm font-body text-label-lg text-light-on-surface hover:bg-light-secondary-container"
+                      [class.text-light-primary]="isActive(item)"
+                      >{{ item.label }}</a
+                    >
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </nav>
 
-    <div class="hidden min-w-0 flex-1 justify-center lg:flex">
       <form
         role="search"
-        (submit)="$event.preventDefault()"
-        class="relative flex w-full max-w-xl items-center"
+        (submit)="onSubmit($event)"
+        class="flex min-w-0 flex-1 items-stretch overflow-hidden rounded-base border-2 border-brand-red bg-light-surface lg:max-w-xl"
       >
-        <app-icon
-          name="search"
-          class="pointer-events-none absolute left-gutter-sm text-title-md text-on-header-tint"
-        />
         <input
           #searchInput
           type="search"
@@ -98,8 +94,15 @@
           aria-label="Tìm kiếm sản phẩm"
           autocomplete="off"
           (input)="onSearch($any($event.target).value)"
-          class="w-full rounded-full border border-light-outline-variant bg-light-surface py-gutter-xs pl-8 pr-gutter-md font-body text-body-sm text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          class="min-w-0 flex-1 bg-transparent px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none"
         />
+        <button
+          type="submit"
+          aria-label="Tìm kiếm"
+          class="inline-flex w-12 shrink-0 items-center justify-center rounded-base bg-brand-red text-white transition-opacity duration-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        >
+          <app-icon name="search" class="text-2xl" />
+        </button>
       </form>
     </div>
 
@@ -134,19 +137,30 @@
   @if (searchOpen()) {
     <form
       role="search"
-      (submit)="$event.preventDefault()"
-      class="mx-auto max-w-7xl px-gutter-md pb-gutter-sm lg:hidden"
+      (submit)="onSubmit($event)"
+      class="mx-auto flex max-w-7xl items-stretch px-gutter-md pb-gutter-sm lg:hidden"
     >
-      <input
-        #searchInput
-        type="search"
-        name="q"
-        placeholder="Tìm sản phẩm"
-        aria-label="Tìm kiếm sản phẩm"
-        autocomplete="off"
-        (input)="onSearch($any($event.target).value)"
-        class="w-full rounded-full border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs font-body text-body-sm text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-      />
+      <div
+        class="flex min-w-0 flex-1 items-stretch overflow-hidden rounded-base border-2 border-brand-red bg-light-surface"
+      >
+        <input
+          #searchInput
+          type="search"
+          name="q"
+          placeholder="Tìm sản phẩm"
+          aria-label="Tìm kiếm sản phẩm"
+          autocomplete="off"
+          (input)="onSearch($any($event.target).value)"
+          class="min-w-0 flex-1 bg-transparent px-gutter-md py-gutter-xs font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none"
+        />
+        <button
+          type="submit"
+          aria-label="Tìm kiếm"
+          class="inline-flex w-11 shrink-0 items-center justify-center rounded-base bg-brand-red text-white"
+        >
+          <app-icon name="search" class="text-2xl" />
+        </button>
+      </div>
     </form>
   }
 </header>

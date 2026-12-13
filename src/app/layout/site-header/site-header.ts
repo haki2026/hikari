@@ -135,10 +135,9 @@ export class SiteHeader {
   protected toggleSearch(): void {
     this.searchOpen.update((open) => !open);
     if (this.searchOpen()) {
-      afterNextRender(
-        () => this.searchInputs().at(-1)?.nativeElement.focus(),
-        { injector: this.injector },
-      );
+      afterNextRender(() => this.searchInputs().at(-1)?.nativeElement.focus(), {
+        injector: this.injector,
+      });
     }
   }
 
@@ -159,8 +158,18 @@ export class SiteHeader {
     else this.toggleSearch();
   }
 
+  /** The search button / Enter key: the results already follow the input, so just run it once more. */
+  protected onSubmit(event: Event): void {
+    event.preventDefault();
+    const input = (event.currentTarget as HTMLElement).querySelector('input');
+    if (input) this.onSearch(input.value);
+  }
+
   protected onSearch(value: string): void {
-    const onCatalog = this.tree().root.children['primary']?.segments.map((s) => s.path).join('/') === 'san-pham';
+    const onCatalog =
+      this.tree()
+        .root.children['primary']?.segments.map((s) => s.path)
+        .join('/') === 'san-pham';
     void this.router.navigate(['/san-pham'], {
       queryParams: { q: value.trim() || null },
       queryParamsHandling: 'merge',
