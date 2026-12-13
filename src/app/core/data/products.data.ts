@@ -1,7 +1,7 @@
 import { Product } from '../models/product.model';
 
 /**
- * Catalogue. Every product is read from its page on inochi.vn (see the "Nguồn" comment above each
+ * Catalogue. Every product is read from its source page (inochi.vn or locknlock.vn; see the "Nguồn" comment above each
  * entry) and its photos are stored under `public/images/products/<id>/`. Do not add invented
  * products, ratings or reviews here.
  */
@@ -1812,6 +1812,84 @@ export const PRODUCTS: readonly Product[] = [
       { label: 'Chất liệu', value: 'Lòng nồi bằng nhôm cao cấp' },
       { label: 'Chế độ nấu', value: '8 chế độ' },
       { label: 'Màu sắc', value: 'Trắng' },
+      WARRANTY_ROW,
+    ],
+    reviews: [],
+  },
+  // Nguồn: https://www.locknlock.vn/vi-vn/binh-giu-nhiet-locknlock-vacuum-coffee-tumbler-460ml/LHC3329.html (lấy ngày 2026-12-13)
+  {
+    id: 'binh-giu-nhiet-locknlock-vacuum-coffee',
+    sku: 'LHC3329BEG',
+    name: 'Bình Giữ Nhiệt LocknLock Vacuum Coffee Tumbler 460ml',
+    line: 'Dòng Vacuum Coffee Tumbler • Inox 316L',
+    spec: 'Inox 316L • 460ml • Giữ lạnh 12h',
+    badge: 'Inox 316L',
+    category: 'bottle',
+    material: 'inox',
+    price: 587000,
+    rating: 0,
+    reviewCount: 0,
+    popular: 27,
+    colors: [
+      { name: 'Be', image: photo('binh-giu-nhiet-locknlock-vacuum-coffee/gallery-01.jpg') },
+      {
+        name: 'Xanh lá đậm',
+        image: photo('binh-giu-nhiet-locknlock-vacuum-coffee/gallery-04.jpg'),
+      },
+    ],
+    sizes: [{ label: '460ml', price: 587000 }],
+    gallery: [
+      photo('binh-giu-nhiet-locknlock-vacuum-coffee/gallery-01.jpg'),
+      photo('binh-giu-nhiet-locknlock-vacuum-coffee/gallery-02.jpg'),
+      photo('binh-giu-nhiet-locknlock-vacuum-coffee/gallery-03.jpg'),
+      photo('binh-giu-nhiet-locknlock-vacuum-coffee/gallery-04.jpg'),
+      photo('binh-giu-nhiet-locknlock-vacuum-coffee/gallery-05.jpg'),
+      photo('binh-giu-nhiet-locknlock-vacuum-coffee/gallery-06.jpg'),
+      photo('binh-giu-nhiet-locknlock-vacuum-coffee/gallery-07.jpg'),
+      photo('binh-giu-nhiet-locknlock-vacuum-coffee/gallery-08.jpg'),
+    ],
+    headline: 'Ly 460ml nắp bật một chạm, giữ nóng 6 giờ, lạnh 12 giờ',
+    description:
+      'Bình giữ nhiệt Vacuum Coffee Tumbler dung tích 460ml dành cho người hay di chuyển, hợp với cà phê và nhiều loại đồ uống khác. Thân bình hai lớp hút chân không với lõi inox SUS316L dễ vệ sinh, vỏ ngoài SUS304 phủ sơn tĩnh điện. Nắp đóng mở một chạm, đế silicone chống trượt, có hai màu Be và Xanh lá đậm.',
+    highlights: [
+      'Dung tích 460ml, phù hợp cho cà phê và các loại đồ uống khác.',
+      'Thân hai lớp hút chân không: giữ nóng đến 6 giờ, giữ lạnh đến 12 giờ.',
+      'Lõi trong inox SUS316L chống ăn mòn, dễ vệ sinh sau mỗi lần dùng.',
+      'Vỏ ngoài inox SUS304 phủ sơn tĩnh điện, giữ vẻ ngoài bền đẹp.',
+      'Nắp đóng mở bằng một chạm, có chốt gạt khóa / mở nắp.',
+      'Đế silicone chống trượt, giảm tiếng ồn khi đặt ly xuống.',
+      'Nhẹ, gọn, chỉ 275g, dễ mang theo.',
+      'Có dịch vụ khắc tên hoặc in logo theo yêu cầu, thích hợp làm quà tặng.',
+    ],
+    keySpecs: [
+      { label: 'Dung tích', value: '460ml' },
+      { label: 'Chất liệu', value: 'Inox 316L • Inox 304' },
+      { label: 'Giữ nhiệt', value: 'Nóng 6 giờ • Lạnh 12 giờ' },
+      { label: 'Trọng lượng', value: '275g' },
+    ],
+    specs: [
+      { label: 'Dòng sản phẩm', value: 'Vacuum Coffee Tumbler' },
+      { label: 'Loại sản phẩm', value: 'Bình giữ nhiệt' },
+      { label: 'Mã sản phẩm', value: 'LHC3329BEG (Be), LHC3329DGRN (Xanh lá đậm)' },
+      { label: 'Dung tích', value: '460ml' },
+      { label: 'Trọng lượng', value: '275g' },
+      {
+        label: 'Chất liệu',
+        value: 'Thân trong: inox SUS316L; thân ngoài: SUS304; nắp: PP; gioăng / đế: silicone',
+      },
+      { label: 'Lớp phủ', value: 'Sơn tĩnh điện (thân ngoài)' },
+      { label: 'Cấu tạo', value: 'Thân hai lớp hút chân không' },
+      { label: 'Giữ nóng', value: 'Đến 6 giờ' },
+      { label: 'Giữ lạnh', value: 'Đến 12 giờ' },
+      { label: 'Màu sắc', value: 'Be, Xanh lá đậm' },
+      { label: 'Xuất xứ', value: 'Sản xuất tại Trung Quốc, thương hiệu từ Hàn Quốc' },
+      { label: 'Dịch vụ', value: 'Khắc tên hoặc in logo theo yêu cầu' },
+      {
+        label: 'Lưu ý khi sử dụng',
+        value:
+          'Tránh đựng đồ uống có gas, sữa hoặc đá khô; không dùng chất tẩy rửa mài mòn; tránh khử trùng bằng nước nóng trong thời gian dài vì có thể làm biến dạng sản phẩm',
+      },
+      { label: 'Ghi chú trên đáy bình', value: 'Chỉ rửa tay; không dùng trong lò vi sóng' },
       WARRANTY_ROW,
     ],
     reviews: [],
