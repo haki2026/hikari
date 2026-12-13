@@ -2,7 +2,7 @@ import { CategoryId } from '../models/product.model';
 
 /**
  * Single source of truth for brand + company + contact details.
- * The site is branded "DUCCHINH Home" (the Stitch design was "Kanso Home"); change the values here to rebrand the whole site.
+ * The site is branded "haki" (the Stitch design was "Kanso Home"); change the values here to rebrand the whole site.
  */
 
 /** Legal entity operating the site. Shown in the footer. */
@@ -19,11 +19,11 @@ export const COMPANY = {
 } as const;
 
 export const SITE = {
-  brand: 'DUCCHINH Home',
-  logoText: 'DUCCHINH',
-  footerBrand: 'DUCCHINH Home',
+  brand: 'haki',
+  logoText: 'haki',
+  footerBrand: 'haki',
   description:
-    'DUCCHINH Home giới thiệu gia dụng chuẩn Nhật: bình giữ nhiệt, nồi chảo. Xem thông số chi tiết, bảo hành chính hãng 24 tháng, tư vấn qua hotline.',
+    'haki giới thiệu gia dụng chuẩn Nhật: bình giữ nhiệt, nồi chảo. Xem thông số chi tiết, bảo hành chính hãng 24 tháng, tư vấn qua hotline.',
   hotline: COMPANY.phone,
   hotlineHref: COMPANY.phoneHref,
   email: COMPANY.email,

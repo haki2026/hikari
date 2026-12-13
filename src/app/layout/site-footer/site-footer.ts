@@ -18,7 +18,7 @@ import { OpenStatus } from '../../shared/ui/open-status/open-status';
             <span class="inline-flex shrink-0 rounded-base bg-white p-gutter-xs md:p-gutter-sm">
               <img src="logo.png" alt="" width="905" height="733" class="h-7 w-auto md:h-9" />
             </span>
-            <span class="font-headline text-title-md text-light-on-primary md:text-headline-md">{{
+            <span class="font-headline text-title-md font-extrabold tracking-tight text-light-on-primary md:text-headline-md">{{
               site.footerBrand
             }}</span>
           </div>

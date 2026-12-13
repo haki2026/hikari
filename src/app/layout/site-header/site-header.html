@@ -1,6 +1,6 @@
 <header class="border-b-2 border-brand-red bg-header-tint text-on-header-tint">
   <div
-    class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-gutter-sm px-gutter-md lg:h-16 lg:gap-gutter-lg lg:px-page-margin"
+    class="mx-auto flex h-14 max-w-7xl items-center gap-gutter-sm px-gutter-md lg:h-16 lg:gap-gutter-lg lg:px-page-margin"
   >
     <button
       #menuButton
@@ -17,9 +17,15 @@
     <a
       routerLink="/"
       [attr.aria-label]="'Trang chủ ' + site.brand"
-      class="inline-flex shrink-0 items-center gap-gutter-sm font-headline text-title-md tracking-tight text-light-primary lg:text-headline-md"
+      class="inline-flex shrink-0 items-center gap-gutter-sm font-headline text-title-md font-extrabold tracking-tight text-light-primary lg:text-headline-md"
     >
-      <img src="logo.png" alt="" width="905" height="733" class="h-8 w-auto mix-blend-multiply lg:h-10" />
+      <img
+        src="logo.png"
+        alt=""
+        width="905"
+        height="733"
+        class="h-8 w-auto mix-blend-multiply lg:h-10"
+      />
       <span>{{ site.logoText }}</span>
     </a>
 
@@ -74,11 +80,11 @@
       </div>
     </nav>
 
-    <div class="flex items-center gap-gutter-xs lg:gap-gutter-sm">
+    <div class="hidden min-w-0 flex-1 justify-center lg:flex">
       <form
         role="search"
         (submit)="$event.preventDefault()"
-        class="relative hidden items-center xl:flex"
+        class="relative flex w-full max-w-xl items-center"
       >
         <app-icon
           name="search"
@@ -92,16 +98,18 @@
           aria-label="Tìm kiếm sản phẩm"
           autocomplete="off"
           (input)="onSearch($any($event.target).value)"
-          class="w-56 rounded-full border border-light-outline-variant bg-light-surface py-gutter-xs pl-8 pr-gutter-md font-body text-body-sm text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          class="w-full rounded-full border border-light-outline-variant bg-light-surface py-gutter-xs pl-8 pr-gutter-md font-body text-body-sm text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
         />
       </form>
+    </div>
 
+    <div class="ml-auto flex items-center gap-gutter-xs lg:ml-0 lg:gap-gutter-sm">
       <button
         type="button"
         aria-label="Tìm kiếm"
         [attr.aria-expanded]="searchOpen()"
         (click)="toggleSearch()"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-header-tint hover:bg-light-secondary-container xl:hidden"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-header-tint hover:bg-light-secondary-container lg:hidden"
       >
         <app-icon [name]="searchOpen() ? 'close' : 'search'" class="text-2xl" />
       </button>
@@ -118,7 +126,7 @@
         class="hidden items-center gap-gutter-xs rounded-full bg-light-primary px-gutter-md py-gutter-xs font-body text-label-sm tabular-nums text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container lg:inline-flex"
       >
         <app-icon name="call" class="text-body-md" />
-        <span>{{ site.hotline }}</span>
+        <span>Liên hệ: {{ site.hotline }}</span>
       </a>
     </div>
   </div>
@@ -127,7 +135,7 @@
     <form
       role="search"
       (submit)="$event.preventDefault()"
-      class="mx-auto max-w-7xl px-gutter-md pb-gutter-sm lg:px-page-margin xl:hidden"
+      class="mx-auto max-w-7xl px-gutter-md pb-gutter-sm lg:hidden"
     >
       <input
         #searchInput
