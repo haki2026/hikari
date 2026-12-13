@@ -6,7 +6,12 @@
  *
  *   node inochi.mjs search  "<tên sản phẩm>"            -> candidate products for a keyword
  *   node inochi.mjs product <handle | product URL>      -> normalized product data (JSON)
- *   node inochi.mjs image   <image URL> <dest file>     -> download one image (only on explicit opt-in)
+ *   node inochi.mjs image   <image URL> <dest file>     -> download one image
+ *
+ * Prices: `price` is Inochi's selling price; `listPrice` is the LISTED price ("giá niêm yết") = the
+ * struck-through `compare_at_price` when it is higher than `price`, otherwise `price`. The site shows
+ * the listed price. The page text/tabs and text inside the description images are NOT in this JSON:
+ * read them in the browser.
  *
  * Output is always JSON on stdout; errors are JSON on stderr with exit code 1.
  */
@@ -99,34 +104,51 @@ async function product(arg) {
   const { product: p } = await (await get(`${BASE}/products/${handle}.json`)).json();
   const num = (v) => (v == null || v === '' ? null : Math.round(Number(v)));
   const imageById = new Map((p.images ?? []).map((im) => [im.id, im.src]));
-  const variants = (p.variants ?? []).map((v) => ({
-    title: v.title,
-    sku: v.sku || null,
-    price: num(v.price),
-    compareAtPrice: num(v.compare_at_price),
-    available: Boolean(v.available),
-    option1: v.option1 ?? null,
-    option2: v.option2 ?? null,
-    option3: v.option3 ?? null,
-    image: imageById.get(v.image_id) ?? null,
-  }));
+  /** Listed price: the struck-through compare-at price when it is higher than the selling price. */
+  const listOf = (price, compareAt) => (price != null && compareAt != null && compareAt > price ? compareAt : price);
+  const variants = (p.variants ?? []).map((v) => {
+    const price = num(v.price);
+    const compareAtPrice = num(v.compare_at_price);
+    return {
+      title: v.title,
+      sku: v.sku || null,
+      price,
+      compareAtPrice,
+      listPrice: listOf(price, compareAtPrice),
+      available: Boolean(v.available),
+      option1: v.option1 ?? null,
+      option2: v.option2 ?? null,
+      option3: v.option3 ?? null,
+      image: imageById.get(v.image_id) ?? null,
+    };
+  });
   const options = (p.options ?? []).map((o) => ({ name: o.name, position: o.position, values: o.values }));
   const optionKey = (o) => `option${o.position}`;
   const sizeOpt = options.find((o) => SIZE_OPTION.test(o.name));
   const colorOpt = options.find((o) => COLOR_OPTION.test(o.name));
 
-  const prices = variants.map((v) => v.price).filter((x) => x != null);
+  const priced = variants.filter((v) => v.price != null);
+  const prices = priced.map((v) => v.price);
+  const listPrices = priced.map((v) => v.listPrice);
+  const cheapestOf = (vs) => vs.reduce((a, b) => (b.price < a.price ? b : a));
   const minPrice = Math.min(...prices);
 
-  // sizes[]: one row per distinct value of the "size" option, priced at its cheapest variant.
+  // sizes[]: one row per distinct value of the "size" option, taken from its cheapest variant.
+  // `price` = selling price, `listPrice` = listed price (the one the site displays).
   const sizes = [];
   if (sizeOpt) {
     for (const value of sizeOpt.values) {
-      const ps = variants.filter((v) => v[optionKey(sizeOpt)] === value).map((v) => v.price).filter((x) => x != null);
-      if (ps.length) sizes.push({ label: GENERIC_LABEL.test(value) ? 'Tiêu chuẩn' : value, price: Math.min(...ps) });
+      const vs = priced.filter((v) => v[optionKey(sizeOpt)] === value);
+      if (vs.length) {
+        const c = cheapestOf(vs);
+        sizes.push({ label: GENERIC_LABEL.test(value) ? 'Tiêu chuẩn' : value, price: c.price, listPrice: c.listPrice });
+      }
     }
   }
-  if (!sizes.length) sizes.push({ label: 'Tiêu chuẩn', price: minPrice });
+  if (!sizes.length && priced.length) {
+    const c = cheapestOf(priced);
+    sizes.push({ label: 'Tiêu chuẩn', price: c.price, listPrice: c.listPrice });
+  }
 
   // colors[]: one row per distinct value of the "colour" option, with the first image tied to it.
   const colors = [];
@@ -137,6 +159,14 @@ async function product(arg) {
     }
   }
 
+  // Images embedded in the long description (often infographics carrying specs as pixels).
+  const descriptionImages = [
+    ...new Set(
+      [...(p.body_html ?? '').matchAll(/<img\b[^>]*?\bsrc=["']([^"']+)["']/gi)]
+        .map((m) => decode(m[1]).trim())
+        .map((u) => (u.startsWith('//') ? `https:${u}` : u.startsWith('/') ? `${BASE}${u}` : u)),
+    ),
+  ];
   const descriptionLines = htmlToLines(p.body_html);
   const specCandidates = descriptionLines
     .map((l) => l.match(/^([^:：]{2,40})[:：]\s*(\S.{0,200})$/))
@@ -153,12 +183,13 @@ async function product(arg) {
     available: Boolean(p.available),
     options,
     detectedOptions: { size: sizeOpt?.name ?? null, color: colorOpt?.name ?? null },
-    price: { min: minPrice, max: Math.max(...prices) },
+    price: { min: minPrice, max: Math.max(...prices), listMin: Math.min(...listPrices), listMax: Math.max(...listPrices) },
     defaultVariant: variants[0] ?? null,
     sizes,
     colors,
     variants,
     images: (p.images ?? []).map((im) => im.src),
+    descriptionImages,
     descriptionLines,
     specCandidates,
   };
