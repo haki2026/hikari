@@ -98,9 +98,11 @@ export class ProductDetail {
       label: `Xem phiên bản ${c.name}`,
     }));
   });
+  // Opens on the photo of the default colour (the first photo when it is not in the gallery).
   protected readonly imageIndex = linkedSignal(() => {
-    this.product();
-    return 0;
+    const p = this.product();
+    const first = p?.colors[0]?.image;
+    return Math.max(0, first ? this.images().findIndex((img) => img.src === first) : 0);
   });
 
   protected readonly color = computed(() => this.product()?.colors[this.colorIndex()]);
