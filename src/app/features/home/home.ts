@@ -4,12 +4,13 @@ import { SITE } from '../../core/config/site.config';
 import { CategoryId } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
 import { Icon } from '../../shared/ui/icon/icon';
+import { IconName } from '../../shared/ui/icon/icons';
 import { PartnerMarquee } from '../../shared/ui/partner-marquee/partner-marquee';
 import { ProductCard } from '../../shared/ui/product-card/product-card';
 
 interface WorkflowStep {
+  icon: IconName;
   title: string;
-  text: string;
 }
 
 @Component({
@@ -58,13 +59,13 @@ export class Home {
     }))
     .filter((c) => c.count > 0);
 
-  /** Six steps; the last one feeds back into the first (drawn as a loop on the page). */
+  /** The six working steps, shown in order as numbered circles. */
   protected readonly workflow: readonly WorkflowStep[] = [
-    { title: 'Sàng lọc', text: 'Chọn lọc sản phẩm và đối tác phù hợp.' },
-    { title: 'Tiếp nhận', text: 'Tiếp nhận nhu cầu và thông tin từ khách hàng.' },
-    { title: 'Đàm phán', text: 'Trao đổi giá, điều khoản và tiến độ.' },
-    { title: 'Ký kết', text: 'Thống nhất nội dung và ký hợp đồng.' },
-    { title: 'Bàn giao', text: 'Giao sản phẩm kèm hướng dẫn sử dụng.' },
-    { title: 'Chăm sóc', text: 'Hỗ trợ và bảo hành sau bán hàng.' },
+    { icon: 'filter-alt', title: 'Sàng lọc' },
+    { icon: 'inbox', title: 'Tiếp nhận' },
+    { icon: 'forum', title: 'Đàm phán' },
+    { icon: 'edit', title: 'Ký kết' },
+    { icon: 'local-shipping', title: 'Bàn giao' },
+    { icon: 'headset', title: 'Chăm sóc' },
   ];
 }
