@@ -23,9 +23,10 @@ describe('routing', () => {
   });
 
   it('applies the filter from the query string', async () => {
-    await harness.navigateByUrl('/san-pham?danh-muc=noi-chao&gia=duoi-400');
-    expect(cards()).toBe(1);
-    expect(text()).toContain('Quánh chống dính gốm Kuro 18cm');
+    const bottles = PRODUCTS.filter((p) => p.category === 'bottle');
+    await harness.navigateByUrl('/san-pham?danh-muc=binh-giu-nhiet');
+    expect(cards()).toBe(bottles.length);
+    for (const p of bottles) expect(text()).toContain(p.name);
   });
 
   it('shows the empty state when nothing matches', async () => {
@@ -35,9 +36,9 @@ describe('routing', () => {
   });
 
   it('renders a product from the :id route param', async () => {
-    await harness.navigateByUrl('/san-pham/hanabi-750');
-    expect(text()).toContain('Bình giữ nhiệt Kanso Hanabi 750ml');
-    expect(text()).toContain('524.000₫');
+    await harness.navigateByUrl('/san-pham/binh-giu-nhiet-fuji-pace');
+    expect(text()).toContain('Bình giữ nhiệt Fuji Pace');
+    expect(text()).toContain('538.000₫');
   });
 
   it('handles an unknown product id', async () => {

@@ -2,7 +2,7 @@
  * GitHub Pages post-build step.
  *
  * GitHub Pages cannot rewrite unknown URLs to index.html, so a deep link such as
- * /hikari/san-pham/hanabi-750 would hit a real 404. Pages serves `404.html` for unknown paths,
+ * /hikari/san-pham/binh-giu-nhiet-fuji-pace would hit a real 404. Pages serves `404.html` for unknown paths,
  * so we publish a copy of the app shell there: the Angular router then renders the right page.
  * We also make sure `.nojekyll` exists so Pages serves files as they are.
  *

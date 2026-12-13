@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SITE } from '../../core/config/site.config';
+import { CategoryId } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
 import { Icon } from '../../shared/ui/icon/icon';
 import { IconName } from '../../shared/ui/icon/icons';
@@ -24,22 +25,30 @@ export class Home {
   protected readonly site = SITE;
   protected readonly bestSellers = this.products.bestSellers(4);
 
-  protected readonly categories = [
-    {
-      slug: 'binh-giu-nhiet',
-      title: 'Bình & Ly giữ nhiệt',
-      text: 'Inox 304, cách nhiệt chân không, giữ lạnh đến 24h.',
-      image: 'images/products/hanabi-750-navy.svg',
-      count: this.products.countByCategory('bottle'),
-    },
-    {
-      slug: 'noi-chao',
-      title: 'Nồi & Chảo',
-      text: 'Chống dính vân đá, Inox 3 đáy, dùng được nhiều loại bếp.',
-      image: 'images/products/omi-pot-24.svg',
-      count: this.products.countByCategory('cookware'),
-    },
-  ];
+  /** Category tiles; a category with no products is not shown, and its photo is its best seller's. */
+  protected readonly categories = (
+    [
+      {
+        id: 'bottle',
+        slug: 'binh-giu-nhiet',
+        title: 'Bình & Ly giữ nhiệt',
+        text: 'Inox 304, cách nhiệt chân không, giữ lạnh đến 24h.',
+      },
+      {
+        id: 'cookware',
+        slug: 'noi-chao',
+        title: 'Nồi & Chảo',
+        text: 'Chống dính vân đá, Inox 3 đáy, dùng được nhiều loại bếp.',
+      },
+    ] satisfies readonly { id: CategoryId; slug: string; title: string; text: string }[]
+  )
+    .map((c) => ({
+      ...c,
+      image:
+        this.products.bestSellers(Infinity).find((p) => p.category === c.id)?.colors[0].image ?? '',
+      count: this.products.countByCategory(c.id),
+    }))
+    .filter((c) => c.count > 0);
 
   protected readonly features: readonly Feature[] = [
     {

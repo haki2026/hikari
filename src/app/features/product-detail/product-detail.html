@@ -17,8 +17,8 @@
             >{{ p.badge }}</span
           >
           <img
-            [src]="color()!.image"
-            [alt]="p.name + ' — ' + color()!.name"
+            [src]="mainImage().src"
+            [alt]="mainImage().alt"
             width="800"
             height="800"
             fetchpriority="high"
@@ -26,20 +26,20 @@
           />
         </div>
 
-        @if (p.colors.length > 1) {
+        @if (images().length > 1) {
           <div class="grid grid-cols-4 gap-gutter-sm" role="group" aria-label="Hình ảnh sản phẩm">
-            @for (c of p.colors; track c.name; let i = $index) {
+            @for (img of images(); track img.src; let i = $index) {
               <button
                 type="button"
-                [attr.aria-pressed]="i === colorIndex()"
-                [attr.aria-label]="'Xem phiên bản ' + c.name"
-                (click)="selectColor(i)"
+                [attr.aria-pressed]="i === imageIndex()"
+                [attr.aria-label]="img.label"
+                (click)="selectImage(i)"
                 class="aspect-square overflow-hidden rounded-base bg-light-surface-container-low"
-                [class]="thumbClass(i === colorIndex())"
+                [class]="thumbClass(i === imageIndex())"
               >
                 <img
-                  [src]="c.image"
-                  [alt]="'Phiên bản ' + c.name"
+                  [src]="img.src"
+                  [alt]="img.alt"
                   width="200"
                   height="200"
                   loading="lazy"
@@ -230,6 +230,20 @@
                 </li>
               }
             </ul>
+            @if (p.detailImages?.length) {
+              <div class="flex flex-col gap-gutter-md pt-gutter-md">
+                @for (src of p.detailImages; track src; let n = $index) {
+                  <img
+                    [src]="src"
+                    [alt]="p.name + ' — thông tin chi tiết ' + (n + 1)"
+                    width="1444"
+                    height="2048"
+                    loading="lazy"
+                    class="h-auto w-full rounded-md border border-light-outline-variant"
+                  />
+                }
+              </div>
+            }
           </div>
           <div
             class="flex flex-col gap-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-lg lg:col-span-5"
@@ -316,17 +330,19 @@
   </section>
 
   <!-- Related products -->
-  <section class="mx-auto mb-section max-w-7xl px-gutter-md lg:px-page-margin">
-    <div class="mb-gutter-lg flex items-center justify-between">
-      <h2 class="font-headline text-headline-md text-light-on-surface">Sản phẩm cùng bộ sưu tập</h2>
-      <a routerLink="/san-pham" class="font-body text-label-lg text-light-primary hover:underline">Xem tất cả</a>
-    </div>
-    <div class="grid grid-cols-2 items-stretch gap-gutter-sm lg:grid-cols-4 lg:gap-gutter-lg">
-      @for (r of related(); track r.id) {
-        <app-product-card [product]="r" variant="compact" />
-      }
-    </div>
-  </section>
+  @if (related().length > 0) {
+    <section class="mx-auto mb-section max-w-7xl px-gutter-md lg:px-page-margin">
+      <div class="mb-gutter-lg flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Sản phẩm cùng bộ sưu tập</h2>
+        <a routerLink="/san-pham" class="font-body text-label-lg text-light-primary hover:underline">Xem tất cả</a>
+      </div>
+      <div class="grid grid-cols-2 items-stretch gap-gutter-sm lg:grid-cols-4 lg:gap-gutter-lg">
+        @for (r of related(); track r.id) {
+          <app-product-card [product]="r" variant="compact" />
+        }
+      </div>
+    </section>
+  }
 } @else {
   <div class="mx-auto max-w-7xl px-gutter-md py-gutter-md lg:px-page-margin">
     <app-breadcrumb [items]="crumbs()" />

@@ -1,19 +1,16 @@
 /**
- * Generates the placeholder product illustrations (SVG) used until real photos are available.
+ * Generates the site illustrations (SVG): the home page hero and the favicon.
  *
  *   node scripts/generate-illustrations.mjs
  *
- * Output: public/images/products/*.svg, public/images/hero.svg, public/favicon.svg
- * To use a real photo instead, drop a file with the same base name into the same folder and
- * update the extension in src/app/core/data/products.data.ts (the `img()` helper).
+ * Output: public/images/hero.svg, public/favicon.svg
+ * Product photos are real images stored in public/images/products/<id>/ (see products.data.ts).
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
-const productsDir = join(root, 'images', 'products');
-mkdirSync(productsDir, { recursive: true });
 
 // ---------- helpers ----------
 const grad = (id, stops, [x1, y1, x2, y2] = [0, 0, 1, 0]) =>
@@ -77,36 +74,6 @@ function tumbler(u, c) {
   return { defs, shapes };
 }
 
-function woodBottle(u, c) {
-  const defs =
-    grad(`${u}b`, [[0, c.dark], [0.26, c.light], [0.52, c.base], [1, c.dark]]) +
-    grad(`${u}w`, [[0, '#9C7048'], [0.35, '#D1A877'], [1, '#9C7048']]);
-  const shapes = `
-    ${shadow(400, 664, 140, 15)}
-    <rect x="315" y="238" width="170" height="422" rx="46" fill="url(#${u}b)"/>
-    <rect x="334" y="290" width="12" height="300" rx="6" fill="#fff" opacity=".26"/>
-    <rect x="318" y="228" width="164" height="16" rx="8" fill="#22262C"/>
-    <rect x="324" y="132" width="152" height="104" rx="18" fill="url(#${u}w)"/>
-    <path d="M346 150 V222 M376 146 V226 M410 146 V226 M444 150 V222" stroke="#6F4A2A" stroke-width="2" opacity=".35" fill="none"/>
-    <text x="400" y="520" text-anchor="middle" font-family="Mulish, Arial, sans-serif" font-weight="800" font-size="26" letter-spacing="2" fill="${c.label}" opacity=".78">kanso</text>`;
-  return { defs, shapes };
-}
-
-function cup(u, c) {
-  const defs =
-    grad(`${u}b`, [[0, c.dark], [0.26, c.light], [0.52, c.base], [1, c.dark]]) +
-    grad(`${u}l`, [[0, '#DADFE6'], [0.4, '#FFFFFF'], [1, '#C5CCD6']]);
-  const shapes = `
-    ${shadow(400, 664, 150, 15)}
-    <path d="M296 296 H504 L470 638 Q468 662 444 662 H356 Q332 662 330 638 Z" fill="url(#${u}b)"/>
-    <path d="M306 400 H494 L482 520 H318 Z" fill="#fff" opacity=".18"/>
-    <rect x="280" y="248" width="240" height="52" rx="22" fill="url(#${u}l)"/>
-    <ellipse cx="338" cy="272" rx="26" ry="8" fill="#9AA3AF"/>
-    <rect x="436" y="260" width="64" height="24" rx="12" fill="#22262C"/>
-    <text x="400" y="480" text-anchor="middle" font-family="Mulish, Arial, sans-serif" font-weight="800" font-size="26" letter-spacing="2" fill="${c.label}" opacity=".78">kanso</text>`;
-  return { defs, shapes };
-}
-
 function pan(u) {
   const rand = rng(26);
   let speckles = '';
@@ -154,22 +121,6 @@ function pot(u) {
   return { defs, shapes };
 }
 
-function saucepan(u) {
-  const defs =
-    grad(`${u}c`, [[0, '#CFC5B0'], [0.28, '#FFFFFF'], [0.55, '#EEE7D8'], [1, '#CFC5B0']]) +
-    grad(`${u}w`, [[0, '#9C7048'], [0.5, '#D1A877'], [1, '#9C7048']], [0, 0, 0, 1]);
-  const shapes = `
-    ${shadow(450, 640, 310, 20)}
-    <rect x="484" y="430" width="276" height="34" rx="17" fill="url(#${u}w)"/>
-    <circle cx="500" cy="447" r="6" fill="#7D8794"/>
-    <rect x="250" y="400" width="240" height="222" rx="24" fill="url(#${u}c)"/>
-    <ellipse cx="370" cy="400" rx="120" ry="26" fill="#EDE6D8" stroke="#CFC5B0" stroke-width="4"/>
-    <ellipse cx="370" cy="404" rx="104" ry="18" fill="#D9D0BC"/>
-    <rect x="276" y="440" width="12" height="150" rx="6" fill="#fff" opacity=".55"/>
-    <text x="370" y="540" text-anchor="middle" font-family="Mulish, Arial, sans-serif" font-weight="800" font-size="26" letter-spacing="2" fill="#002547" opacity=".55">kuro</text>`;
-  return { defs, shapes };
-}
-
 // ---------- scenes ----------
 const BASE_DEFS = `
   ${grad('bg', [[0, '#F9FBFC'], [1, '#E2E5EC']], [0, 0, 0, 1])}
@@ -177,31 +128,6 @@ const BASE_DEFS = `
 
 const place = (piece, tx, ty, s) =>
   `<g transform="translate(${tx} ${ty}) scale(${s})">${piece.shapes}</g>`;
-
-function single(piece, { tx = 0, ty = 0, s = 1 } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
-  <defs>${BASE_DEFS}${piece.defs}</defs>
-  <rect width="800" height="800" fill="url(#bg)"/>
-  <circle cx="400" cy="400" r="300" fill="#DCE3F3" opacity=".6"/>
-  ${place(piece, tx, ty, s)}
-</svg>
-`;
-}
-
-function combo() {
-  const a = pot('a');
-  const b = pan('b');
-  const c = saucepan('c');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
-  <defs>${BASE_DEFS}${a.defs}${b.defs}${c.defs}</defs>
-  <rect width="800" height="800" fill="url(#bg)"/>
-  <circle cx="400" cy="400" r="300" fill="#DCE3F3" opacity=".6"/>
-  ${place(a, -14, 210, 0.68)}
-  ${place(b, 296, 292, 0.62)}
-  ${place(c, 52, 332, 0.56)}
-</svg>
-`;
-}
 
 function hero() {
   const bottleNavy = bottle('h1', COLORS.navy);
@@ -244,22 +170,6 @@ function favicon() {
 }
 
 // ---------- write ----------
-const files = {
-  'hanabi-750-navy': single(bottle('a', COLORS.navy)),
-  'hanabi-750-pastel': single(bottle('a', COLORS.pastel)),
-  'hanabi-750-cream': single(bottle('a', COLORS.cream)),
-  'hanabi-750-moss': single(bottle('a', COLORS.moss)),
-  'hanabi-1200': single(tumbler('a', COLORS.pastel)),
-  'omi-pan-26': single(pan('a'), { tx: -46, ty: -56 }),
-  'omi-pot-24': single(pot('a')),
-  'fuji-500': single(woodBottle('a', COLORS.cream)),
-  'kuro-18': single(saucepan('a'), { tx: -50, ty: -10 }),
-  'hanabi-420': single(cup('a', COLORS.navy)),
-  'combo-essential': combo(),
-};
-for (const [name, svg] of Object.entries(files)) {
-  writeFileSync(join(productsDir, `${name}.svg`), svg);
-}
 writeFileSync(join(root, 'images', 'hero.svg'), hero());
 writeFileSync(join(root, 'favicon.svg'), favicon());
-console.log(`Wrote ${Object.keys(files).length} product illustrations, hero.svg and favicon.svg`);
+console.log('Wrote hero.svg and favicon.svg');

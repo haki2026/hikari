@@ -1,4 +1,4 @@
-import { PRODUCTS } from '../data/products.data';
+import { FIXTURE_PRODUCTS as PRODUCTS } from '../testing/product-fixtures';
 import {
   CatalogFilter,
   DEFAULT_FILTER,
@@ -28,25 +28,23 @@ describe('filterProducts', () => {
   });
 
   it('filters by material', () => {
-    expect(ids({ material: 'ceramic' })).toEqual(['kuro-18']);
-    expect(ids({ material: 'stone' })).toEqual(['omi-pan-26', 'combo-essential']);
+    expect(ids({ material: 'ceramic' })).toEqual(['saucepan-ceramic']);
+    expect(ids({ material: 'stone' })).toEqual(['pan-stone', 'set-stone']);
   });
 
   it('uses the price boundaries of the design (400.000 and 700.000 are in the middle range)', () => {
     const under = ids({ price: 'under-400' });
-    expect(under).toEqual(expect.arrayContaining(['fuji-500', 'kuro-18', 'hanabi-420']));
-    expect(under).not.toContain('omi-pan-26');
+    expect(under).toEqual(['bottle-low', 'saucepan-ceramic']);
+    expect(under).not.toContain('bottle-400');
     expect(ids({ price: '400-700' })).toEqual(
       byPopularity.filter((p) => p.price >= 400_000 && p.price <= 700_000).map((p) => p.id),
     );
-    expect(ids({ price: '400-700' })).toEqual(
-      expect.arrayContaining(['hanabi-750', 'hanabi-1200', 'omi-pan-26']),
-    );
-    expect(ids({ price: 'over-700' })).toEqual(['omi-pot-24', 'combo-essential']);
+    expect(ids({ price: '400-700' })).toEqual(['cup-mid', 'pan-stone', 'bottle-400', 'bottle-700']);
+    expect(ids({ price: 'over-700' })).toEqual(['pot-inox', 'set-stone']);
   });
 
   it('combines filters and returns an empty list when nothing matches', () => {
-    expect(ids({ category: 'cookware', price: 'under-400' })).toEqual(['kuro-18']);
+    expect(ids({ category: 'cookware', price: 'under-400' })).toEqual(['saucepan-ceramic']);
     expect(ids({ category: 'bottle', material: 'stone' })).toEqual([]);
   });
 
@@ -58,10 +56,10 @@ describe('filterProducts', () => {
   });
 
   it('searches names without caring about case or Vietnamese diacritics', () => {
-    expect(ids({ query: 'CHAO CHONG DINH' })).toEqual(['omi-pan-26']);
+    expect(ids({ query: 'CHAO CHONG DINH' })).toEqual(['pan-stone']);
     const withDiacritics = ids({ query: 'bình giữ nhiệt' });
-    expect(withDiacritics).toEqual(expect.arrayContaining(['hanabi-750', 'fuji-500']));
-    expect(withDiacritics).not.toContain('hanabi-1200'); // "Ly giữ nhiệt", not a "bình"
+    expect(withDiacritics).toEqual(['bottle-low', 'bottle-400', 'bottle-700']);
+    expect(withDiacritics).not.toContain('cup-mid'); // "Ly giữ nhiệt", not a "bình"
     expect(ids({ query: 'binh giu nhiet' })).toEqual(withDiacritics);
     expect(ids({ query: 'khong co san pham nay' })).toEqual([]);
   });
@@ -130,7 +128,7 @@ describe('query params', () => {
   });
 
   it('round-trips a filter', () => {
-    const original = filter({ category: 'bottle', price: '400-700', material: 'inox', sort: 'price-asc', query: 'hanabi' });
+    const original = filter({ category: 'bottle', price: '400-700', material: 'inox', sort: 'price-asc', query: 'binh giu nhiet' });
     const params = filterToParams(original);
     expect(filterFromParams((k) => params[k] ?? null)).toEqual(original);
   });

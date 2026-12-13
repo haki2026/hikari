@@ -19,6 +19,12 @@ import { ProductCard } from '../../shared/ui/product-card/product-card';
 
 type TabId = 'desc' | 'specs' | 'reviews';
 
+interface GalleryImage {
+  src: string;
+  alt: string;
+  label: string;
+}
+
 const TABS: readonly { id: TabId; label: string }[] = [
   { id: 'desc', label: 'Mô tả sản phẩm' },
   { id: 'specs', label: 'Thông số kỹ thuật' },
@@ -57,7 +63,35 @@ export class ProductDetail {
     return 'desc';
   });
 
+  /**
+   * Photos shown in the gallery: the full `gallery` when the product has one,
+   * otherwise one photo per colour (the original behaviour).
+   */
+  protected readonly images = computed<readonly GalleryImage[]>(() => {
+    const p = this.product();
+    if (!p) return [];
+    if (p.gallery?.length) {
+      return p.gallery.map((src, i) => ({
+        src,
+        alt: `${p.name} — ảnh ${i + 1}`,
+        label: `Xem ảnh ${i + 1}`,
+      }));
+    }
+    return p.colors.map((c) => ({
+      src: c.image,
+      alt: `${p.name} — ${c.name}`,
+      label: `Xem phiên bản ${c.name}`,
+    }));
+  });
+  protected readonly imageIndex = linkedSignal(() => {
+    this.product();
+    return 0;
+  });
+
   protected readonly color = computed(() => this.product()?.colors[this.colorIndex()]);
+  protected readonly mainImage = computed(
+    () => this.images()[this.imageIndex()] ?? this.images()[0],
+  );
   protected readonly size = computed(() => this.product()?.sizes[this.sizeIndex()]);
   protected readonly related = computed(() => {
     const p = this.product();
@@ -97,8 +131,18 @@ export class ProductDetail {
     });
   }
 
+  /** Choosing a colour jumps the main photo to that colour's photo. */
   protected selectColor(index: number): void {
     this.colorIndex.set(index);
+    const at = this.images().findIndex((img) => img.src === this.product()?.colors[index]?.image);
+    if (at >= 0) this.imageIndex.set(at);
+  }
+
+  /** Choosing a photo that belongs to a colour also selects that colour. */
+  protected selectImage(index: number): void {
+    this.imageIndex.set(index);
+    const at = this.product()?.colors.findIndex((c) => c.image === this.images()[index]?.src) ?? -1;
+    if (at >= 0) this.colorIndex.set(at);
   }
 
   protected selectSize(index: number): void {

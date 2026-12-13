@@ -3,7 +3,7 @@ export type MaterialId = 'inox' | 'stone' | 'ceramic';
 
 export interface ProductColor {
   name: string;
-  /** Path relative to <base href>, e.g. "images/products/hanabi-750-navy.svg". */
+  /** Path relative to <base href>, e.g. "images/products/binh-giu-nhiet-fuji-pace/gallery-01.png". */
   image: string;
 }
 
@@ -44,6 +44,13 @@ export interface Product {
   colors: readonly ProductColor[];
   /** Always at least one entry. */
   sizes: readonly ProductSize[];
+  /**
+   * Every product photo (the first is the main one, colour photos included).
+   * Paths are relative to <base href>. When absent, the gallery falls back to `colors`.
+   */
+  gallery?: readonly string[];
+  /** Photos from the product description, shown in order under the description text. */
+  detailImages?: readonly string[];
   headline: string;
   description: string;
   highlights: readonly string[];
