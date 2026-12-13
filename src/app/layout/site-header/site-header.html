@@ -1,4 +1,4 @@
-<header class="border-b border-light-outline-variant bg-header-tint text-on-header-tint">
+<header class="border-b-2 border-brand-red bg-header-tint text-on-header-tint">
   <div
     class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-gutter-sm px-gutter-md lg:h-16 lg:gap-gutter-lg lg:px-page-margin"
   >
@@ -17,9 +17,11 @@
     <a
       routerLink="/"
       [attr.aria-label]="'Trang chủ ' + site.brand"
-      class="inline-flex shrink-0 items-center rounded-full bg-light-primary px-gutter-md py-gutter-xs font-headline text-title-md tracking-tight text-light-on-primary lg:text-headline-md"
-      >{{ site.logoText }}</a
+      class="inline-flex shrink-0 items-center gap-gutter-sm font-headline text-title-md tracking-tight text-light-primary lg:text-headline-md"
     >
+      <img src="logo.png" alt="" width="905" height="733" class="h-8 w-auto lg:h-10" />
+      <span>{{ site.logoText }}</span>
+    </a>
 
     <nav aria-label="Danh mục chính" class="hidden items-center gap-gutter-lg lg:flex">
       @for (item of navItems; track item.key) {
@@ -28,7 +30,7 @@
           [queryParams]="item.queryParams"
           [attr.aria-current]="isActive(item) ? 'page' : null"
           class="border-b-2 pb-gutter-xs font-body text-label-lg text-on-header-tint transition-opacity duration-state-change hover:opacity-80"
-          [class.border-light-primary]="isActive(item)"
+          [class.border-brand-red]="isActive(item)"
           [class.border-transparent]="!isActive(item)"
           >{{ item.label }}</a
         >
@@ -117,10 +119,10 @@
       class="absolute left-0 top-0 flex h-full w-72 max-w-[85vw] flex-col gap-gutter-lg overflow-y-auto bg-light-surface p-gutter-lg"
     >
       <div class="flex items-center justify-between">
-        <span
-          class="rounded-full bg-light-primary px-gutter-md py-gutter-xs font-headline text-title-md text-light-on-primary"
-          >{{ site.logoText }}</span
-        >
+        <span class="inline-flex items-center gap-gutter-sm font-headline text-title-md text-light-primary">
+          <img src="logo.png" alt="" width="905" height="733" class="h-8 w-auto" />
+          {{ site.logoText }}
+        </span>
         <button
           #drawerClose
           type="button"
@@ -157,7 +159,7 @@
           class="inline-flex items-center justify-center gap-gutter-xs rounded-base bg-light-primary px-gutter-lg py-gutter-sm font-body text-label-lg text-light-on-primary"
         >
           <app-icon name="call" class="text-title-md" />
-          <span>Tổng đài: {{ site.hotline }}</span>
+          <span>Hotline: {{ site.hotline }}</span>
         </a>
         <p class="text-center font-body text-body-sm text-light-on-surface-variant">
           Mở cửa: {{ site.hours }}

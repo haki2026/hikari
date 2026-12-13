@@ -3,7 +3,7 @@
   <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9FBFC"/><stop offset="1" stop-color="#E2E5EC"/></linearGradient>
   <filter id="blur" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="as" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7D8794"/><stop offset="0.22" stop-color="#F3F6F9"/><stop offset="0.5" stop-color="#B9C1CC"/><stop offset="1" stop-color="#7D8794"/></linearGradient><linearGradient id="ak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22262C"/><stop offset="0.4" stop-color="#5A606B"/><stop offset="1" stop-color="#22262C"/></linearGradient></defs>
   <rect width="800" height="800" fill="url(#bg)"/>
-  <circle cx="400" cy="400" r="300" fill="#C2E9F5" opacity=".5"/>
+  <circle cx="400" cy="400" r="300" fill="#DCE3F3" opacity=".6"/>
   <g transform="translate(0 0) scale(1)">
     <ellipse cx="400" cy="664" rx="220" ry="18" fill="#002547" opacity=".24" filter="url(#blur)"/>
     <rect x="186" y="404" width="60" height="26" rx="13" fill="url(#ak)"/>

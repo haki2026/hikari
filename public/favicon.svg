@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="32" fill="#002547"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Mulish, Arial, sans-serif" font-weight="800" font-size="38" fill="#A3C7D4">k</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 -75 914 914" width="64" height="64">
+  <rect x="6" y="-75" width="914" height="914" rx="180" fill="#fff"/>
+  <path fill="#E30A20" d="M347 185C375 112 440 65 515 65H890L850 185Z"/>
+  <path fill="#102553" d="M36 236H420C500 236 555 285 578 356H77Z"/>
+  <path fill="#E30A20" d="M345 409H778L738 529H515C430 529 372 480 345 409Z"/>
+  <path fill="#102553" d="M153 578H578C555 650 500 699 420 699H192Z"/>
 </svg>

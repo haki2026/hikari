@@ -12,7 +12,7 @@ export interface Showroom {
 }
 
 /**
- * The design only says "Showroom Hà Nội & TP. Hồ Chí Minh" with the national hotline, so
+ * The design only says "Showroom Hà Nội & TP. Hồ Chí Minh" with the company hotline, so
  * street addresses are intentionally left as placeholders instead of being invented.
  */
 export const SHOWROOMS: readonly Showroom[] = [
@@ -20,7 +20,7 @@ export const SHOWROOMS: readonly Showroom[] = [
     id: 'ha-noi',
     city: 'Hà Nội',
     name: 'Showroom Kanso Hà Nội',
-    address: 'Địa chỉ showroom đang được cập nhật. Vui lòng gọi tổng đài để biết chi tiết.',
+    address: 'Địa chỉ showroom đang được cập nhật. Vui lòng gọi hotline để biết chi tiết.',
     hours: SITE.hours,
     phone: SITE.hotline,
     phoneHref: SITE.hotlineHref,
@@ -29,7 +29,7 @@ export const SHOWROOMS: readonly Showroom[] = [
     id: 'tp-hcm',
     city: 'TP. Hồ Chí Minh',
     name: 'Showroom Kanso TP. Hồ Chí Minh',
-    address: 'Địa chỉ showroom đang được cập nhật. Vui lòng gọi tổng đài để biết chi tiết.',
+    address: 'Địa chỉ showroom đang được cập nhật. Vui lòng gọi hotline để biết chi tiết.',
     hours: SITE.hours,
     phone: SITE.hotline,
     phoneHref: SITE.hotlineHref,

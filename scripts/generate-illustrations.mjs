@@ -182,7 +182,7 @@ function single(piece, { tx = 0, ty = 0, s = 1 } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
   <defs>${BASE_DEFS}${piece.defs}</defs>
   <rect width="800" height="800" fill="url(#bg)"/>
-  <circle cx="400" cy="400" r="300" fill="#C2E9F5" opacity=".5"/>
+  <circle cx="400" cy="400" r="300" fill="#DCE3F3" opacity=".6"/>
   ${place(piece, tx, ty, s)}
 </svg>
 `;
@@ -195,7 +195,7 @@ function combo() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
   <defs>${BASE_DEFS}${a.defs}${b.defs}${c.defs}</defs>
   <rect width="800" height="800" fill="url(#bg)"/>
-  <circle cx="400" cy="400" r="300" fill="#C2E9F5" opacity=".5"/>
+  <circle cx="400" cy="400" r="300" fill="#DCE3F3" opacity=".6"/>
   ${place(a, -14, 210, 0.68)}
   ${place(b, 296, 292, 0.62)}
   ${place(c, 52, 332, 0.56)}
@@ -214,12 +214,12 @@ function hero() {
     place(piece, cx - centre * s, ground - boxBase * s - (base ?? 0), s);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560" width="1600" height="560" preserveAspectRatio="xMidYMid slice">
   <defs>${BASE_DEFS}
-    ${grad('wall', [[0, '#EEF4F7'], [1, '#DDEBF1']], [0, 0, 1, 0])}
+    ${grad('wall', [[0, '#F4F6FA'], [1, '#E4E9F4']], [0, 0, 1, 0])}
     ${grad('table', [[0, '#E8DECB'], [1, '#CFC0A5']], [0, 0, 0, 1])}
     ${bottleNavy.defs}${tumblerPastel.defs}${potPiece.defs}${panPiece.defs}
   </defs>
   <rect width="1600" height="560" fill="url(#wall)"/>
-  <circle cx="1130" cy="270" r="250" fill="#C2E9F5" opacity=".6"/>
+  <circle cx="1130" cy="270" r="250" fill="#DCE3F3" opacity=".7"/>
   <circle cx="1130" cy="270" r="170" fill="#fff" opacity=".35"/>
   <rect y="${ground - 2}" width="1600" height="${560 - ground + 2}" fill="url(#table)"/>
   <rect y="${ground - 2}" width="1600" height="6" fill="#fff" opacity=".35"/>
@@ -231,10 +231,14 @@ function hero() {
 `;
 }
 
+/** Vector trace of public/logo.png (navy #102553 + red #E30A20) on a white rounded square. */
 function favicon() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="32" fill="#002547"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Mulish, Arial, sans-serif" font-weight="800" font-size="38" fill="#A3C7D4">k</text>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 -75 914 914" width="64" height="64">
+  <rect x="6" y="-75" width="914" height="914" rx="180" fill="#fff"/>
+  <path fill="#E30A20" d="M347 185C375 112 440 65 515 65H890L850 185Z"/>
+  <path fill="#102553" d="M36 236H420C500 236 555 285 578 356H77Z"/>
+  <path fill="#E30A20" d="M345 409H778L738 529H515C430 529 372 480 345 409Z"/>
+  <path fill="#102553" d="M153 578H578C555 650 500 699 420 699H192Z"/>
 </svg>
 `;
 }

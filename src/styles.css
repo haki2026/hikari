@@ -17,64 +17,70 @@
 @import '@fontsource/mulish/vietnamese-800.css';
 
 /*
- * Design tokens ported 1:1 from the Stitch "Kanso Home" design (tailwind.config in the
- * three files under codebase/stitch_inochi_store_clone).
+ * Design tokens. Layout/typography come from the Stitch "Kanso Home" design (tailwind.config in
+ * the three files under codebase/stitch_inochi_store_clone); the colour palette is derived from
+ * the company logo (public/logo.png): navy #102553 + red #E30A20 on white.
  */
 @theme {
+  /* Brand colours sampled from the logo */
+  --color-brand-navy: #102553;
+  --color-brand-red: #e30a20;
+
   /* Colors */
-  --color-header-tint: #a3c7d4;
-  --color-on-header-tint: #002547;
-  --color-sale: #ba1a1a;
+  --color-header-tint: #ffffff;
+  --color-on-header-tint: #102553;
+  --color-sale: #e30a20;
   --color-on-sale: #ffffff;
 
-  --color-light-primary: #002547;
+  --color-light-primary: #102553;
   --color-light-on-primary: #ffffff;
-  --color-light-primary-container: #0b3b68;
+  --color-light-primary-container: #1b3475;
   --color-light-on-primary-container: #ffffff;
-  --color-light-secondary: #3f646e;
+  /* Deeper than the logo red so small red text keeps >= 4.5:1 contrast on white/grey surfaces. */
+  --color-light-secondary: #c8071c;
   --color-light-on-secondary: #ffffff;
-  --color-light-secondary-container: #c2e9f5;
-  --color-light-on-secondary-container: #0b353f;
-  --color-light-tertiary: #3c1b00;
+  --color-light-secondary-container: #e6eaf5;
+  --color-light-on-secondary-container: #102553;
+  --color-light-tertiary: #7a0413;
   --color-light-on-tertiary: #ffffff;
   --color-light-error: #ba1a1a;
   --color-light-on-error: #ffffff;
   --color-light-background: #ffffff;
-  --color-light-on-background: #1a1c1f;
+  --color-light-on-background: #161a29;
   --color-light-surface: #ffffff;
   --color-light-surface-container-lowest: #ffffff;
-  --color-light-surface-container-low: #f4f6f9;
-  --color-light-surface-container: #eeedf2;
-  --color-light-surface-container-high: #e2e5ec;
-  --color-light-on-surface: #1a1c1f;
-  --color-light-on-surface-variant: #43474f;
-  --color-light-outline: #737780;
-  --color-light-outline-variant: #dfe2ec;
+  --color-light-surface-container-low: #f5f6fa;
+  --color-light-surface-container: #eceef5;
+  --color-light-surface-container-high: #e1e5f0;
+  --color-light-on-surface: #161a29;
+  --color-light-on-surface-variant: #444a5e;
+  --color-light-outline: #747a8f;
+  --color-light-outline-variant: #dde1ee;
 
   /* Dark palette: declared for future use, the site ships the light theme only. */
-  --color-dark-primary: #a3c9fe;
-  --color-dark-on-primary: #00315c;
-  --color-dark-primary-container: #0b3b68;
-  --color-dark-on-primary-container: #d3e4ff;
-  --color-dark-secondary: #a7cdd9;
-  --color-dark-on-secondary: #0b353f;
-  --color-dark-secondary-container: #264c56;
-  --color-dark-on-secondary-container: #c2e9f5;
-  --color-dark-tertiary: #ffb781;
-  --color-dark-on-tertiary: #4e2500;
+  --color-dark-primary: #b6c4f2;
+  --color-dark-on-primary: #0b1a44;
+  --color-dark-primary-container: #1b3475;
+  --color-dark-on-primary-container: #dbe3ff;
+  --color-dark-secondary: #ffb3b5;
+  --color-dark-on-secondary: #680010;
+  --color-dark-secondary-container: #930017;
+  --color-dark-on-secondary-container: #ffdad9;
+  --color-dark-tertiary: #ffb3b7;
+  --color-dark-on-tertiary: #5f0010;
   --color-dark-error: #ffb4ab;
   --color-dark-on-error: #690005;
-  --color-dark-background: #121317;
-  --color-dark-on-background: #e2e2e6;
-  --color-dark-surface: #121317;
-  --color-dark-surface-container-lowest: #0c0e11;
-  --color-dark-surface-container-low: #1a1c1f;
-  --color-dark-surface-container: #1e2023;
-  --color-dark-surface-container-high: #282a2d;
-  --color-dark-on-surface: #e2e2e6;
-  --color-dark-on-surface-variant: #c3c6d0;
-  --color-dark-outline: #8d919a;
-  --color-dark-outline-variant: #43474f;
+  --color-dark-background: #11131c;
+  --color-dark-on-background: #e2e2ec;
+  --color-dark-surface: #11131c;
+  --color-dark-surface-container-lowest: #0c0e17;
+  --color-dark-surface-container-low: #191b25;
+  --color-dark-surface-container: #1d1f29;
+  --color-dark-surface-container-high: #282a34;
+  --color-dark-on-surface: #e2e2ec;
+  --color-dark-on-surface-variant: #c5c6d3;
+  --color-dark-outline: #8f909d;
+  --color-dark-outline-variant: #454653;
 
   /* Radius ("rounded-base" is the design's DEFAULT 8px) */
   --radius-sm: 4px;

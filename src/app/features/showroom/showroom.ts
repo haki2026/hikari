@@ -28,7 +28,7 @@ import { Icon } from '../../shared/ui/icon/icon';
         <p class="text-pretty font-body text-body-md text-light-on-surface-variant">
           Trang web cung cấp thông tin và thông số sản phẩm chính hãng, không phát sinh giao dịch trực
           tuyến. Quý khách có thể đến Showroom tại Hà Nội và TP. Hồ Chí Minh để cầm nắm sản phẩm, được
-          tư vấn trực tiếp hoặc gọi tổng đài để được hỗ trợ.
+          tư vấn trực tiếp hoặc gọi hotline để được hỗ trợ.
         </p>
       </div>
 
@@ -55,7 +55,7 @@ import { Icon } from '../../shared/ui/icon/icon';
               <li class="flex items-start gap-gutter-sm">
                 <app-icon name="call" class="mt-0.5 text-title-md text-light-primary" />
                 <span class="font-body text-body-md tabular-nums"
-                  >Hotline: {{ showroom.phone }} (Miễn phí)</span
+                  >Hotline: {{ showroom.phone }}</span
                 >
               </li>
             </ul>
@@ -64,7 +64,7 @@ import { Icon } from '../../shared/ui/icon/icon';
               class="inline-flex items-center justify-center gap-gutter-xs self-start rounded-base bg-light-primary px-gutter-lg py-gutter-sm font-body text-label-lg text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container"
             >
               <app-icon name="call" class="text-title-md" />
-              <span>Gọi tổng đài</span>
+              <span>Gọi hotline</span>
             </a>
           </article>
         }

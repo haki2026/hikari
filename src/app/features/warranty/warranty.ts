@@ -100,7 +100,7 @@ interface Highlight {
           class="inline-flex items-center justify-center gap-gutter-xs rounded-base bg-light-primary px-gutter-lg py-gutter-sm font-body text-label-lg text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container"
         >
           <app-icon name="call" class="text-title-md" />
-          <span>Tổng đài: {{ site.hotline }}</span>
+          <span>Hotline: {{ site.hotline }}</span>
         </a>
         <a
           routerLink="/showroom"
@@ -140,8 +140,8 @@ export class Warranty {
 
   protected readonly steps = [
     {
-      title: 'Liên hệ tổng đài',
-      text: `Gọi ${SITE.hotline} (miễn phí) để mô tả tình trạng sản phẩm và được hướng dẫn.`,
+      title: 'Liên hệ hotline',
+      text: `Gọi ${SITE.hotline} để mô tả tình trạng sản phẩm và được hướng dẫn.`,
     },
     {
       title: 'Mang sản phẩm đến Showroom',

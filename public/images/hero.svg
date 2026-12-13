@@ -2,12 +2,12 @@
   <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9FBFC"/><stop offset="1" stop-color="#E2E5EC"/></linearGradient>
   <filter id="blur" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="9"/></filter>
-    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EEF4F7"/><stop offset="1" stop-color="#DDEBF1"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4F6FA"/><stop offset="1" stop-color="#E4E9F4"/></linearGradient>
     <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8DECB"/><stop offset="1" stop-color="#CFC0A5"/></linearGradient>
     <linearGradient id="h1b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#06213F"/><stop offset="0.26" stop-color="#3A74AE"/><stop offset="0.52" stop-color="#0B3B68"/><stop offset="1" stop-color="#06213F"/></linearGradient><linearGradient id="h1l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22262C"/><stop offset="0.3" stop-color="#5A606B"/><stop offset="1" stop-color="#22262C"/></linearGradient><linearGradient id="h2b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5F9BB4"/><stop offset="0.26" stop-color="#DDF3FA"/><stop offset="0.52" stop-color="#8FC1D6"/><stop offset="1" stop-color="#5F9BB4"/></linearGradient><linearGradient id="h2l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22262C"/><stop offset="0.3" stop-color="#5A606B"/><stop offset="1" stop-color="#22262C"/></linearGradient><linearGradient id="h3s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7D8794"/><stop offset="0.22" stop-color="#F3F6F9"/><stop offset="0.5" stop-color="#B9C1CC"/><stop offset="1" stop-color="#7D8794"/></linearGradient><linearGradient id="h3k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22262C"/><stop offset="0.4" stop-color="#5A606B"/><stop offset="1" stop-color="#22262C"/></linearGradient><linearGradient id="h4i" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9BEC6"/><stop offset="0.5" stop-color="#8F959E"/><stop offset="1" stop-color="#6E747D"/></linearGradient><linearGradient id="h4h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22262C"/><stop offset="0.5" stop-color="#4A505A"/><stop offset="1" stop-color="#22262C"/></linearGradient>
   </defs>
   <rect width="1600" height="560" fill="url(#wall)"/>
-  <circle cx="1130" cy="270" r="250" fill="#C2E9F5" opacity=".6"/>
+  <circle cx="1130" cy="270" r="250" fill="#DCE3F3" opacity=".7"/>
   <circle cx="1130" cy="270" r="170" fill="#fff" opacity=".35"/>
   <rect y="430" width="1600" height="130" fill="url(#table)"/>
   <rect y="430" width="1600" height="6" fill="#fff" opacity=".35"/>
