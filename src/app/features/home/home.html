@@ -66,11 +66,7 @@
             >Xem thêm</a
           >
         </div>
-        <div class="grid grid-cols-2 items-stretch gap-gutter-sm lg:grid-cols-4 lg:gap-gutter-lg">
-          @for (product of row.products; track product.id) {
-            <app-product-card [product]="product" />
-          }
-        </div>
+        <app-product-marquee [products]="row.products" [label]="row.title" />
       </div>
     }
   </div>
