@@ -32,16 +32,20 @@ jobs:
       - name: Unit tests
         run: npm test -- --no-watch
 
-      # base-href comes from the repository name, so renaming the repo keeps the site working.
-      # Project sites live at https://<user>.github.io/<repo>/
+      # Asks GitHub where the site is served from, so <base href> is always right:
+      #   custom domain (e.g. https://hikari.vn)         -> base_path ""       -> base-href "/"
+      #   project site (https://<user>.github.io/<repo>) -> base_path "/<repo>" -> base-href "/<repo>/"
+      # A wrong base-href makes index.html load its JS/CSS from the wrong folder: blank page.
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
       - name: Build
-        run: npx ng build --configuration production --base-href "/${{ github.event.repository.name }}/"
+        run: npx ng build --configuration production --base-href "${{ steps.pages.outputs.base_path }}/"
 
       # Copies index.html to 404.html (SPA deep-link fallback) and adds .nojekyll.
       - name: Prepare for GitHub Pages
         run: node scripts/postbuild-pages.mjs dist/hikari/browser
-
-      - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5
         with:

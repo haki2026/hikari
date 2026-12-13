@@ -8,7 +8,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "build:gh": "ng build --configuration production --base-href /hikari/ && node scripts/postbuild-pages.mjs",
-    "preview:gh": "node scripts/preview-pages.mjs"
+    "preview:gh": "node scripts/preview-pages.mjs",
+    "build:root": "ng build --configuration production --base-href / && node scripts/postbuild-pages.mjs",
+    "preview:root": "node scripts/preview-pages.mjs --base /"
   },
   "engines": {
     "node": ">=22.22.3"

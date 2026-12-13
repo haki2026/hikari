@@ -16,7 +16,9 @@ function arg(name, fallback) {
   return i > -1 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
 }
 
-const base = `/${arg('base', '/hikari/').replace(/^\/+|\/+$/g, '')}/`;
+// "--base /" simulates a custom domain (site at the root); "--base /hikari/" a project site.
+const baseSlug = arg('base', '/hikari/').replace(/^\/+|\/+$/g, '');
+const base = baseSlug ? `/${baseSlug}/` : '/';
 const dir = resolve(arg('dir', 'dist/hikari/browser'));
 const port = Number(arg('port', '8080'));
 
