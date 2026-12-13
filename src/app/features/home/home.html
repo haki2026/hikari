@@ -127,24 +127,15 @@
   </div>
 </section>
 
-<!-- Consultation -->
-<section class="py-section">
-  <div
-    class="mx-auto flex max-w-7xl flex-col gap-gutter-lg px-gutter-md lg:flex-row lg:items-center lg:justify-between lg:gap-gutter-xl lg:px-page-margin"
-  >
-    <div class="flex max-w-prose flex-col gap-gutter-xs">
-      <h2 class="font-headline text-headline-md text-light-primary">Cần tư vấn thêm?</h2>
-      <p class="text-pretty font-body text-body-md text-light-on-surface-variant">
-        Gọi hotline để được tư vấn về sản phẩm và chính sách bảo hành.
-      </p>
-      <app-open-status class="pt-gutter-xs font-body text-body-sm text-light-on-surface-variant" />
-    </div>
-    <a
-      [href]="site.hotlineHref"
-      class="inline-flex shrink-0 items-center justify-center gap-gutter-xs self-start rounded-base bg-light-primary px-gutter-lg py-gutter-sm font-body text-label-lg tabular-nums text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container lg:self-auto"
+<!-- Partners -->
+<section class="py-section" aria-labelledby="partners-heading">
+  <div class="mx-auto max-w-7xl px-gutter-md lg:px-page-margin">
+    <h2
+      id="partners-heading"
+      class="mb-gutter-lg text-center font-headline text-title-md uppercase tracking-wide text-light-primary md:text-headline-md"
     >
-      <app-icon name="call" class="text-title-md" />
-      <span>Hotline: {{ site.hotline }}</span>
-    </a>
+      Đơn vị đồng hành &amp; hợp tác
+    </h2>
+    <app-partner-marquee />
   </div>
 </section>

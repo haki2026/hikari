@@ -5,7 +5,7 @@ import { CategoryId } from '../../core/models/product.model';
 import { ProductService } from '../../core/services/product.service';
 import { Icon } from '../../shared/ui/icon/icon';
 import { IconName } from '../../shared/ui/icon/icons';
-import { OpenStatus } from '../../shared/ui/open-status/open-status';
+import { PartnerMarquee } from '../../shared/ui/partner-marquee/partner-marquee';
 import { ProductCard } from '../../shared/ui/product-card/product-card';
 
 interface Feature {
@@ -16,7 +16,7 @@ interface Feature {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ProductCard, Icon, OpenStatus],
+  imports: [RouterLink, ProductCard, Icon, PartnerMarquee],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
 })
