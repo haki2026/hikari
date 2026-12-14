@@ -16,11 +16,14 @@ import { OpenStatus } from '../../shared/ui/open-status/open-status';
         <div class="flex flex-col gap-gutter-sm">
           <div class="flex items-center gap-gutter-sm">
             <span class="inline-flex shrink-0 rounded-base bg-white p-gutter-xs md:p-gutter-sm">
-              <img src="logo.png" alt="" width="905" height="733" class="h-7 w-auto md:h-9" />
+              <img
+                src="logo.svg"
+                alt="Hikari"
+                width="1730"
+                height="561"
+                class="h-7 w-auto md:h-9"
+              />
             </span>
-            <span class="font-headline text-title-md font-extrabold tracking-tight text-light-on-primary md:text-headline-md">{{
-              site.footerBrand
-            }}</span>
           </div>
           <p class="max-w-xs text-pretty font-body text-body-sm text-light-on-primary-container">
             Gia dụng chuẩn Nhật cho cuộc sống tinh gọn.
