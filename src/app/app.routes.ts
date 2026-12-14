@@ -5,7 +5,7 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    title: `${SITE.brand} — Gia dụng chuẩn Nhật`,
+    title: `${SITE.brand} — Trọn vẹn từng khoảnh khắc`,
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
   },
   {

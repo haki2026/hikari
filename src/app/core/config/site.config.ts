@@ -23,7 +23,7 @@ export const SITE = {
   logoText: 'haki',
   footerBrand: 'haki',
   description:
-    'haki giới thiệu gia dụng chuẩn Nhật: bình giữ nhiệt, nồi chảo. Xem thông số chi tiết, bảo hành chính hãng 24 tháng, tư vấn qua hotline.',
+    'haki giới thiệu bình giữ nhiệt, nồi chảo và thiết bị điện gia dụng. Xem thông số chi tiết, bảo hành chính hãng 24 tháng, tư vấn qua hotline.',
   hotline: COMPANY.phone,
   hotlineHref: COMPANY.phoneHref,
   email: COMPANY.email,
