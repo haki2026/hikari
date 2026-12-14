@@ -14,8 +14,8 @@ export const COMPANY = {
   phoneHref: 'tel:0963825226',
   /** Not provided yet; the footer hides the email line while this is empty. */
   email: '',
-  /** Registration authority + date. */
-  managedBy: 'Do Sở Tài chính thành phố Hà Nội cấp ngày 1 tháng 12 năm 2026',
+  /** Registration authority + date, shown right after the tax code. */
+  managedBy: 'do Sở Tài chính Thành phố Hà Nội cấp ngày 01 tháng 12 năm 2026',
 } as const;
 
 export const SITE = {

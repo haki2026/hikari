@@ -1,49 +1,14 @@
-<!-- Hero -->
-<section class="mx-auto max-w-7xl px-gutter-md pt-gutter-md lg:px-page-margin lg:pt-gutter-lg">
-  <div
-    class="relative flex min-h-[360px] items-center overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-low lg:min-h-[460px]"
-  >
-    <img
-      src="images/hero.svg"
-      alt=""
-      width="1600"
-      height="640"
-      fetchpriority="high"
-      class="absolute inset-0 h-full w-full object-cover object-right"
-    />
-    <div
-      class="absolute inset-0 bg-gradient-to-r from-light-surface via-light-surface/85 to-light-surface/20 lg:via-light-surface/90 lg:via-40% lg:to-transparent lg:to-58%"
-    ></div>
-    <div
-      class="relative z-10 flex max-w-xl flex-col gap-gutter-md p-gutter-lg lg:max-w-[52%] lg:gap-gutter-lg lg:p-section"
-    >
-      <h1
-        class="text-balance font-headline text-display-lg-mobile text-light-primary lg:text-display-lg"
-      >
-        Gia dụng chuẩn Nhật cho cuộc sống tinh gọn
-      </h1>
-      <p class="max-w-prose text-pretty font-body text-body-md text-light-on-surface-variant">
-        Thông số chi tiết từng sản phẩm {{ site.brand }}, xem ngay trên web. Cần tư vấn, gọi hotline
-        để được hỗ trợ.
-      </p>
-      <div class="flex flex-wrap items-center gap-gutter-sm">
-        <a
-          routerLink="/san-pham"
-          class="inline-flex items-center justify-center gap-gutter-sm rounded-base bg-light-primary px-gutter-lg py-gutter-sm font-body text-label-lg text-light-on-primary transition-colors duration-state-change hover:bg-light-primary-container"
-        >
-          <span>Xem sản phẩm</span>
-          <app-icon name="arrow-forward" class="text-title-md" />
-        </a>
-        <a
-          [href]="site.hotlineHref"
-          class="inline-flex items-center justify-center gap-gutter-sm rounded-base border border-light-primary bg-light-surface px-gutter-lg py-gutter-sm font-body text-label-lg text-light-primary transition-colors duration-state-change hover:bg-light-surface-container-low"
-        >
-          <app-icon name="call" class="text-title-md" />
-          <span>Gọi tư vấn</span>
-        </a>
-      </div>
-    </div>
-  </div>
+<!-- Hero: the banner fills the full width of the page -->
+<section aria-labelledby="hero-heading">
+  <h1 id="hero-heading" class="sr-only">Hikari: Trọn vẹn từng khoảnh khắc</h1>
+  <img
+    src="images/hero-banner.jpg"
+    alt="Hikari: bình giữ nhiệt, nồi chảo và thiết bị điện gia dụng trên mặt bàn bếp"
+    width="2560"
+    height="1094"
+    fetchpriority="high"
+    class="block h-auto w-full"
+  />
 </section>
 
 <!-- Featured products: one row per category -->

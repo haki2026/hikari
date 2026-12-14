@@ -25,9 +25,6 @@ import { OpenStatus } from '../../shared/ui/open-status/open-status';
               />
             </span>
           </div>
-          <p class="max-w-xs text-pretty font-body text-body-sm text-light-on-primary-container">
-            Gia dụng chuẩn Nhật cho cuộc sống tinh gọn.
-          </p>
         </div>
 
         <nav aria-label="Liên kết chân trang" class="flex flex-col gap-gutter-sm">
@@ -72,6 +69,7 @@ import { OpenStatus } from '../../shared/ui/open-status/open-status';
         <div
           class="flex flex-col gap-gutter-sm border-t border-light-primary-container pt-gutter-lg"
         >
+          <p class="font-body text-label-sm text-light-on-primary/70">{{ site.copyright }}</p>
           <h2 class="font-headline text-title-md uppercase text-light-on-primary">
             {{ company.name }}
           </h2>
@@ -79,7 +77,9 @@ import { OpenStatus } from '../../shared/ui/open-status/open-status';
             class="grid grid-cols-1 gap-x-gutter-lg gap-y-gutter-xs font-body text-body-sm text-light-on-primary-container sm:grid-cols-[max-content_1fr]"
           >
             <dt class="text-light-on-primary/70">Mã số thuế</dt>
-            <dd class="tabular-nums">{{ company.taxCode }}</dd>
+            <dd>
+              <span class="tabular-nums">{{ company.taxCode }}</span> {{ company.managedBy }}
+            </dd>
             <dt class="text-light-on-primary/70">Trụ sở</dt>
             <dd>{{ company.address }}</dd>
             <dt class="text-light-on-primary/70">Điện thoại</dt>
@@ -92,12 +92,7 @@ import { OpenStatus } from '../../shared/ui/open-status/open-status';
                 }}</a>
               }
             </dd>
-            <dt class="text-light-on-primary/70">Quản lý bởi</dt>
-            <dd>{{ company.managedBy }}</dd>
           </dl>
-          <p class="pt-gutter-sm font-body text-label-sm text-light-on-primary/70">
-            {{ site.copyright }}
-          </p>
         </div>
       </div>
     </footer>
