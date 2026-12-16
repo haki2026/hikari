@@ -33,7 +33,7 @@ describe('ProductService', () => {
 
   it('lists best sellers in rank order, at most `count` of them', () => {
     const ranked = [...PRODUCTS].sort((a, b) => a.popular - b.popular).map((p) => p.id);
-    expect(service.bestSellers(100).map((p) => p.id)).toEqual(ranked);
+    expect(service.bestSellers(PRODUCTS.length).map((p) => p.id)).toEqual(ranked);
     expect(service.bestSellers(1).map((p) => p.id)).toEqual(ranked.slice(0, 1));
   });
 
