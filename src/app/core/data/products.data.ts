@@ -1685,7 +1685,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 6990000,
     rating: 0,
     reviewCount: 0,
-    popular: 25,
+    popular: 26,
     colors: [{ name: 'Trắng', image: photo('noi-com-dien-cao-tan-akiba-1-8l/gallery-08.png') }],
     sizes: [{ label: '1.8L', price: 6990000 }],
     gallery: [
@@ -1758,7 +1758,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 3499000,
     rating: 0,
     reviewCount: 0,
-    popular: 26,
+    popular: 55,
     colors: [{ name: 'Trắng', image: photo('noi-com-dien-akiba-1-8l/gallery-06.png') }],
     sizes: [{ label: '1.8L', price: 3499000 }],
     gallery: [
@@ -3629,7 +3629,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1290000,
     rating: 0,
     reviewCount: 0,
-    popular: 55,
+    popular: 64,
     colors: [{ name: 'Mặc định', image: photo('noi-nau-cham-da-nang-msbabycook/gallery-01.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1290000 }],
     gallery: [
@@ -3702,7 +3702,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2490000,
     rating: 0,
     reviewCount: 0,
-    popular: 56,
+    popular: 67,
     colors: [{ name: 'Mặc định', image: photo('noi-hap-dien-3-tang-msmegasteam/gallery-01.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 2490000 }],
     gallery: [
@@ -3773,7 +3773,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1690000,
     rating: 0,
     reviewCount: 0,
-    popular: 57,
+    popular: 69,
     colors: [{ name: 'Mặc định', image: photo('bep-lau-nuong-dien-msmulticook/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1690000 }],
     gallery: [
@@ -3842,7 +3842,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2490000,
     rating: 0,
     reviewCount: 0,
-    popular: 58,
+    popular: 59,
     colors: [{ name: 'Mặc định', image: photo('noi-chien-khong-dau-msmaxair/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 2490000 }],
     gallery: [
@@ -3914,7 +3914,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2190000,
     rating: 0,
     reviewCount: 0,
-    popular: 59,
+    popular: 83,
     colors: [
       { name: 'Mặc định', image: photo('may-hut-chan-khong-di-dong-msgoseal/gallery-01.png') },
     ],
@@ -3992,7 +3992,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 999000,
     rating: 0,
     reviewCount: 0,
-    popular: 60,
+    popular: 79,
     colors: [{ name: 'Mặc định', image: photo('may-xay-an-dam-msbabyblend/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 999000 }],
     gallery: [
@@ -4062,7 +4062,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 4290000,
     rating: 0,
     reviewCount: 0,
-    popular: 61,
+    popular: 58,
     colors: [{ name: 'Mặc định', image: photo('noi-chien-khong-dau-primeair-12l/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 4290000 }],
     gallery: [
@@ -4142,7 +4142,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 3290000,
     rating: 0,
     reviewCount: 0,
-    popular: 62,
+    popular: 74,
     colors: [
       { name: 'Trắng', image: photo('may-ep-cham-msprime-ultra/gallery-02.png') },
       { name: 'Titan', image: photo('may-ep-cham-msprime-ultra/gallery-01.jpg') },
@@ -4214,7 +4214,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1890000,
     rating: 0,
     reviewCount: 0,
-    popular: 63,
+    popular: 68,
     colors: [{ name: 'Mặc định', image: photo('noi-lau-hap-da-nang-mssteam/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1890000 }],
     gallery: [
@@ -4281,7 +4281,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1590000,
     rating: 0,
     reviewCount: 0,
-    popular: 64,
+    popular: 72,
     colors: [{ name: 'Mặc định', image: photo('may-lam-sua-hat-msloveplus/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1590000 }],
     gallery: [
@@ -4341,7 +4341,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1490000,
     rating: 0,
     reviewCount: 0,
-    popular: 65,
+    popular: 82,
     colors: [{ name: 'Mặc định', image: photo('may-hut-chan-khong-mssmaster/gallery-01.png') }],
     sizes: [
       { label: 'Bản tiêu chuẩn', price: 1490000 },
@@ -4487,7 +4487,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1890000,
     rating: 0,
     reviewCount: 0,
-    popular: 67,
+    popular: 25,
     colors: [{ name: 'Mặc định', image: photo('noi-com-dien-mscookerai/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1890000 }],
     gallery: [
@@ -4556,7 +4556,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2190000,
     rating: 0,
     reviewCount: 0,
-    popular: 68,
+    popular: 61,
     colors: [{ name: 'Mặc định', image: photo('noi-chien-khong-dau-mskingair-6l/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 2190000 }],
     gallery: [
@@ -4624,7 +4624,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1990000,
     rating: 0,
     reviewCount: 0,
-    popular: 69,
+    popular: 71,
     colors: [{ name: 'Mặc định', image: photo('may-lam-sua-hat-mslovesmart/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1990000 }],
     gallery: [
@@ -4690,7 +4690,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1990000,
     rating: 0,
     reviewCount: 0,
-    popular: 70,
+    popular: 75,
     colors: [
       { name: 'Titan', image: photo('may-ep-cham-mshealthy/gallery-01.png') },
       { name: 'Trắng', image: photo('may-ep-cham-mshealthy/gallery-02.png') },
@@ -4758,7 +4758,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2490000,
     rating: 0,
     reviewCount: 0,
-    popular: 71,
+    popular: 76,
     colors: [{ name: 'Mặc định', image: photo('may-ep-cham-msfresh/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 2490000 }],
     gallery: [
@@ -4814,7 +4814,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1990000,
     rating: 0,
     reviewCount: 0,
-    popular: 72,
+    popular: 81,
     colors: [{ name: 'Mặc định', image: photo('may-rua-thuc-pham-prime-safe/gallery-02.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1990000 }],
     gallery: [
@@ -4935,7 +4935,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 999000,
     rating: 0,
     reviewCount: 0,
-    popular: 74,
+    popular: 77,
     colors: [{ name: 'Mặc định', image: photo('may-xay-sinh-to-blender-bl399b/gallery-02.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 999000 }],
     gallery: [
@@ -4997,7 +4997,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1090000,
     rating: 0,
     reviewCount: 0,
-    popular: 75,
+    popular: 78,
     colors: [{ name: 'Mặc định', image: photo('may-xay-thit-mschopper4s/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1090000 }],
     gallery: [
@@ -5062,7 +5062,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 899000,
     rating: 0,
     reviewCount: 0,
-    popular: 76,
+    popular: 80,
     colors: [{ name: 'Mặc định', image: photo('am-sieu-toc-msnami/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 899000 }],
     gallery: [
@@ -5131,7 +5131,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1690000,
     rating: 0,
     reviewCount: 0,
-    popular: 77,
+    popular: 60,
     colors: [{ name: 'Mặc định', image: photo('noi-chien-khong-dau-6l-mschef/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1690000 }],
     gallery: [
@@ -5203,7 +5203,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2490000,
     rating: 0,
     reviewCount: 0,
-    popular: 78,
+    popular: 98,
     colors: [{ name: 'Mặc định', image: photo('may-tao-kieu-toc-aircharm-5in1/gallery-02.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 2490000 }],
     gallery: [
@@ -5265,7 +5265,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2490000,
     rating: 0,
     reviewCount: 0,
-    popular: 79,
+    popular: 108,
     colors: [
       { name: 'Mặc định', image: photo('may-massage-co-vai-gay-msneckcare/gallery-01.png') },
     ],
@@ -5336,7 +5336,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1890000,
     rating: 0,
     reviewCount: 0,
-    popular: 80,
+    popular: 109,
     colors: [{ name: 'Mặc định', image: photo('may-massage-mat-eyecare-4d/gallery-01.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1890000 }],
     gallery: [
@@ -5405,7 +5405,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 3490000,
     rating: 0,
     reviewCount: 0,
-    popular: 81,
+    popular: 97,
     colors: [{ name: 'Mặc định', image: photo('may-say-duoi-toc-airsilk/gallery-01.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 3490000 }],
     gallery: [
@@ -5462,7 +5462,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 5490000,
     rating: 0,
     reviewCount: 0,
-    popular: 82,
+    popular: 110,
     colors: [{ name: 'Mặc định', image: photo('may-triet-long-ipl-skinsense-ai/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 5490000 }],
     gallery: [
@@ -5531,7 +5531,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2890000,
     rating: 0,
     reviewCount: 0,
-    popular: 83,
+    popular: 105,
     colors: [{ name: 'Mặc định', image: photo('may-toc-tao-kieu-airwand-7in1/gallery-02.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 2890000 }],
     gallery: [
@@ -5594,7 +5594,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2390000,
     rating: 0,
     reviewCount: 0,
-    popular: 84,
+    popular: 111,
     colors: [{ name: 'Mặc định', image: photo('hop-qua-masuto-shine-box/gallery-02.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 2390000 }],
     gallery: [
@@ -5652,7 +5652,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1290000,
     rating: 0,
     reviewCount: 0,
-    popular: 85,
+    popular: 95,
     colors: [
       { name: 'Hồng', image: photo('may-say-toc-ion-am-skyai/gallery-02.png') },
       { name: 'Trắng', image: photo('may-say-toc-ion-am-skyai/gallery-03.png') },
@@ -5721,7 +5721,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1890000,
     rating: 0,
     reviewCount: 0,
-    popular: 86,
+    popular: 101,
     colors: [{ name: 'Mặc định', image: photo('may-tao-kieu-toc-air-styler-5in1/gallery-02.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1890000 }],
     gallery: [
@@ -5776,7 +5776,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1490000,
     rating: 0,
     reviewCount: 0,
-    popular: 87,
+    popular: 96,
     colors: [{ name: 'Hồng', image: photo('may-say-toc-ion-am-skylon/gallery-01.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1490000 }],
     gallery: [
@@ -5909,7 +5909,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 5690000,
     rating: 0,
     reviewCount: 0,
-    popular: 89,
+    popular: 90,
     colors: [{ name: 'Mặc định', image: photo('may-loc-khong-khi-pureflow/gallery-02.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 5690000 }],
     gallery: [
@@ -5975,7 +5975,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2690000,
     rating: 0,
     reviewCount: 0,
-    popular: 90,
+    popular: 94,
     colors: [{ name: 'Mặc định', image: photo('ban-ui-hut-vai-msaerosteam/gallery-02.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 2690000 }],
     gallery: [
@@ -6046,7 +6046,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 9990000,
     rating: 0,
     reviewCount: 0,
-    popular: 91,
+    popular: 84,
     colors: [{ name: 'Mặc định', image: photo('may-hut-bui-lau-nha-powerslim/gallery-02.png') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 9990000 }],
     gallery: [
@@ -6110,7 +6110,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 8590000,
     rating: 0,
     reviewCount: 0,
-    popular: 92,
+    popular: 85,
     colors: [{ name: 'Mặc định', image: photo('may-hut-bui-lau-nha-flexifold/gallery-02.jpg') }],
     sizes: [{ label: 'Combo tiêu chuẩn', price: 8590000 }],
     gallery: [
@@ -6179,7 +6179,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 4290000,
     rating: 0,
     reviewCount: 0,
-    popular: 93,
+    popular: 86,
     colors: [{ name: 'Mặc định', image: photo('may-hut-bui-quet-san-msclean/gallery-03.jpg') }],
     sizes: [
       { label: 'Bản tiêu chuẩn', price: 4290000 },
@@ -6257,7 +6257,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 4290000,
     rating: 0,
     reviewCount: 0,
-    popular: 94,
+    popular: 87,
     colors: [{ name: 'Mặc định', image: photo('may-lau-nha-thong-minh-wetclean/gallery-02.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 4290000 }],
     gallery: [
@@ -6322,7 +6322,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 3690000,
     rating: 0,
     reviewCount: 0,
-    popular: 95,
+    popular: 92,
     colors: [{ name: 'Mặc định', image: photo('quat-thong-minh-air-pro/gallery-03.jpg') }],
     sizes: [
       { label: 'Combo 1', price: 3690000 },
@@ -6398,7 +6398,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1890000,
     rating: 0,
     reviewCount: 0,
-    popular: 96,
+    popular: 93,
     colors: [{ name: 'Mặc định', image: photo('quat-thong-minh-smart-air/gallery-03.jpg') }],
     sizes: [
       { label: 'Combo 1 quạt', price: 1890000 },
@@ -6458,7 +6458,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1890000,
     rating: 0,
     reviewCount: 0,
-    popular: 97,
+    popular: 89,
     colors: [{ name: 'Mặc định', image: photo('may-hut-bui-giuong-nem-msdreamer/gallery-02.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 1890000 }],
     gallery: [
@@ -6520,7 +6520,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 5400000,
     rating: 0,
     reviewCount: 0,
-    popular: 98,
+    popular: 62,
     colors: [{ name: 'Đen', image: photo('noi-chien-khong-dau-visible-cube-5-5l/gallery-01.jpg') }],
     sizes: [{ label: '5,5L', price: 5400000 }],
     gallery: [
@@ -6741,7 +6741,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 7990000,
     rating: 0,
     reviewCount: 0,
-    popular: 101,
+    popular: 63,
     colors: [{ name: 'Xám', image: photo('lo-nuong-chan-khong-ejf693/gallery-01.jpg') }],
     sizes: [{ label: '12,5L', price: 7990000 }],
     gallery: [
@@ -6972,7 +6972,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2375000,
     rating: 0,
     reviewCount: 0,
-    popular: 105,
+    popular: 65,
     colors: [{ name: 'Ngà', image: photo('noi-nau-cham-bianco-2-5l/gallery-01.jpg') }],
     sizes: [{ label: '2,5L', price: 2375000 }],
     gallery: [
@@ -7150,7 +7150,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2117000,
     rating: 0,
     reviewCount: 0,
-    popular: 108,
+    popular: 56,
     colors: [{ name: 'Ngà', image: photo('noi-com-dien-ejr462-1-8l/gallery-01.jpg') }],
     sizes: [{ label: '1,8L', price: 2117000 }],
     gallery: [
@@ -7218,7 +7218,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2289000,
     rating: 0,
     reviewCount: 0,
-    popular: 109,
+    popular: 57,
     colors: [{ name: 'Đen', image: photo('noi-com-dien-ejr346-1-2l/gallery-01.jpg') }],
     sizes: [{ label: '1,2L', price: 2289000 }],
     gallery: [photo('noi-com-dien-ejr346-1-2l/gallery-01.jpg')],
@@ -7288,7 +7288,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2588000,
     rating: 0,
     reviewCount: 0,
-    popular: 110,
+    popular: 70,
     colors: [{ name: 'Trắng', image: photo('noi-dien-da-nang-multi-cooker-4l/gallery-01.jpg') }],
     sizes: [{ label: '4L', price: 2588000 }],
     gallery: [
@@ -7358,7 +7358,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 3290000,
     rating: 0,
     reviewCount: 0,
-    popular: 111,
+    popular: 91,
     colors: [{ name: 'Mặc định', image: photo('may-hut-am-thong-minh-msdrysense/gallery-01.jpg') }],
     sizes: [{ label: 'Tiêu chuẩn', price: 3290000 }],
     gallery: [
