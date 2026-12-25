@@ -28,6 +28,9 @@ export const SITE = {
   hotlineHref: COMPANY.phoneHref,
   email: COMPANY.email,
   hours: '8:30 – 21:00 hàng ngày',
+  /** Social / chat links shown in the footer. Zalo opens a chat with the hotline number. */
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61597461486275',
+  zaloUrl: `https://zalo.me/${COMPANY.phone}`,
   warrantyMonths: 24,
   copyright: `© 2026 ${COMPANY.name}`,
 } as const;

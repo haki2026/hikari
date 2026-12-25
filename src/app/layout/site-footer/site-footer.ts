@@ -59,6 +59,43 @@ import { OpenStatus } from '../../shared/ui/open-status/open-status';
             >
           }
           <app-open-status class="font-body text-body-sm text-light-on-primary-container" />
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <a
+              [href]="site.facebookUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook haki (mở tab mới)"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1877f2] transition-transform duration-state-change hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true" focusable="false">
+                <path
+                  fill="#fff"
+                  d="M13.5 21v-7.5h2.5l.5-3h-3V8.6c0-.9.3-1.6 1.6-1.6h1.5V4.3C16.3 4.2 15.4 4 14.3 4 12 4 10.5 5.4 10.5 8v2.5H8v3h2.5V21z"
+                />
+              </svg>
+            </a>
+            <a
+              [href]="site.zaloUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Zalo haki (mở tab mới)"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0068ff] transition-transform duration-state-change hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <svg viewBox="0 0 48 48" class="h-7 w-7" aria-hidden="true" focusable="false">
+                <text
+                  x="24"
+                  y="30"
+                  text-anchor="middle"
+                  font-family="Arial, Helvetica, sans-serif"
+                  font-size="17"
+                  font-weight="700"
+                  fill="#fff"
+                >
+                  Zalo
+                </text>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
 
