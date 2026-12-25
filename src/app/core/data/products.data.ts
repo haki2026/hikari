@@ -6522,17 +6522,13 @@ export const PRODUCTS: readonly Product[] = [
     reviewCount: 0,
     popular: 98,
     colors: [{ name: 'Đen', image: photo('noi-chien-khong-dau-visible-cube-5-5l/gallery-01.jpg') }],
-    sizes: [
-      { label: '5,5L', price: 5400000 },
-    ],
+    sizes: [{ label: '5,5L', price: 5400000 }],
     gallery: [
       photo('noi-chien-khong-dau-visible-cube-5-5l/gallery-01.jpg'),
       photo('noi-chien-khong-dau-visible-cube-5-5l/gallery-02.jpg'),
       photo('noi-chien-khong-dau-visible-cube-5-5l/gallery-03.jpg'),
     ],
-    detailImages: [
-      photo('noi-chien-khong-dau-visible-cube-5-5l/detail-01.jpg'),
-    ],
+    detailImages: [photo('noi-chien-khong-dau-visible-cube-5-5l/detail-01.jpg')],
     headline: 'Chiên không dầu 5,5L, 1800W, có cửa sổ quan sát',
     description:
       'Nồi chiên không dầu Visible Air Fryer Cube dung tích 5,5L, công suất 1800W, có cửa sổ trong suốt để theo dõi món ăn và bảng điều khiển cảm ứng với 7 menu nấu tự động. Giỏ chiên rời phủ chống dính, dễ vệ sinh.',
@@ -6556,9 +6552,17 @@ export const PRODUCTS: readonly Product[] = [
       { label: 'Kích thước', value: '317 x 395 x 340mm' },
       { label: 'Trọng lượng', value: '6,1kg' },
       { label: 'Chất liệu', value: 'PP, ABS, Nylon, thép không gỉ' },
-      { label: 'Menu tự động', value: 'Khoai tây chiên 200°C/20 phút; sườn 180°C/15 phút; tôm 160°C/20 phút; bánh 160°C/40 phút; gà 180°C/25 phút; thịt 160°C/20 phút; cá 180°C/20 phút' },
+      {
+        label: 'Menu tự động',
+        value:
+          'Khoai tây chiên 200°C/20 phút; sườn 180°C/15 phút; tôm 160°C/20 phút; bánh 160°C/40 phút; gà 180°C/25 phút; thịt 160°C/20 phút; cá 180°C/20 phút',
+      },
       { label: 'Màu sắc', value: 'Đen' },
-      { label: 'Lưu ý', value: 'Chỉ dùng trong gia đình; trẻ em không được tự ý sử dụng; để nguội trước khi vệ sinh, dùng miếng bọt biển mềm; đặt xa bề mặt nóng' },
+      {
+        label: 'Lưu ý',
+        value:
+          'Chỉ dùng trong gia đình; trẻ em không được tự ý sử dụng; để nguội trước khi vệ sinh, dùng miếng bọt biển mềm; đặt xa bề mặt nóng',
+      },
       { label: 'Bảo hành', value: '24 tháng cho lỗi về điện (theo trang sản phẩm)' },
     ],
     reviews: [],
@@ -6623,8 +6627,15 @@ export const PRODUCTS: readonly Product[] = [
       { label: 'Xuất xứ', value: 'Trung Quốc' },
     ],
     specs: [
-      { label: 'Mã model', value: 'CAF2072IH (20cm), CAF2472IH (24cm), CAF2872IH (28cm), CAF3072IH (30cm), CAW2872IH (sâu lòng 28cm)' },
-      { label: 'Trọng lượng', value: '450g (20cm), 583g (24cm), 750g (28cm), 825g (30cm), 800g (sâu lòng 28cm)' },
+      {
+        label: 'Mã model',
+        value:
+          'CAF2072IH (20cm), CAF2472IH (24cm), CAF2872IH (28cm), CAF3072IH (30cm), CAW2872IH (sâu lòng 28cm)',
+      },
+      {
+        label: 'Trọng lượng',
+        value: '450g (20cm), 583g (24cm), 750g (28cm), 825g (30cm), 800g (sâu lòng 28cm)',
+      },
       { label: 'Thân chảo', value: 'Nhôm dập' },
       { label: 'Lòng chảo', value: 'Chống dính PTFE (Powerforce F3), không chứa PFOA/PFOS' },
       { label: 'Mặt ngoài', value: 'Sơn chịu nhiệt' },
@@ -6632,7 +6643,10 @@ export const PRODUCTS: readonly Product[] = [
       { label: 'Đáy', value: 'SUS430 dùng cho bếp từ' },
       { label: 'Loại bếp', value: 'Gas, điện, hồng ngoại, từ' },
       { label: 'Xuất xứ', value: 'Trung Quốc' },
-      { label: 'Lưu ý', value: 'Không dùng máy rửa chén, không dùng trong lò nướng hoặc lò vi sóng' },
+      {
+        label: 'Lưu ý',
+        value: 'Không dùng máy rửa chén, không dùng trong lò nướng hoặc lò vi sóng',
+      },
       WARRANTY_ROW,
     ],
     reviews: [],
@@ -6696,7 +6710,10 @@ export const PRODUCTS: readonly Product[] = [
       { label: 'Xuất xứ', value: 'Trung Quốc' },
     ],
     specs: [
-      { label: 'Mã model', value: 'CAS1855IH (18cm), CAC2055IH (20cm), CAC2255IH (22cm), CAL2455IH (nồi thấp 24cm)' },
+      {
+        label: 'Mã model',
+        value: 'CAS1855IH (18cm), CAC2055IH (20cm), CAC2255IH (22cm), CAL2455IH (nồi thấp 24cm)',
+      },
       { label: 'Dung tích', value: '2,0L (18cm), 2,6L (20cm), 3,4L (22cm), 3,2L (24cm)' },
       { label: 'Thân nồi', value: 'Nhôm' },
       { label: 'Lòng nồi', value: 'Ceramic (nồi) hoặc ILAG PTFE (chảo)' },
@@ -6726,9 +6743,7 @@ export const PRODUCTS: readonly Product[] = [
     reviewCount: 0,
     popular: 101,
     colors: [{ name: 'Xám', image: photo('lo-nuong-chan-khong-ejf693/gallery-01.jpg') }],
-    sizes: [
-      { label: '12,5L', price: 7990000 },
-    ],
+    sizes: [{ label: '12,5L', price: 7990000 }],
     gallery: [
       photo('lo-nuong-chan-khong-ejf693/gallery-01.jpg'),
       photo('lo-nuong-chan-khong-ejf693/gallery-02.jpg'),
@@ -6837,7 +6852,10 @@ export const PRODUCTS: readonly Product[] = [
       { label: 'Xuất xứ', value: 'Trung Quốc' },
     ],
     specs: [
-      { label: 'Mã model', value: 'CAS1874IH (18cm), CAC2074IH (20cm), CAC2274IH (22cm), CAL2474IH (nồi thấp 24cm)' },
+      {
+        label: 'Mã model',
+        value: 'CAS1874IH (18cm), CAC2074IH (20cm), CAC2274IH (22cm), CAL2474IH (nồi thấp 24cm)',
+      },
       { label: 'Trọng lượng', value: '1,1kg (18cm), 1,3kg (20cm), 1,5kg (22cm), 1,6kg (24cm)' },
       { label: 'Thân nồi', value: 'Nhôm đúc rèn, phủ ceramic hai mặt (chịu nhiệt 260°C)' },
       { label: 'Tay cầm', value: 'Gỗ sồi thật phủ chống nước' },
@@ -6865,12 +6883,8 @@ export const PRODUCTS: readonly Product[] = [
     reviewCount: 0,
     popular: 103,
     colors: [{ name: 'Mặc định', image: photo('chao-sau-long-stone-kem-nap-28cm/gallery-01.jpg') }],
-    sizes: [
-      { label: 'Chảo sâu lòng 28cm', price: 1045000 },
-    ],
-    gallery: [
-      photo('chao-sau-long-stone-kem-nap-28cm/gallery-01.jpg'),
-    ],
+    sizes: [{ label: 'Chảo sâu lòng 28cm', price: 1045000 }],
+    gallery: [photo('chao-sau-long-stone-kem-nap-28cm/gallery-01.jpg')],
     headline: 'Chảo sâu lòng 28cm nhôm đúc, 7 lớp phủ, kèm nắp kính',
     description:
       'Chảo sâu lòng Stone 28cm làm từ nhôm đúc, phủ 7 lớp với mặt ngoài vân đá và lớp chống dính, tay cầm nhựa chịu nhiệt, đi kèm nắp thủy tinh. Sản xuất tại Việt Nam.',
@@ -6888,7 +6902,10 @@ export const PRODUCTS: readonly Product[] = [
     specs: [
       { label: 'Mã model', value: 'LCA6285D' },
       { label: 'Kích thước', value: '28cm, sâu lòng' },
-      { label: 'Thân chảo', value: 'Nhôm đúc, 7 lớp phủ (vân đá bên ngoài, lớp chống dính bên trong)' },
+      {
+        label: 'Thân chảo',
+        value: 'Nhôm đúc, 7 lớp phủ (vân đá bên ngoài, lớp chống dính bên trong)',
+      },
       { label: 'Tay cầm', value: 'Nhựa tổng hợp chịu nhiệt' },
       { label: 'Phụ kiện', value: 'Nắp thủy tinh' },
       { label: 'Xuất xứ', value: 'Việt Nam' },
@@ -6911,9 +6928,7 @@ export const PRODUCTS: readonly Product[] = [
     reviewCount: 0,
     popular: 104,
     colors: [{ name: 'Mint', image: photo('chao-sau-long-suit-22cm-mint/gallery-01.jpg') }],
-    sizes: [
-      { label: 'Chảo sâu lòng 22cm', price: 767000 },
-    ],
+    sizes: [{ label: 'Chảo sâu lòng 22cm', price: 767000 }],
     gallery: [
       photo('chao-sau-long-suit-22cm-mint/gallery-01.jpg'),
       photo('chao-sau-long-suit-22cm-mint/gallery-02.jpg'),
@@ -6959,9 +6974,7 @@ export const PRODUCTS: readonly Product[] = [
     reviewCount: 0,
     popular: 105,
     colors: [{ name: 'Ngà', image: photo('noi-nau-cham-bianco-2-5l/gallery-01.jpg') }],
-    sizes: [
-      { label: '2,5L', price: 2375000 },
-    ],
+    sizes: [{ label: '2,5L', price: 2375000 }],
     gallery: [
       photo('noi-nau-cham-bianco-2-5l/gallery-01.jpg'),
       photo('noi-nau-cham-bianco-2-5l/gallery-02.jpg'),
@@ -6991,11 +7004,18 @@ export const PRODUCTS: readonly Product[] = [
       { label: 'Điện áp / Công suất', value: '220V, 50Hz, 350W' },
       { label: 'Trọng lượng', value: '3,5kg' },
       { label: 'Chất liệu', value: 'Sứ, PP' },
-      { label: 'Bộ sản phẩm', value: '1 nồi sứ 2,5L, 3 cốc sứ 400ml, 1 khay hấp PP, hướng dẫn sử dụng' },
+      {
+        label: 'Bộ sản phẩm',
+        value: '1 nồi sứ 2,5L, 3 cốc sứ 400ml, 1 khay hấp PP, hướng dẫn sử dụng',
+      },
       { label: 'Hẹn giờ / giữ ấm', value: 'Tối đa 24 giờ' },
       { label: 'Màu sắc', value: 'Ngà' },
       { label: 'Xuất xứ', value: 'Trung Quốc' },
-      { label: 'Lưu ý', value: 'Cho nước đến vạch tối đa; không ngâm thân đế vào nước; lắp giá đỡ bảo vệ khi dùng nồi lớn' },
+      {
+        label: 'Lưu ý',
+        value:
+          'Cho nước đến vạch tối đa; không ngâm thân đế vào nước; lắp giá đỡ bảo vệ khi dùng nồi lớn',
+      },
       { label: 'Bảo hành', value: '24 tháng cho lỗi về điện (theo trang sản phẩm)' },
     ],
     reviews: [],
@@ -7015,9 +7035,7 @@ export const PRODUCTS: readonly Product[] = [
     reviewCount: 0,
     popular: 106,
     colors: [{ name: 'Đỏ', image: photo('chao-nhom-chong-dinh-leve-26cm/gallery-01.jpg') }],
-    sizes: [
-      { label: 'Chảo 26cm', price: 319000 },
-    ],
+    sizes: [{ label: 'Chảo 26cm', price: 319000 }],
     gallery: [
       photo('chao-nhom-chong-dinh-leve-26cm/gallery-01.jpg'),
       photo('chao-nhom-chong-dinh-leve-26cm/gallery-02.jpg'),
@@ -7069,9 +7087,7 @@ export const PRODUCTS: readonly Product[] = [
     reviewCount: 0,
     popular: 107,
     colors: [{ name: 'Xám', image: photo('chao-wok-handycook-15-5cm/gallery-01.jpg') }],
-    sizes: [
-      { label: 'Chảo wok 15,5cm', price: 323000 },
-    ],
+    sizes: [{ label: 'Chảo wok 15,5cm', price: 323000 }],
     gallery: [
       photo('chao-wok-handycook-15-5cm/gallery-01.jpg'),
       photo('chao-wok-handycook-15-5cm/gallery-02.jpg'),
@@ -7106,10 +7122,17 @@ export const PRODUCTS: readonly Product[] = [
       { label: 'Mã model', value: 'LHD1165' },
       { label: 'Kích thước', value: '15,5cm (một số nơi trên trang ghi 16cm)' },
       { label: 'Chất liệu', value: 'Nhôm, sắt, silicone; tay cầm nhôm và silicone' },
-      { label: 'Loại bếp', value: 'Gas, điện, hồng ngoại/halogen (không dùng bếp từ, máy rửa chén, lò nướng, lò vi sóng)' },
+      {
+        label: 'Loại bếp',
+        value:
+          'Gas, điện, hồng ngoại/halogen (không dùng bếp từ, máy rửa chén, lò nướng, lò vi sóng)',
+      },
       { label: 'Màu sắc', value: 'Xám' },
       { label: 'Xuất xứ', value: 'Trung Quốc' },
-      { label: 'Lưu ý', value: 'Lần đầu rửa bằng miếng bọt biển mềm; không dùng dụng cụ kim loại; dùng lửa vừa' },
+      {
+        label: 'Lưu ý',
+        value: 'Lần đầu rửa bằng miếng bọt biển mềm; không dùng dụng cụ kim loại; dùng lửa vừa',
+      },
       { label: 'Bảo hành', value: '24 tháng cho lỗi kỹ thuật (theo trang sản phẩm)' },
     ],
     reviews: [],
@@ -7129,9 +7152,7 @@ export const PRODUCTS: readonly Product[] = [
     reviewCount: 0,
     popular: 108,
     colors: [{ name: 'Ngà', image: photo('noi-com-dien-ejr462-1-8l/gallery-01.jpg') }],
-    sizes: [
-      { label: '1,8L', price: 2117000 },
-    ],
+    sizes: [{ label: '1,8L', price: 2117000 }],
     gallery: [
       photo('noi-com-dien-ejr462-1-8l/gallery-01.jpg'),
       photo('noi-com-dien-ejr462-1-8l/gallery-02.jpg'),
@@ -7173,7 +7194,10 @@ export const PRODUCTS: readonly Product[] = [
       { label: 'Chất liệu', value: 'Nhôm, PP' },
       { label: 'Lòng nồi', value: 'Bán cầu dày 1,6mm, chống dính' },
       { label: 'Giữ ấm', value: 'Tối đa 4 giờ' },
-      { label: 'Phụ kiện', value: 'Khay hấp, muỗng cơm, cốc đong, dây nguồn, hướng dẫn sử dụng, phiếu bảo hành' },
+      {
+        label: 'Phụ kiện',
+        value: 'Khay hấp, muỗng cơm, cốc đong, dây nguồn, hướng dẫn sử dụng, phiếu bảo hành',
+      },
       { label: 'Màu sắc', value: 'Ngà' },
       { label: 'Xuất xứ', value: 'Trung Quốc' },
       { label: 'Lưu ý', value: 'Không để chế độ giữ ấm quá 4 giờ' },
@@ -7196,12 +7220,8 @@ export const PRODUCTS: readonly Product[] = [
     reviewCount: 0,
     popular: 109,
     colors: [{ name: 'Đen', image: photo('noi-com-dien-ejr346-1-2l/gallery-01.jpg') }],
-    sizes: [
-      { label: '1,2L', price: 2289000 },
-    ],
-    gallery: [
-      photo('noi-com-dien-ejr346-1-2l/gallery-01.jpg'),
-    ],
+    sizes: [{ label: '1,2L', price: 2289000 }],
+    gallery: [photo('noi-com-dien-ejr346-1-2l/gallery-01.jpg')],
     detailImages: [
       photo('noi-com-dien-ejr346-1-2l/detail-01.jpg'),
       photo('noi-com-dien-ejr346-1-2l/detail-02.jpg'),
@@ -7240,8 +7260,15 @@ export const PRODUCTS: readonly Product[] = [
       { label: 'Kích thước', value: '263 x 245 x 219mm' },
       { label: 'Trọng lượng', value: '2,35kg' },
       { label: 'Chất liệu', value: 'PP, nhôm' },
-      { label: 'Thời gian tham khảo', value: 'Cơm 55 phút; cháo 1 giờ 30; canh 2 giờ; sữa chua 8 giờ; giữ ấm tối đa 24 giờ' },
-      { label: 'Phụ kiện', value: 'Muỗng canh, muỗng cơm, dây nguồn, khay hấp, cốc đong, hướng dẫn sử dụng, phiếu bảo hành' },
+      {
+        label: 'Thời gian tham khảo',
+        value: 'Cơm 55 phút; cháo 1 giờ 30; canh 2 giờ; sữa chua 8 giờ; giữ ấm tối đa 24 giờ',
+      },
+      {
+        label: 'Phụ kiện',
+        value:
+          'Muỗng canh, muỗng cơm, dây nguồn, khay hấp, cốc đong, hướng dẫn sử dụng, phiếu bảo hành',
+      },
       { label: 'Màu sắc', value: 'Đen' },
       { label: 'Xuất xứ', value: 'Trung Quốc' },
       WARRANTY_ROW,
@@ -7263,9 +7290,7 @@ export const PRODUCTS: readonly Product[] = [
     reviewCount: 0,
     popular: 110,
     colors: [{ name: 'Trắng', image: photo('noi-dien-da-nang-multi-cooker-4l/gallery-01.jpg') }],
-    sizes: [
-      { label: '4L', price: 2588000 },
-    ],
+    sizes: [{ label: '4L', price: 2588000 }],
     gallery: [
       photo('noi-dien-da-nang-multi-cooker-4l/gallery-01.jpg'),
       photo('noi-dien-da-nang-multi-cooker-4l/gallery-02.jpg'),
@@ -7310,9 +7335,94 @@ export const PRODUCTS: readonly Product[] = [
       { label: 'Nồi lẩu', value: '300 x 300 x 90mm' },
       { label: 'Chảo nướng', value: '298 x 298 x 50mm' },
       { label: 'Chất liệu', value: 'Thủy tinh, thép không gỉ, nhựa PP' },
-      { label: 'Bộ sản phẩm', value: 'Thân thiết bị, nồi lẩu, chảo nướng, nắp kính, phiếu bảo hành' },
+      {
+        label: 'Bộ sản phẩm',
+        value: 'Thân thiết bị, nồi lẩu, chảo nướng, nắp kính, phiếu bảo hành',
+      },
       { label: 'Màu sắc', value: 'Trắng' },
       { label: 'Xuất xứ', value: 'Trung Quốc' },
+      WARRANTY_ROW,
+    ],
+    reviews: [],
+  },
+  // Nguồn: https://masuto.vn/products/may-hut-am-thong-minh-masuto-msdrysense (lấy ngày 2026-12-25)
+  {
+    id: 'may-hut-am-thong-minh-msdrysense',
+    sku: 'MSDRYSENSE',
+    name: 'Máy hút ẩm Masuto MSDrySense | Cảm biến độ ẩm thông minh, sấy khô quần áo, công suất 12L/ngày',
+    line: 'Dòng DrySense • Máy hút ẩm',
+    spec: '12 lít/ngày • 255W • 35dB',
+    badge: 'Hút ẩm 12L/ngày',
+    category: 'appliance',
+    material: 'electric',
+    price: 3290000,
+    rating: 0,
+    reviewCount: 0,
+    popular: 111,
+    colors: [{ name: 'Mặc định', image: photo('may-hut-am-thong-minh-msdrysense/gallery-01.jpg') }],
+    sizes: [{ label: 'Tiêu chuẩn', price: 3290000 }],
+    gallery: [
+      photo('may-hut-am-thong-minh-msdrysense/gallery-01.jpg'),
+      photo('may-hut-am-thong-minh-msdrysense/gallery-02.jpg'),
+      photo('may-hut-am-thong-minh-msdrysense/gallery-03.jpg'),
+      photo('may-hut-am-thong-minh-msdrysense/gallery-04.jpg'),
+      photo('may-hut-am-thong-minh-msdrysense/gallery-05.jpg'),
+      photo('may-hut-am-thong-minh-msdrysense/gallery-06.jpg'),
+      photo('may-hut-am-thong-minh-msdrysense/gallery-07.jpg'),
+      photo('may-hut-am-thong-minh-msdrysense/gallery-08.jpg'),
+      photo('may-hut-am-thong-minh-msdrysense/gallery-09.jpg'),
+      photo('may-hut-am-thong-minh-msdrysense/gallery-10.jpg'),
+    ],
+    detailImages: [
+      photo('may-hut-am-thong-minh-msdrysense/detail-01.jpg'),
+      photo('may-hut-am-thong-minh-msdrysense/detail-02.jpg'),
+      photo('may-hut-am-thong-minh-msdrysense/detail-03.jpg'),
+      photo('may-hut-am-thong-minh-msdrysense/detail-04.jpg'),
+    ],
+    headline: 'Hút ẩm 12 lít/ngày, có chế độ sấy quần áo',
+    description:
+      'MSDrySense hút ẩm 12 lít mỗi ngày cho không gian khoảng 20–30m², có cảm biến độ ẩm hiển thị tức thì bằng đèn báo ba màu và chế độ sấy quần áo ngay trong nhà. Máy chạy êm 35 dB, hẹn giờ đến 24 giờ, tự ngắt khi đầy nước nên phù hợp để bật qua đêm.',
+    highlights: [
+      'Công suất hút ẩm 12 lít/ngày, xử lý ẩm mốc và nồm ẩm.',
+      'Công nghệ DrySense: dàn ngưng tụ chuyển hóa hơi nước, lưới lọc từ tính loại bỏ tạp chất.',
+      'Cảm biến độ ẩm, hiển thị độ ẩm tức thì bằng đèn báo 3 màu.',
+      'Chế độ sấy khô quần áo (DRY) cho ngày nồm ẩm.',
+      'Độ ồn thấp khoảng 35 dB, có chế độ ngủ.',
+      'Hẹn giờ 1–24 giờ, bảng điều khiển cảm ứng một chạm.',
+      'Tự ngắt khi đầy nước, có thể lắp ống thoát nước trực tiếp.',
+      'Bánh xe xoay 360° và tay cầm, dễ di chuyển giữa các phòng.',
+    ],
+    keySpecs: [
+      { label: 'Công suất hút ẩm', value: '12 lít/ngày' },
+      { label: 'Công suất điện', value: '255W' },
+      { label: 'Độ ồn', value: '~35 dB' },
+      { label: 'Trọng lượng', value: '9,8kg' },
+    ],
+    specs: [
+      { label: 'Model', value: 'MSDRYSENSE' },
+      { label: 'Loại', value: 'Máy hút ẩm' },
+      { label: 'Công suất hút ẩm tối đa', value: '12 lít/ngày' },
+      { label: 'Công suất điện', value: '255W' },
+      { label: 'Dung tích khay nước', value: '2,5 lít' },
+      { label: 'Độ ồn', value: '~35 dB' },
+      { label: 'Trọng lượng', value: '9,8kg' },
+      { label: 'Không gian sử dụng', value: 'Phù hợp nhất 20–30m²' },
+      { label: 'Hẹn giờ', value: '1–24 giờ' },
+      { label: 'Chế độ', value: 'Ngủ (Sleep), Auto, Speed, Dry (sấy quần áo)' },
+      {
+        label: 'Phím điều khiển',
+        value: 'Sleep, Auto, Speed, Dry, Time, On/Off; màn hình hiển thị độ ẩm',
+      },
+      {
+        label: 'Đèn báo độ ẩm',
+        value: 'Xanh dương: khô, dưới 45%; xanh lá: tốt, 45–65%; đỏ: ẩm, trên 65%',
+      },
+      {
+        label: 'Thời gian xử lý tham khảo',
+        value:
+          'Phòng bếp 10–15m²: 15 phút; phòng em bé 10–25m²: 20 phút; phòng ngủ 15–25m²: 45 phút; phòng ngủ master 20–30m² và phòng khách 30–40m²: 60 phút',
+      },
+      { label: 'Bộ sản phẩm', value: 'Máy hút ẩm, hướng dẫn sử dụng, thẻ bảo hành, ống dẫn nước' },
       WARRANTY_ROW,
     ],
     reviews: [],
