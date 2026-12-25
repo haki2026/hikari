@@ -37,11 +37,6 @@ import { OpenStatus } from '../../shared/ui/open-status/open-status';
               >{{ link.label }}</a
             >
           }
-          <a
-            routerLink="/bao-hanh"
-            class="font-body text-body-sm text-light-on-primary-container hover:underline"
-            >Bảo hành chính hãng {{ site.warrantyMonths }} tháng</a
-          >
         </nav>
 
         <div class="flex flex-col gap-gutter-sm">
